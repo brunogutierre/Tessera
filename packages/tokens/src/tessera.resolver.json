@@ -5,56 +5,34 @@
   "sets": {
     "primitives": {
       "sources": [
-        {
-          "$ref": "primitives/color.tokens.json"
-        },
-        {
-          "$ref": "primitives/size.tokens.json"
-        },
-        {
-          "$ref": "primitives/time.tokens.json"
-        }
+        { "$ref": "primitives/color.tokens.json" },
+        { "$ref": "primitives/size.tokens.json" },
+        { "$ref": "primitives/time.tokens.json" }
       ]
     }
   },
   "modifiers": {
     "theme": {
-      "description": "Each theme defines its light and dark colors in the light and dark groups. More themes join in the next commit.",
+      "description": "Each theme defines its light and dark colors in the light and dark groups.",
       "contexts": {
-        "enterprise": [
-          {
-            "$ref": "themes/enterprise.tokens.json"
-          }
-        ]
+        "enterprise": [{ "$ref": "themes/enterprise.tokens.json" }],
+        "fintech": [{ "$ref": "themes/fintech.tokens.json" }],
+        "care": [{ "$ref": "themes/care.tokens.json" }]
       },
       "default": "enterprise"
     },
     "mode": {
       "description": "Points color and shadow at the light or dark group of the selected theme.",
       "contexts": {
-        "light": [
-          {
-            "$ref": "modes/light.tokens.json"
-          }
-        ],
-        "dark": [
-          {
-            "$ref": "modes/dark.tokens.json"
-          }
-        ]
+        "light": [{ "$ref": "modes/light.tokens.json" }],
+        "dark": [{ "$ref": "modes/dark.tokens.json" }]
       },
       "default": "light"
     }
   },
   "resolutionOrder": [
-    {
-      "$ref": "#/sets/primitives"
-    },
-    {
-      "$ref": "#/modifiers/theme"
-    },
-    {
-      "$ref": "#/modifiers/mode"
-    }
+    { "$ref": "#/sets/primitives" },
+    { "$ref": "#/modifiers/theme" },
+    { "$ref": "#/modifiers/mode" }
   ]
 }
