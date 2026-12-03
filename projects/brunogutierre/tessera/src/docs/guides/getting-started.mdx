@@ -1,0 +1,103 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Guides/Getting started" />
+
+# Getting started
+
+Tessera needs Angular 22 or later. It works with zoneless change detection, server rendering and every forms library Angular ships.
+
+## 1. Install
+
+```bash
+npm install @brunogutierre/tessera @angular/cdk @angular/aria
+```
+
+`@angular/cdk` and `@angular/aria` are peer dependencies: Tessera uses their behavior (overlays, focus, keyboard) and draws its own visuals.
+
+## 2. Add the styles
+
+Add the stylesheet once, before your own styles, for example in `angular.json`:
+
+```json
+"styles": ["node_modules/@brunogutierre/tessera/styles/tessera.css", "src/styles.css"]
+```
+
+Tessera ships no fonts. Its tokens end in system font stacks, so it looks right without any download. Load the theme fonts yourself if you want them: IBM Plex Sans (Enterprise), Inter (Fintech) and Nunito (Care).
+
+## 3. Pick the first theme in `index.html`
+
+```html
+<html lang="en" data-tes-theme="enterprise" data-tes-mode="system"></html>
+```
+
+Setting the attributes in the markup means the first paint is already themed, including in server-rendered and prerendered pages. `system` follows the operating system's light or dark preference without JavaScript.
+
+## 4. Provide Tessera
+
+```ts
+import { provideTessera } from '@brunogutierre/tessera';
+
+bootstrapApplication(App, {
+  providers: [
+    provideZonelessChangeDetection(),
+    provideTessera({ theme: 'enterprise', mode: 'system' }),
+  ],
+});
+```
+
+## 5. Use the components
+
+Every component is standalone. Import only what a template uses:
+
+```ts
+import { TesButton, TesFormField, TesInput } from '@brunogutierre/tessera';
+import { form, FormField, required } from '@angular/forms/signals';
+
+@Component({
+  imports: [TesButton, TesFormField, TesInput, FormField],
+  template: `
+    <tes-form-field label="Email" [error]="emailError()">
+      <input tes-input type="email" [formField]="signup.email" />
+    </tes-form-field>
+    <button tes-button variant="primary" type="submit">Create account</button>
+  `,
+})
+export class Signup {
+  protected readonly model = signal({ email: '' });
+  protected readonly signup = form(this.model, (p) =>
+    required(p.email, { message: 'Enter your email' }),
+  );
+  protected readonly emailError = computed(() => {
+    const email = this.signup.email();
+    return email.touched() ? (email.errors()[0]?.message ?? null) : null;
+  });
+}
+```
+
+Reactive Forms (`[formControl]`) and `ngModel` work the same way: native controls bind through Angular's own accessors, and composite controls such as `tes-select` and `tes-date-picker` are `FormValueControl`s.
+
+## Translate the built-in strings
+
+Every string Tessera shows or announces (close buttons, screen-reader text, the paginator summary) comes from `TES_LABELS`. Override the ones you need:
+
+```ts
+provideTessera({
+  labels: {
+    close: 'Fermer',
+    loading: 'Chargement',
+    pageRange: (first, last, total) => `${first}–${last} sur ${total}`,
+  },
+});
+```
+
+Dates, numbers and the first day of the week follow `LOCALE_ID` through `Intl`, with no date library.
+
+## Right-to-left
+
+Tessera uses logical CSS properties and reads direction from the CDK. Set `dir="rtl"` on `<html>` (or on any subtree) and components mirror themselves. Try it with the **Direction** menu in the toolbar.
+
+## Next steps
+
+- [Theming](?path=/docs/foundations-theming--docs): switch themes at runtime, scope a theme to a subtree, customize tokens.
+- [Extending Tessera](?path=/docs/foundations-extending-tessera--docs): build a theme package or restyle parts of a component.
+- [Accessibility](?path=/docs/guides-accessibility--docs): what Tessera guarantees and what stays your responsibility.
