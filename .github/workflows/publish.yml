@@ -62,4 +62,11 @@ jobs:
 
       - name: Publish the tokens with provenance
         if: steps.version.outputs.skip != 'true'
-        run: npm publish --provenance --access public -w @brunogutierre/tessera-tokens
+        run: |
+          # The first version of a new package is published by hand (trusted publishing needs the
+          # package to exist), so skip a version that is already on npm.
+          if npm view "@brunogutierre/tessera-tokens@${GITHUB_REF_NAME#v}" version >/dev/null 2>&1; then
+            echo "Tokens ${GITHUB_REF_NAME#v} are already on npm; skipping."
+          else
+            npm publish --provenance --access public -w @brunogutierre/tessera-tokens
+          fi
