@@ -1,0 +1,60 @@
+{
+  "version": "2025-10-01",
+  "name": "Tessera",
+  "description": "Tessera design tokens: primitives, then a theme, then a color mode.",
+  "sets": {
+    "primitives": {
+      "sources": [
+        {
+          "$ref": "primitives/color.tokens.json"
+        },
+        {
+          "$ref": "primitives/size.tokens.json"
+        },
+        {
+          "$ref": "primitives/time.tokens.json"
+        }
+      ]
+    }
+  },
+  "modifiers": {
+    "theme": {
+      "description": "Each theme defines its light and dark colors in the light and dark groups. More themes join in the next commit.",
+      "contexts": {
+        "enterprise": [
+          {
+            "$ref": "themes/enterprise.tokens.json"
+          }
+        ]
+      },
+      "default": "enterprise"
+    },
+    "mode": {
+      "description": "Points color and shadow at the light or dark group of the selected theme.",
+      "contexts": {
+        "light": [
+          {
+            "$ref": "modes/light.tokens.json"
+          }
+        ],
+        "dark": [
+          {
+            "$ref": "modes/dark.tokens.json"
+          }
+        ]
+      },
+      "default": "light"
+    }
+  },
+  "resolutionOrder": [
+    {
+      "$ref": "#/sets/primitives"
+    },
+    {
+      "$ref": "#/modifiers/theme"
+    },
+    {
+      "$ref": "#/modifiers/mode"
+    }
+  ]
+}
