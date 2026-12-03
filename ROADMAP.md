@@ -47,7 +47,7 @@ Each phase ends with something visible: a release, a demo or a page.
 - Style Dictionary build: CSS, SCSS, TypeScript, Tailwind v4 preset, Figma Variables, dataviz palettes
 - Tessera consumes the generated tokens. Gate: zero visual diff.
 - Theme builder in Storybook: brand hue, contrast, radius and density, with a live preview and token export
-- Release: `tessera-tokens` 0.1.0 and Tessera 0.3.0
+- Release: `tessera-tokens` and Tessera 0.3.0 (one shared version, Changesets fixed mode)
 
 ### Phase 3: Shared styles and quality gates
 

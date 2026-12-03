@@ -1,6 +1,7 @@
 name: Publish
 
-# Publishes the library to npm when a GitHub Release is published.
+# Publishes the library and its design tokens to npm when a GitHub Release is published.
+# Both packages share one version (Changesets fixed mode).
 # Uses npm Trusted Publishing (OIDC): no NPM_TOKEN secret, and every version gets a signed
 # provenance statement linking it to this workflow run. Configure the trusted publisher on
 # npmjs.com (package settings) with this repository and workflow file name.
@@ -50,9 +51,15 @@ jobs:
         run: |
           npm run lint
           npm run test:coverage
+          npm run test:tokens
+          npm run check:tokens
           npm run check:package
 
       - name: Publish with provenance
         if: steps.version.outputs.skip != 'true'
         working-directory: dist/brunogutierre/tessera
         run: npm publish --provenance --access public
+
+      - name: Publish the tokens with provenance
+        if: steps.version.outputs.skip != 'true'
+        run: npm publish --provenance --access public -w @brunogutierre/tessera-tokens
