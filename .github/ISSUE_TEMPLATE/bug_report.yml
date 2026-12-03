@@ -1,0 +1,45 @@
+name: Bug report
+description: Something does not work or looks wrong.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction
+      description: A StackBlitz link or a minimal template and steps. Name the component and its inputs.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Component behavior
+        - Accessibility (keyboard, screen reader, contrast)
+        - Styling or theming
+        - Forms
+        - Server rendering
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Tessera and Angular versions.
+      placeholder: '@brunogutierre/tessera 0.2.0, Angular 22.2'
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser and assistive technology
+      placeholder: 'Firefox 140 on Windows 11 with NVDA 2026.1'

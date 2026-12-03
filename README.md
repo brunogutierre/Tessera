@@ -220,7 +220,7 @@ To accept an intended visual change: `npm run build-storybook && npm run test:vi
 
 ## Releases
 
-Versions follow SemVer and are listed in [CHANGELOG.md](CHANGELOG.md). Publishing a GitHub Release `vX.Y.Z` runs `.github/workflows/publish.yml`: it checks that the tag matches the package version, runs lint, tests and package checks, and publishes to npm with provenance through npm Trusted Publishing (OIDC, no token).
+Versions follow SemVer and are listed in [CHANGELOG.md](CHANGELOG.md). [VERSIONING.md](VERSIONING.md) defines the public API, the deprecation policy and the support window; [SECURITY.md](SECURITY.md) explains how to report a vulnerability. Publishing a GitHub Release `vX.Y.Z` runs `.github/workflows/publish.yml`: it checks that the tag matches the package version, runs lint, tests and package checks, and publishes to npm with provenance through npm Trusted Publishing (OIDC, no token).
 
 ## Roadmap
 
