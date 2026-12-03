@@ -1,0 +1,36 @@
+{
+  "name": "@brunogutierre/tessera-tokens",
+  "version": "0.2.0",
+  "description": "Tessera design tokens from one W3C DTCG source: CSS custom properties, SCSS, TypeScript, a Tailwind v4 theme and Figma variables, for any framework.",
+  "keywords": [
+    "design-tokens",
+    "dtcg",
+    "design-system",
+    "tessera",
+    "css-variables",
+    "tailwind",
+    "figma"
+  ],
+  "license": "MIT",
+  "author": "Bruno Gutierre",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brunogutierre/Tessera.git",
+    "directory": "packages/tokens"
+  },
+  "homepage": "https://brunogutierre.github.io/Tessera/",
+  "bugs": {
+    "url": "https://github.com/brunogutierre/Tessera/issues"
+  },
+  "type": "module",
+  "files": [
+    "src",
+    "dist"
+  ],
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\""
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
