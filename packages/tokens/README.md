@@ -2,7 +2,32 @@
 
 The design tokens of [Tessera](https://github.com/brunogutierre/Tessera), from one source in the [W3C Design Tokens (DTCG) 2025.10](https://www.designtokens.org/tr/2025.10/) format.
 
-> Work in progress (roadmap Phase 2). The DTCG source is complete: primitives, and semantic tokens for 3 themes × 2 modes. Generated CSS, SCSS, TypeScript, Tailwind v4 and Figma outputs follow.
+> Work in progress (roadmap Phase 2). The DTCG source and the CSS, SCSS and TypeScript outputs are done; a Tailwind v4 theme and Figma variables follow.
+
+## Use it
+
+```bash
+npm install @brunogutierre/tessera-tokens
+```
+
+| Output                | Import                                                          | Contents                                                                                                                                                 |
+| --------------------- | --------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| CSS custom properties | `@brunogutierre/tessera-tokens/css/tokens.css`                  | Primitives and all three themes. Pick one with `data-tes-theme` and `data-tes-mode` on any element; `light-dark()` switches the mode with no JavaScript. |
+| CSS, one theme        | `css/primitives.css`, `css/modes.css`, `css/themes/<theme>.css` | The same files, for loading only what you need                                                                                                           |
+| SCSS variables        | `@brunogutierre/tessera-tokens/scss/<theme>-<mode>`             | `$tes-color-primary`, … resolved for one theme and mode                                                                                                  |
+| TypeScript            | `@brunogutierre/tessera-tokens/ts/<theme>-<mode>`               | `tesColorPrimary`, … as typed constants, for charts, canvas or emails                                                                                    |
+| DTCG source           | `@brunogutierre/tessera-tokens/resolver`                        | The resolver document, for tools that read DTCG (Figma plugins, Tokens Studio)                                                                           |
+
+```html
+<link rel="stylesheet" href="node_modules/@brunogutierre/tessera-tokens/dist/css/tokens.css" />
+<body data-tes-theme="care" data-tes-mode="system">
+  <button style="background: var(--tes-color-primary); color: var(--tes-color-on-primary)">
+    Book
+  </button>
+</body>
+```
+
+The CSS keeps Tessera's three tiers: themes point at primitives with `var()`, so overriding `--tes-palette-teal-600` changes every token that uses it. All rules live in the `tessera.tokens` and `tessera.themes` cascade layers, so your unlayered CSS always wins.
 
 ## Source
 
@@ -34,6 +59,13 @@ Colors use DTCG color objects in the OKLCH color space:
 "600": { "$value": { "colorSpace": "oklch", "components": [0.52, 0.165, 258] } }
 ```
 
+## Build
+
+`npm run build` writes `dist/`:
+
+- **CSS** comes from `lib/css.mjs`: for each theme it resolves the light and dark permutations and writes each token once, as `light-dark(<light>, <dark>)` when the two differ (shadows switch only their color). Tokens that alias a primitive stay `var(--tes-palette-…)`.
+- **SCSS and TypeScript** come from [Style Dictionary](https://styledictionary.com) 5 built-in formats, one file per theme and mode. A custom transform keeps colors in OKLCH; the built-in `color/css` would convert them to hex.
+
 ## Tests
 
-`npm test` checks that the DTCG source matches the CSS Tessera ships today, token by token: the primitives, and every theme in both modes after resolving aliases, `light-dark()` and `color-mix()`. It guards the source until Tessera consumes the generated CSS.
+`npm test` builds, then checks that the DTCG source and the generated CSS both match the CSS Tessera ships today, token by token: the primitives, and every theme in both modes after resolving aliases, `var()`, `light-dark()` and `color-mix()`. The next step replaces Tessera's hand-written token CSS with this output.
