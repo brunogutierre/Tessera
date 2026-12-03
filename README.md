@@ -1,12 +1,30 @@
 # Tessera
 
-An Angular design system: 35 accessible components, three professional themes (Enterprise, Fintech and Care), each with light and dark modes, documented and tested in Storybook.
+[![npm](https://img.shields.io/npm/v/@brunogutierre/tessera?label=npm&color=2563eb)](https://www.npmjs.com/package/@brunogutierre/tessera)
+[![CI](https://github.com/brunogutierre/Tessera/actions/workflows/ci.yml/badge.svg)](https://github.com/brunogutierre/Tessera/actions/workflows/ci.yml)
+[![Storybook](https://img.shields.io/badge/Storybook-live-ff4785?logo=storybook&logoColor=white)](https://brunogutierre.github.io/Tessera/)
+[![Angular 22](https://img.shields.io/badge/Angular-22-dd0031?logo=angular&logoColor=white)](https://angular.dev)
+[![WCAG 2.2 AA](https://img.shields.io/badge/WCAG-2.2%20AA-0a7d32)](https://www.w3.org/TR/WCAG22/)
+[![npm provenance](https://img.shields.io/badge/npm-provenance-blue)](https://docs.npmjs.com/generating-provenance-statements)
+[![License: MIT](https://img.shields.io/badge/license-MIT-black)](LICENSE)
 
-**Live Storybook:** https://brunogutierre.github.io/Tessera/. Start with the **Showcase** pages: a purchase-order back office (Enterprise), a portfolio dashboard (Fintech) and an appointment booking form (Care), built only from Tessera components.
+**An accessible design system for modern Angular.** 35 components on `@angular/aria` and the Angular CDK, three professional themes (Enterprise, Fintech and Care) with light and dark modes, and an extension API that other packages already use to add their own themes.
+
+**[Live Storybook](https://brunogutierre.github.io/Tessera/)** · **[npm](https://www.npmjs.com/package/@brunogutierre/tessera)** · **[Roadmap](ROADMAP.md)** · **[Seasonal themes (TesseraThemes)](https://github.com/brunogutierre/TesseraThemes)**
+
+Start with the **Showcase** pages in Storybook: a purchase-order back office (Enterprise), a portfolio dashboard (Fintech) and an appointment booking form (Care), built only from Tessera components.
 
 | Enterprise · light                                                                                        | Fintech · dark                                                                             | Care · light                                                                                      |
 | --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------- |
 | ![Enterprise purchase orders](visual/__screenshots__/showcase-light-showcase--enterprise-back-office.png) | ![Fintech portfolio](visual/__screenshots__/showcase-dark-showcase--fintech-dashboard.png) | ![Care appointment booking](visual/__screenshots__/showcase-light-showcase--care-appointment.png) |
+
+## Highlights
+
+- **Accessible by default, and proven.** Every story runs axe (WCAG 2.2 AA) in all six theme and mode combinations, and unit tests check 49 contrast pairs per combination. Keyboard behavior follows the ARIA Authoring Practices.
+- **Modern Angular only.** Standalone components, signals, OnPush, zoneless-ready and Signal Forms `FormValueControl`, with no `ControlValueAccessor` anywhere.
+- **Themes are data, not forks.** Tokens are CSS custom properties in cascade layers, so themes switch at runtime, a subtree can carry its own theme, and app CSS always wins without `!important`.
+- **Open to extension.** A typed theme registry, `data-tes-part` styling hooks and exported contrast pairs let packages such as [TesseraThemes](https://github.com/brunogutierre/TesseraThemes) add themes without forking.
+- **Tested like a product.** About 98% line coverage in a real browser, 70 visual baselines rendered in the official Playwright container, and npm releases with provenance through OIDC trusted publishing.
 
 ## Goal
 
@@ -206,8 +224,7 @@ Versions follow SemVer and are listed in [CHANGELOG.md](CHANGELOG.md). Publishin
 
 ## Roadmap
 
-- Date range selection and a month/year view in the calendar.
-- Storybook 11 once it ships stable (`@storybook/angular-vite` leaves preview).
+Tessera is growing into a multi-framework design system: a framework-agnostic tokens package (W3C DTCG), shared component CSS, a React package on React Aria, and live demo products. See [ROADMAP.md](ROADMAP.md) for the phases and their status.
 
 ## License
 
