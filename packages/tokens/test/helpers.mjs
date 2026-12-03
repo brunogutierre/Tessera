@@ -1,4 +1,4 @@
-// Shared by the parity tests: reads Tessera's hand-written CSS and resolves CSS values to
+// Shared by the tests: reads the CSS Tessera ships and resolves CSS values to
 // primitives for one mode, so two spellings of the same value compare equal.
 import { readFile } from 'node:fs/promises';
 

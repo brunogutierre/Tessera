@@ -1,8 +1,14 @@
 /*
  * Public API of @brunogutierre/tessera.
  */
-export { SEMANTIC_TOKENS, TES_MODES, TES_THEMES } from './lib/core/tokens';
-export type { TesMode, TesThemeName, TesThemeRegistry, TesToken } from './lib/core/tokens';
+export { DATAVIZ_TOKENS, SEMANTIC_TOKENS, TES_MODES, TES_THEMES } from './lib/core/tokens';
+export type {
+  TesDatavizToken,
+  TesMode,
+  TesThemeName,
+  TesThemeRegistry,
+  TesToken,
+} from './lib/core/tokens';
 export { TES_CONTRAST_PAIRS } from './lib/core/contrast';
 export type { TesContrastPair } from './lib/core/contrast';
 export { DEFAULT_LABELS, TES_LABELS } from './lib/core/labels';
