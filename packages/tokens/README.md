@@ -2,7 +2,7 @@
 
 The design tokens of [Tessera](https://github.com/brunogutierre/Tessera), from one source in the [W3C Design Tokens (DTCG) 2025.10](https://www.designtokens.org/tr/2025.10/) format.
 
-> Work in progress (roadmap Phase 2). The DTCG source and the CSS, SCSS and TypeScript outputs are done; a Tailwind v4 theme and Figma variables follow.
+> Work in progress (roadmap Phase 2): dataviz palettes follow, then Tessera itself consumes this package.
 
 ## Use it
 
@@ -59,11 +59,29 @@ Colors use DTCG color objects in the OKLCH color space:
 "600": { "$value": { "colorSpace": "oklch", "components": [0.52, 0.165, 258] } }
 ```
 
+### Tailwind CSS v4
+
+```css
+@import 'tailwindcss';
+@import '@brunogutierre/tessera-tokens/tailwind/theme.css';
+```
+
+```html
+<body data-tes-theme="fintech" data-tes-mode="system">
+  <button class="bg-primary text-on-primary rounded-md shadow-sm px-tes-6 h-control-md">
+    Trade
+  </button>
+</body>
+```
+
+The theme uses `@theme inline`, so every utility reads the Tessera variable where it is used: changing `data-tes-theme` or `data-tes-mode` restyles the page, with no `dark:` variants. Colors, fonts, text sizes, line heights, weights, radii, shadows and easings map to Tailwind's own namespaces. Tessera's spacing steps become `*-tes-1` to `*-tes-8` and control heights `*-control-sm|md|lg`, because overriding `--spacing-4` would silently change what `p-4` means.
+
 ## Build
 
 `npm run build` writes `dist/`:
 
 - **CSS** comes from `lib/css.mjs`: for each theme it resolves the light and dark permutations and writes each token once, as `light-dark(<light>, <dark>)` when the two differ (shadows switch only their color). Tokens that alias a primitive stay `var(--tes-palette-…)`.
+- **Tailwind** (`lib/tailwind.mjs`) and **design-tool files** (`lib/figma.mjs`) are small formats of their own.
 - **SCSS and TypeScript** come from [Style Dictionary](https://styledictionary.com) 5 built-in formats, one file per theme and mode. A custom transform keeps colors in OKLCH; the built-in `color/css` would convert them to hex.
 
 ## Tests

@@ -35,7 +35,8 @@
     "access": "public"
   },
   "devDependencies": {
-    "style-dictionary": "5.8.0"
+    "style-dictionary": "5.8.0",
+    "tailwindcss": "^4.3.5"
   },
   "exports": {
     "./css/*": "./dist/css/*",
@@ -44,6 +45,8 @@
       "types": "./dist/ts/*.d.ts",
       "default": "./dist/ts/*.js"
     },
+    "./tailwind/*": "./dist/tailwind/*",
+    "./figma/*": "./dist/figma/*",
     "./resolver": "./src/tessera.resolver.json",
     "./package.json": "./package.json"
   },
