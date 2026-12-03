@@ -170,6 +170,11 @@ Every built-in string (button names, screen-reader text, the paginator summary) 
 - **Dates are ISO strings.** `tes-date-picker` and `tes-calendar` read and write `YYYY-MM-DD` strings, not `Date` objects: a calendar date has no time zone, the value serializes as is, and equality is `===`. Date math runs in UTC; names, the first day of the week and the typed format come from `LOCALE_ID` through `Intl`, with no date library.
 - **The app decides when an error shows.** `tes-form-field` takes the message, not a validation rule, so it works with any form library and any "after blur or submit" policy. The control registers with the field, which wires `for`/`aria-labelledby`, `aria-describedby` and `aria-invalid`.
 
+### Repository and releases
+
+- **npm workspaces, not Nx or Turborepo.** The repository is growing into a tokens package, a shared styles package and a React package next to the Angular library. They change together, so one pull request can update all of them and be gated on the same visual baselines. Workspaces link them with no extra tool; a build orchestrator only pays off with many more packages.
+- **Changesets for versions and changelogs.** Each user-facing change carries a small changeset file written in its pull request; a release turns them into version bumps and `CHANGELOG.md` entries. The changelog lives next to the package and ships inside it.
+
 ### Documentation and tests
 
 - **Library-only workspace.** Storybook is the documentation and the playground, so there is no demo app to keep in sync.
@@ -182,6 +187,7 @@ Every built-in string (button names, screen-reader text, the paginator summary) 
 ## Repository layout
 
 ```
+packages/                         framework-agnostic packages (npm workspaces)
 projects/brunogutierre/tessera/   the library (@brunogutierre/tessera)
   styles/                         tokens and themes, shipped as @brunogutierre/tessera/styles/*
   src/lib/<component>/            component, styles, spec and stories side by side
@@ -220,7 +226,7 @@ To accept an intended visual change: `npm run build-storybook && npm run test:vi
 
 ## Releases
 
-Versions follow SemVer and are listed in [CHANGELOG.md](CHANGELOG.md). [VERSIONING.md](VERSIONING.md) defines the public API, the deprecation policy and the support window; [SECURITY.md](SECURITY.md) explains how to report a vulnerability. Publishing a GitHub Release `vX.Y.Z` runs `.github/workflows/publish.yml`: it checks that the tag matches the package version, runs lint, tests and package checks, and publishes to npm with provenance through npm Trusted Publishing (OIDC, no token).
+Versions follow SemVer and are listed in [CHANGELOG.md](projects/brunogutierre/tessera/CHANGELOG.md). [VERSIONING.md](VERSIONING.md) defines the public API, the deprecation policy and the support window; [SECURITY.md](SECURITY.md) explains how to report a vulnerability. Publishing a GitHub Release `vX.Y.Z` runs `.github/workflows/publish.yml`: it checks that the tag matches the package version, runs lint, tests and package checks, and publishes to npm with provenance through npm Trusted Publishing (OIDC, no token).
 
 ## Roadmap
 
