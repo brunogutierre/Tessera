@@ -1,6 +1,6 @@
 # Versioning, deprecation and support
 
-Tessera follows [Semantic Versioning](https://semver.org/). Changes are listed in [CHANGELOG.md](CHANGELOG.md).
+Tessera follows [Semantic Versioning](https://semver.org/). Changes are listed in [CHANGELOG.md](projects/brunogutierre/tessera/CHANGELOG.md).
 
 ## What is public API
 

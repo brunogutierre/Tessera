@@ -62,3 +62,9 @@ Then export it from `src/public-api.ts` and add it to the README component table
 - One branch per change (`feat/…`, `fix/…`, `docs/…`, `test/…`, `chore/…`) and a pull request to `main`.
 - Conventional Commits; keep each commit under about 500 changed lines (lockfiles excluded) and working on its own.
 - Before committing: `npm run format:check && npm run lint && npm run test:coverage && npm run test:stories`.
+- A change that users of a package will notice gets a changeset: run `npm run changeset`, pick the packages and the bump, and write one line for the changelog. Docs, tests and tooling need none.
+
+## Releases
+
+1. `npm run version-packages` applies the pending changesets: it bumps the versions and writes each package's `CHANGELOG.md`. Commit the result in a `chore(release)` pull request.
+2. After it is merged, publish a GitHub Release `vX.Y.Z`; `publish.yml` publishes to npm with provenance.
