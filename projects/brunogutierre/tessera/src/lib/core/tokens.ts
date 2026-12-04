@@ -120,3 +120,23 @@ export const SEMANTIC_TOKENS = [
 ] as const;
 
 export type TesToken = (typeof SEMANTIC_TOKENS)[number];
+
+/**
+ * Chart colors that Tessera's own themes define: six categorical colors, the theme's primary
+ * first, and a five-step sequential scale, each at 3:1 or more against the surface. They are
+ * not part of the theme contract: a theme that leaves them out inherits the default theme's.
+ */
+export const DATAVIZ_TOKENS = [
+  '--tes-color-dataviz-1',
+  '--tes-color-dataviz-2',
+  '--tes-color-dataviz-3',
+  '--tes-color-dataviz-4',
+  '--tes-color-dataviz-5',
+  '--tes-color-dataviz-6',
+  '--tes-color-dataviz-seq-1',
+  '--tes-color-dataviz-seq-2',
+  '--tes-color-dataviz-seq-3',
+  '--tes-color-dataviz-seq-4',
+  '--tes-color-dataviz-seq-5',
+] as const;
+export type TesDatavizToken = (typeof DATAVIZ_TOKENS)[number];

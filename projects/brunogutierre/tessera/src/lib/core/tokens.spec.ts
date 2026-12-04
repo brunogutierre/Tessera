@@ -1,7 +1,7 @@
 import { contrast, resolveColor, toRgba } from '../../test-utils/color';
 import { loadTesseraStyles, readStyle } from '../../test-utils/styles';
 import { TES_CONTRAST_PAIRS } from './contrast';
-import { SEMANTIC_TOKENS, TES_THEMES } from './tokens';
+import { DATAVIZ_TOKENS, SEMANTIC_TOKENS, TES_THEMES } from './tokens';
 import type { TesThemeName } from './tokens';
 
 type Mode = 'light' | 'dark';
@@ -49,10 +49,10 @@ describe('design tokens', () => {
   });
 
   describe.each(TES_THEMES)('%s theme', (theme) => {
-    it('declares exactly the semantic token set', async () => {
+    it('declares exactly the semantic and chart token sets', async () => {
       const css = await readStyle(`themes/${theme}.css`);
       const declared = new Set([...css.matchAll(/(--tes-[a-z0-9-]+)\s*:/g)].map((m) => m[1]));
-      expect([...declared].sort()).toEqual([...SEMANTIC_TOKENS].sort());
+      expect([...declared].sort()).toEqual([...SEMANTIC_TOKENS, ...DATAVIZ_TOKENS].sort());
     });
 
     it('resolves every semantic token', () => {

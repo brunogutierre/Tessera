@@ -29,7 +29,9 @@
     "test:stories": "node scripts/test-stories.mjs",
     "changeset": "changeset",
     "version-packages": "changeset version && prettier --write \"**/CHANGELOG.md\"",
-    "test:tokens": "npm test -w @brunogutierre/tessera-tokens"
+    "test:tokens": "npm test -w @brunogutierre/tessera-tokens",
+    "tokens:sync": "npm run build -w @brunogutierre/tessera-tokens && node scripts/sync-tokens.mjs",
+    "check:tokens": "npm run build -w @brunogutierre/tessera-tokens && node scripts/sync-tokens.mjs --check"
   },
   "dependencies": {
     "@angular/aria": "22.2.6",

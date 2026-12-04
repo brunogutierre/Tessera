@@ -36,6 +36,7 @@ Then export it from `src/public-api.ts` and add it to the README component table
 
 ## Styles
 
+- **Theme and primitive CSS is generated.** Edit the DTCG source in `packages/tokens/src`, then run `npm run tokens:sync`; never edit `styles/tokens/` or `styles/themes/*.css` by hand. The token tests fail when the copy is out of date.
 - Read **semantic tokens** only (`--tes-color-*`, `--tes-space-*`, `--tes-control-height-*`, …), never primitives (`--tes-palette-*`).
 - Expose a few **component tokens** as public overrides that fall back to semantic tokens: `var(--tes-button-radius, var(--tes-radius-md))`.
 - Internal variables start with `--_` (`--_bg`, `--_height`) and are set per variant.
