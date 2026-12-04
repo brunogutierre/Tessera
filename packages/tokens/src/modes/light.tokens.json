@@ -42,7 +42,18 @@
     "info-hover": { "$value": "{light.color.info-hover}" },
     "on-info": { "$value": "{light.color.on-info}" },
     "info-subtle": { "$value": "{light.color.info-subtle}" },
-    "info-text": { "$value": "{light.color.info-text}" }
+    "info-text": { "$value": "{light.color.info-text}" },
+    "dataviz-1": { "$value": "{light.color.dataviz-1}" },
+    "dataviz-2": { "$value": "{light.color.dataviz-2}" },
+    "dataviz-3": { "$value": "{light.color.dataviz-3}" },
+    "dataviz-4": { "$value": "{light.color.dataviz-4}" },
+    "dataviz-5": { "$value": "{light.color.dataviz-5}" },
+    "dataviz-6": { "$value": "{light.color.dataviz-6}" },
+    "dataviz-seq-1": { "$value": "{light.color.dataviz-seq-1}" },
+    "dataviz-seq-2": { "$value": "{light.color.dataviz-seq-2}" },
+    "dataviz-seq-3": { "$value": "{light.color.dataviz-seq-3}" },
+    "dataviz-seq-4": { "$value": "{light.color.dataviz-seq-4}" },
+    "dataviz-seq-5": { "$value": "{light.color.dataviz-seq-5}" }
   },
   "shadow": {
     "$type": "shadow",

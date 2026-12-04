@@ -2,7 +2,7 @@
 
 The design tokens of [Tessera](https://github.com/brunogutierre/Tessera), from one source in the [W3C Design Tokens (DTCG) 2025.10](https://www.designtokens.org/tr/2025.10/) format.
 
-> Work in progress (roadmap Phase 2): dataviz palettes follow, then Tessera itself consumes this package.
+> Work in progress (roadmap Phase 2): next, Tessera itself consumes this package.
 
 ## Use it
 
@@ -58,6 +58,10 @@ Colors use DTCG color objects in the OKLCH color space:
 ```json
 "600": { "$value": { "colorSpace": "oklch", "components": [0.52, 0.165, 258] } }
 ```
+
+### Chart colors
+
+Each theme has 6 categorical colors (`--tes-color-dataviz-1` to `-6`, starting with the theme's primary hue) and a 5-step sequential ramp of the primary hue (`--tes-color-dataviz-seq-1` to `-5`, faint to strong in both modes). Every categorical color stands out from the page and surfaces at 3:1 in light and dark (WCAG 1.4.11), which the tests check. Color alone never identifies a series: pair it with labels, markers or patterns.
 
 ### Tailwind CSS v4
 

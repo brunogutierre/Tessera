@@ -47,7 +47,18 @@
       "info-hover": { "$value": "{palette.sky.700}" },
       "on-info": { "$value": "{palette.white}" },
       "info-subtle": { "$value": "{palette.sky.100}" },
-      "info-text": { "$value": "{palette.sky.700}" }
+      "info-text": { "$value": "{palette.sky.700}" },
+      "dataviz-1": { "$value": "{palette.blue.600}" },
+      "dataviz-2": { "$value": "{palette.amber.600}" },
+      "dataviz-3": { "$value": "{palette.teal.600}" },
+      "dataviz-4": { "$value": "{palette.red.600}" },
+      "dataviz-5": { "$value": "{palette.indigo.600}" },
+      "dataviz-6": { "$value": "{palette.green.600}" },
+      "dataviz-seq-1": { "$value": "{palette.blue.100}" },
+      "dataviz-seq-2": { "$value": "{palette.blue.300}" },
+      "dataviz-seq-3": { "$value": "{palette.blue.500}" },
+      "dataviz-seq-4": { "$value": "{palette.blue.700}" },
+      "dataviz-seq-5": { "$value": "{palette.blue.900}" }
     },
     "shadow": {
       "$type": "shadow",
@@ -128,7 +139,18 @@
       "info-hover": { "$value": "{palette.sky.300}" },
       "on-info": { "$value": "{palette.sky.950}" },
       "info-subtle": { "$value": "{palette.sky.950}" },
-      "info-text": { "$value": "{palette.sky.300}" }
+      "info-text": { "$value": "{palette.sky.300}" },
+      "dataviz-1": { "$value": "{palette.blue.400}" },
+      "dataviz-2": { "$value": "{palette.amber.400}" },
+      "dataviz-3": { "$value": "{palette.teal.400}" },
+      "dataviz-4": { "$value": "{palette.red.400}" },
+      "dataviz-5": { "$value": "{palette.indigo.400}" },
+      "dataviz-6": { "$value": "{palette.green.400}" },
+      "dataviz-seq-1": { "$value": "{palette.blue.900}" },
+      "dataviz-seq-2": { "$value": "{palette.blue.700}" },
+      "dataviz-seq-3": { "$value": "{palette.blue.500}" },
+      "dataviz-seq-4": { "$value": "{palette.blue.300}" },
+      "dataviz-seq-5": { "$value": "{palette.blue.100}" }
     },
     "shadow": {
       "$type": "shadow",

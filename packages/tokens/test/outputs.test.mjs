@@ -49,7 +49,7 @@ for (const theme of ['enterprise', 'fintech', 'care']) {
     test(`figma/${theme}.${mode}.tokens.json holds every semantic token`, async () => {
       const file = JSON.parse(await readFile(`${DIST}figma/${theme}.${mode}.tokens.json`, 'utf8'));
       const count = Object.values(file).reduce((n, group) => n + Object.keys(group).length, 0);
-      assert.equal(count, 85); // 86 semantic tokens, minus untyped font-variant-numeric
+      assert.equal(count, 96); // 97 semantic tokens, minus untyped font-variant-numeric
       assert.equal(file.color.primary.$value.colorSpace, 'oklch');
       assert.match(file.shadow.md.$value, /^0 \d+px/);
     });

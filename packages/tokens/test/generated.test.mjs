@@ -17,7 +17,9 @@ for (const theme of ['enterprise', 'fintech', 'care']) {
   test(`themes/${theme}.css gives the same values in light and dark`, async () => {
     const generated = declarations(await dist(`themes/${theme}.css`));
     const written = declarations(await readStyles(`themes/${theme}.css`));
-    assert.deepEqual([...generated.keys()].sort(), [...written.keys()].sort());
+    // Chart colors are new in the tokens package; Tessera's CSS gets them with the switch-over.
+    const existing = [...generated.keys()].filter((name) => !name.startsWith('color-dataviz'));
+    assert.deepEqual(existing.sort(), [...written.keys()].sort());
     for (const mode of ['light', 'dark']) {
       for (const [name, value] of written) {
         assert.equal(
