@@ -2,8 +2,6 @@
 
 ## Where Tessera stands (0.2.0)
 
-**Strengths**
-
 - Modern Angular 22: standalone, signals, OnPush, zoneless-ready, Signal Forms `FormValueControl`
 - Accessibility built in: `@angular/aria` and CDK behavior, and an axe matrix over 6 theme/mode combinations
 - 35 components, including table, tree, calendar and date picker
@@ -11,46 +9,81 @@
 - A typed extension API (theme registry, `data-tes-part`, contrast pairs), already used by [TesseraThemes](https://github.com/brunogutierre/TesseraThemes)
 - Visual regression baselines and npm publishing with provenance
 
-**Gaps**
-
-- No adoption signal yet. Free alternatives are well known (Angular Material, PrimeNG, Taiga UI, Spartan).
-- Angular only: teams on other stacks can't use any part of it.
-- Storybook is the only documentation. There is no landing page or guides.
-- No Figma assets and no page-level blocks or templates.
-
 ## Direction
 
-1. **Keep the components in Angular.** The niche is modern, accessible Angular for back-office, fintech and healthcare apps.
-2. **Make the design language framework-agnostic.** Tokens move to their own package, generated from a single [DTCG](https://www.designtokens.org/) source into CSS, SCSS, TypeScript, a Tailwind preset and Figma Variables. Any stack can then use the Tessera look.
-3. **Open core.** Everything here stays MIT: all components, themes, the tokens package, TesseraThemes and a set of sample blocks. A separate commercial **Tessera Pro** adds full page templates and a Figma kit.
+1. **One design language, more than one framework.** The Angular components stay first-class. A React package built on [React Aria Components](https://react-aria.adobe.com/) renders the same classes, parts and state attributes, so both frameworks share one set of tokens and one component stylesheet.
+2. **Tokens from a single standard source.** Tokens move to a package generated from [W3C DTCG 2025.10](https://www.designtokens.org/tr/2025.10/) JSON into CSS, SCSS, TypeScript, a Tailwind v4 preset and Figma Variables, so any stack can use the Tessera look.
+3. **Quality you can check.** WCAG 2.2 AA (with an EN 301 549 / European Accessibility Act note), server rendering, RTL, forced colors, bundle budgets and Lighthouse budgets are tested in CI and shown as public numbers.
+4. **Real products, not only stories.** A separate showcase repository hosts live demo products for fictional companies, built from the published packages exactly as a customer would use them.
+5. **Open core.** Every component, theme, token and package in this repository stays MIT, as does TesseraThemes and the open-source clinic portal in the showcase. A separate commercial **Tessera Pro** offers the source of the full demo products as page templates. Pro never holds back fixes or accessibility work from the open packages.
 
-## Step by step (this repository)
+## Target architecture
 
-1. `docs`: README hero and badges; GitHub description, topics and homepage
-2. `feat(tokens)`: DTCG source for primitives and semantic tokens (3 themes × 2 modes) in a new `@brunogutierre/tessera-tokens` package
-3. `build(tokens)`: Style Dictionary pipeline that outputs CSS custom properties, SCSS and TypeScript constants
-4. `feat(tokens)`: Tailwind v4 `@theme` preset and Figma Variables / Tokens Studio export
-5. `refactor`: Tessera consumes the generated CSS. Gate: zero visual diff on the existing baselines.
-6. `docs`: landing page and MDX guides in Storybook (getting started, theming, tokens, extending). A separate docs app is rejected as duplicated effort.
-7. `feat(docs)`: theme builder: pick a brand hue and contrast level, preview live, export token JSON
-8. `docs(examples)`: StackBlitz starters, one for Angular and one for plain HTML/React using only the tokens package
-9. `feat(blocks)`: three free sample blocks (login, settings page, data table with filters)
-10. `chore(release)`: OIDC publish for the tokens package, Tessera 0.3.0, TesseraThemes 0.1.0 on npm
+```
+Tessera (npm workspaces, lockstep versions)
+  packages/tokens     @brunogutierre/tessera-tokens   DTCG source → CSS, SCSS, TS, Tailwind v4, Figma Variables
+  packages/styles     @brunogutierre/tessera-styles   framework-agnostic component CSS (classes, ARIA states, data-tes-part)
+  projects/…/tessera  @brunogutierre/tessera          Angular components (@angular/aria + CDK)
+  packages/react      @brunogutierre/tessera-react    React 19 components (React Aria Components)
 
-## Tessera Pro (planned)
+TesseraThemes        seasonal themes on the public hooks (work in both frameworks)
+TesseraShowcase      landing page, live demos and the open-source clinic portal
+```
 
-A commercial add-on, delivered as source:
+## Phases
 
-- **Page templates and blocks**: admin dashboard, CRUD list and detail, auth flows, settings, billing, analytics. They grow from the current showcase pages and come in all three themes and both modes.
-- **Figma kit**: token variables (generated from the tokens package) plus a component library.
-- Priority issues.
+Each phase ends with something visible: a release, a demo or a page.
 
-Pro never holds back fixes or accessibility work from the open components.
+### Phase 1: Seasonal launch and storefront
 
-## Extras
+- TesseraThemes: festive icons, seals, garland and ambient effects, showcase pages, visual tests, release 0.1.0
+- This repository: README and roadmap, contributor and security policies, issue and PR templates
+- Storybook landing page and guides: getting started, theming, extending, accessibility
 
-- RTL showcase and `dir` testing in the story matrix
-- More free themes contributed through the theme registry
-- Dataviz tokens (categorical and sequential palettes) for charts
-- Schematics: `ng add @brunogutierre/tessera`
-- "Built with Tessera" gallery, starting with [AtlasMTL](https://github.com/brunogutierre/AtlasMTL)
+### Phase 2: Design tokens
+
+- npm workspaces and Changesets
+- DTCG source for primitives and for semantic tokens of 3 themes × 2 modes
+- Style Dictionary build: CSS, SCSS, TypeScript, Tailwind v4 preset, Figma Variables, dataviz palettes
+- Tessera consumes the generated tokens. Gate: zero visual diff.
+- Theme builder in Storybook: brand hue, contrast, radius and density, with a live preview and token export
+- Release: `tessera-tokens` 0.1.0 and Tessera 0.3.0
+
+### Phase 3: Shared styles and quality gates
+
+- `tessera-styles` package and a documented styling contract
+- Component CSS moves from `:host` selectors to shared class selectors, one component family per PR. Gate: zero visual diff.
+- Server-render smoke test for every component
+- RTL and forced colors in the story and visual matrix
+- Bundle size budgets, coverage and OpenSSF Scorecard badges
+- Release 0.4.0 with migration notes
+
+### Phase 4: React
+
+- `tessera-react` package: Vite library mode, React Storybook, browser tests, axe matrix and a cross-framework contract test
+- First 15 components: Button, Badge, Card, Alert, Avatar, Spinner, Skeleton, form field and text field, Checkbox, Radio, Switch, Select, Menu, Tooltip, Tabs, Dialog, Toast, Table
+- Composed Angular and React Storybooks, `llms.txt`, StackBlitz starters (Angular, React, Tailwind with tokens only)
+- Release: `tessera-react` 0.1.0 and all packages 0.5.0
+
+### Phase 5: Showcase and the open-source clinic portal
+
+- New `TesseraShowcase` repository: prerendered, zoneless, deployed to GitHub Pages with Lighthouse budgets
+- An open-source patient portal (Care theme): sign-in, dashboard, appointment booking, records and messages; English and Canadian French, RTL toggle, Playwright and axe on every route, accessibility statement
+
+### Phase 6: Tessera Pro and the live demos
+
+- Demo products for fictional companies: an admin console (Angular, Enterprise), a digital bank (React, Fintech) and a seasonal store (TesseraThemes)
+- All demos live on the showcase site, plus a pricing page
+
+### Phase 7: Parity and 1.0
+
+- The remaining React components
+- `ng add @brunogutierre/tessera`
+- Per-component WCAG 2.2 mapping and keyboard maps
+- 1.0.0 for all packages: API freeze and a deprecation policy
+
+## Later
+
+- Date range selection and a month/year view in the calendar
+- More free themes through the theme registry
+- Storybook 11 once `@storybook/angular-vite` leaves preview
