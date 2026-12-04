@@ -57,15 +57,24 @@ function resolveAliases(tokens) {
     }
     return value;
   };
+  /** The last token of an alias chain: "palette.blue.600" for color.primary in light mode. */
+  const end = (path) => {
+    const { value } = tokens.get(path);
+    const match = typeof value === 'string' ? ALIAS.exec(value) : null;
+    return match ? end(match[1]) : path;
+  };
   return new Map(
-    [...tokens].map(([path, token]) => [
-      path,
-      {
-        ...token,
-        alias: ALIAS.exec(token.value)?.[1],
-        value: resolve(token.value, new Set([path])),
-      },
-    ]),
+    [...tokens].map(([path, token]) => {
+      const last = end(path);
+      return [
+        path,
+        {
+          ...token,
+          ref: last === path ? undefined : last,
+          value: resolve(token.value, new Set([path])),
+        },
+      ];
+    }),
   );
 }
 
@@ -87,6 +96,10 @@ export async function loadResolver(path) {
     ),
     /** Resolves one permutation, such as { theme: 'care', mode: 'dark' }. */
     async resolve(inputs = {}) {
+      return resolveAliases(flatten(await this.tree(inputs)));
+    },
+    /** The merged DTCG tree of one permutation, aliases kept (for Style Dictionary). */
+    async tree(inputs = {}) {
       const tree = {};
       for (const entry of doc.resolutionOrder) {
         const [kind, name] = pointer(entry.$ref);
@@ -98,7 +111,7 @@ export async function loadResolver(path) {
           merge(tree, await sources(modifier.contexts[context]));
         }
       }
-      return resolveAliases(flatten(tree));
+      return tree;
     },
   };
 }

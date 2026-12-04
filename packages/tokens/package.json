@@ -24,13 +24,30 @@
   },
   "type": "module",
   "files": [
-    "src",
-    "dist"
+    "dist",
+    "src"
   ],
   "scripts": {
-    "test": "node --test \"test/*.test.mjs\""
+    "build": "node scripts/build.mjs",
+    "test": "npm run build && node --test \"test/*.test.mjs\""
   },
   "publishConfig": {
     "access": "public"
-  }
+  },
+  "devDependencies": {
+    "style-dictionary": "5.8.0"
+  },
+  "exports": {
+    "./css/*": "./dist/css/*",
+    "./scss/*": "./dist/scss/*",
+    "./ts/*": {
+      "types": "./dist/ts/*.d.ts",
+      "default": "./dist/ts/*.js"
+    },
+    "./resolver": "./src/tessera.resolver.json",
+    "./package.json": "./package.json"
+  },
+  "sideEffects": [
+    "*.css"
+  ]
 }
