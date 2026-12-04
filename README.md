@@ -22,9 +22,9 @@ Start with the **Showcase** pages in Storybook: a purchase-order back office (En
 
 - **Accessible by default, and proven.** Every story runs axe (WCAG 2.2 AA) in all six theme and mode combinations, and unit tests check 49 contrast pairs per combination. Keyboard behavior follows the ARIA Authoring Practices.
 - **Modern Angular only.** Standalone components, signals, OnPush, zoneless-ready and Signal Forms `FormValueControl`, with no `ControlValueAccessor` anywhere.
-- **Themes are data, not forks.** Tokens are CSS custom properties in cascade layers, so themes switch at runtime, a subtree can carry its own theme, and app CSS always wins without `!important`.
+- **Themes are data, not forks.** Tokens are CSS custom properties in cascade layers, so themes switch at runtime, a subtree can carry its own theme, and app CSS always wins without `!important`. A [theme builder](https://brunogutierre.github.io/Tessera/?path=/story/tools-theme-builder--theme-builder) turns a brand hue into a checked theme, exported as CSS or DTCG tokens.
 - **Open to extension.** A typed theme registry, `data-tes-part` styling hooks and exported contrast pairs let packages such as [TesseraThemes](https://github.com/brunogutierre/TesseraThemes) add themes without forking.
-- **Tested like a product.** About 98% line coverage in a real browser, 79 visual baselines rendered in the official Playwright container, and npm releases with provenance through OIDC trusted publishing.
+- **Tested like a product.** About 98% line coverage in a real browser, 81 visual baselines rendered in the official Playwright container, and npm releases with provenance through OIDC trusted publishing.
 
 ## Goal
 
@@ -181,7 +181,7 @@ Every built-in string (button names, screen-reader text, the paginator summary) 
 - **Storybook on Vite (`@storybook/angular-vite`).** It is the only Angular framework that runs stories as Vitest tests. It is still marked preview, so versions are pinned exactly; the fallback is `@storybook/angular`.
 - **Every story is a test, in every theme.** `npm run test:stories` renders each story in Chromium, runs its play function and fails on any axe violation, once per theme and mode, sequentially to keep memory low.
 - **Unit tests run in a real browser.** Components rely on the Popover API, focus, `:focus-visible`, `matchMedia` and the CSS cascade; jsdom fakes or lacks all of them. Coverage gate: 80% (currently about 98% of lines).
-- **Visual baselines are rendered in the official Playwright container,** locally with podman and in CI, because screenshots only compare reliably with the same browser build and fonts. The per-pixel tolerance is tight (0.02), so a subtle surface color change is caught. The suite holds 79 images: every component in Enterprise light and Fintech dark, open overlays, and the showcase pages in both modes.
+- **Visual baselines are rendered in the official Playwright container,** locally with podman and in CI, because screenshots only compare reliably with the same browser build and fonts. The per-pixel tolerance is tight (0.02), so a subtle surface color change is caught. The suite holds 81 images: every component in Enterprise light and Fintech dark, open overlays, and the showcase pages in both modes.
 - **Lint enforces the conventions.** It checks the `tes` selector prefix, OnPush and signals, so reviews can focus on behavior. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Repository layout

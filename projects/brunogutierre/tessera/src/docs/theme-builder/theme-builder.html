@@ -1,0 +1,168 @@
+<div class="builder">
+  <form class="controls" aria-label="Brand options" (submit)="$event.preventDefault()">
+    <tes-form-field label="Theme name">
+      <input tes-input [value]="name()" (input)="setName($event)" />
+    </tes-form-field>
+
+    <tes-form-field label="Base theme" hint="Fonts, neutrals and status colors">
+      <tes-select [options]="bases" [value]="options().base" (valueChange)="setBase($event)" />
+    </tes-form-field>
+
+    <div class="hue">
+      <label for="tes-builder-hue">Brand hue</label>
+      <output for="tes-builder-hue">{{ options().hue }}°</output>
+      <input
+        id="tes-builder-hue"
+        type="range"
+        tes-slider
+        min="0"
+        max="359"
+        [value]="options().hue"
+        (input)="setHue($event)"
+      />
+      <div class="ramp" aria-hidden="true">
+        @for (level of levels; track level) {
+          <span [style.background]="ramp()[level]"></span>
+        }
+      </div>
+    </div>
+
+    <fieldset tes-fieldset legend="Chroma" orientation="horizontal">
+      @for (c of chromas; track c.value) {
+        <label tes-choice
+          ><input
+            type="radio"
+            tes-radio
+            name="chroma"
+            [checked]="options().chroma === c.value"
+            (change)="set('chroma', c.value)"
+          />
+          {{ c.label }}</label
+        >
+      }
+    </fieldset>
+
+    <fieldset tes-fieldset legend="Brand contrast" orientation="horizontal">
+      @for (c of contrasts; track c.value) {
+        <label tes-choice
+          ><input
+            type="radio"
+            tes-radio
+            name="contrast"
+            [checked]="options().contrast === c.value"
+            (change)="set('contrast', c.value)"
+          />
+          {{ c.label }}</label
+        >
+      }
+    </fieldset>
+
+    <fieldset tes-fieldset legend="Corner radius" orientation="horizontal">
+      @for (r of radii; track r.value) {
+        <label tes-choice
+          ><input
+            type="radio"
+            tes-radio
+            name="radius"
+            [checked]="options().radius === r.value"
+            (change)="set('radius', r.value)"
+          />
+          {{ r.label }}</label
+        >
+      }
+    </fieldset>
+
+    <fieldset tes-fieldset legend="Density" orientation="horizontal">
+      @for (d of densities; track d.value) {
+        <label tes-choice
+          ><input
+            type="radio"
+            tes-radio
+            name="density"
+            [checked]="options().density === d.value"
+            (change)="set('density', d.value)"
+          />
+          {{ d.label }}</label
+        >
+      }
+    </fieldset>
+  </form>
+
+  <div class="previews">
+    @for (mode of modes; track mode) {
+      <section
+        #preview
+        class="preview"
+        [attr.data-tes-theme]="options().base"
+        [attr.data-tes-mode]="mode"
+        [style]="tokens()"
+        [attr.aria-label]="mode === 'light' ? 'Light preview' : 'Dark preview'"
+      >
+        <h2>Quarterly report</h2>
+        <p class="muted">Revenue is up 12% on the same quarter last year.</p>
+        <div class="row">
+          <button tes-button variant="primary">Publish</button>
+          <button tes-button variant="outline">Preview</button>
+          <button tes-button variant="ghost">Cancel</button>
+        </div>
+        <tes-form-field label="Report title">
+          <input tes-input value="Q3 results" />
+        </tes-form-field>
+        <div class="row">
+          <label tes-choice><input type="checkbox" tes-checkbox checked /> Notify team</label>
+          <label tes-choice><input type="checkbox" tes-switch checked /> Public</label>
+          <tes-badge tone="success">On track</tes-badge>
+        </div>
+        <tes-progress [value]="68" label="Upload" showValue />
+        <tes-alert tone="info">Charts use the brand color first.</tes-alert>
+        <tes-card>
+          <h3 tesCardHeader>Revenue by region</h3>
+          <div class="chart" role="img" aria-label="Bar chart of six regions">
+            @for (h of bars; track $index) {
+              <span
+                [style.block-size.%]="h"
+                [style.background]="'var(--tes-color-dataviz-' + ($index + 1) + ')'"
+              ></span>
+            }
+          </div>
+        </tes-card>
+      </section>
+    }
+  </div>
+
+  <section class="report" aria-labelledby="tes-builder-contrast">
+    <h2 id="tes-builder-contrast">Contrast</h2>
+    @if (failures().length === 0) {
+      <tes-alert tone="success">
+        All {{ pairCount }} pairs pass WCAG 2.2 AA in light and dark mode.
+      </tes-alert>
+    } @else {
+      <tes-alert tone="warning" heading="Some pairs fail WCAG 2.2 AA">
+        Try another hue, less chroma or enhanced contrast.
+      </tes-alert>
+      <ul>
+        @for (f of failures(); track f.mode + f.pair) {
+          <li>
+            <strong>{{ f.mode }}</strong> {{ f.pair }}: {{ f.ratio }}:1 (needs {{ f.min }}:1)
+          </li>
+        }
+      </ul>
+    }
+  </section>
+
+  <section class="export" aria-labelledby="tes-builder-export">
+    <h2 id="tes-builder-export">Export</h2>
+    <tes-tabs label="Export format" [(selected)]="format">
+      <tes-tab-panel value="css" label="CSS">
+        <pre tabindex="0" aria-label="CSS"><code>{{ css() }}</code></pre>
+      </tes-tab-panel>
+      <tes-tab-panel value="dtcg" label="DTCG tokens">
+        <pre tabindex="0" aria-label="DTCG tokens"><code>{{ dtcg() }}</code></pre>
+      </tes-tab-panel>
+    </tes-tabs>
+    <div class="row">
+      <button tes-button variant="primary" (click)="copy()">Copy</button>
+      <span role="status">{{ copied() }}</span>
+    </div>
+  </section>
+</div>
