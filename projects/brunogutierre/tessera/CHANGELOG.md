@@ -4,6 +4,19 @@ All notable changes to `@brunogutierre/tessera` are documented here. The format 
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [0.3.0] - 2026-12-03
+
+Tessera's tokens now come from one W3C DTCG source, published as `@brunogutierre/tessera-tokens` with the same version. Values are identical: every visual baseline passes unchanged.
+
+### Added
+
+- Chart colors in every theme and mode: `--tes-color-dataviz-1` to `-6` (categorical, the theme's primary first, 3:1 on every surface) and `--tes-color-dataviz-seq-1` to `-5` (sequential). They are listed in the new `DATAVIZ_TOKENS` export and stay out of the `SEMANTIC_TOKENS` theme contract, so existing theme packages keep working.
+- Storybook: a theme builder (Tools/Theme builder) that turns a brand hue into contrast-checked tokens, exported as CSS or DTCG.
+
+### Changed
+
+- `styles/tokens/primitives.css` and `styles/themes/*.css` are generated from `@brunogutierre/tessera-tokens`. Paths and values are unchanged.
+
 ## [0.2.0] - 2026-11-12
 
 Hooks for theme packages, such as `@brunogutierre/tessera-themes`. All changes are additive.
