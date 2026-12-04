@@ -1,0 +1,51 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Guides/Accessibility" />
+
+# Accessibility
+
+Tessera targets **WCAG 2.2 level AA**. This page lists what the components guarantee, how that is tested, and what stays the responsibility of the app that uses them.
+
+## Standards
+
+| Standard                                                                 | How Tessera relates to it                                                                                                       |
+| ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
+| [WCAG 2.2](https://www.w3.org/TR/WCAG22/) AA                             | The target for every component, theme and mode                                                                                  |
+| [WAI-ARIA Authoring Practices](https://www.w3.org/WAI/ARIA/apg/)         | Roles, states and keyboard behavior of composite widgets (menu, listbox, tabs, tree, date grid)                                 |
+| [EN 301 549](https://www.etsi.org/deliver/etsi_en/301500_301599/301549/) | The European standard behind the European Accessibility Act. Its web requirements are WCAG AA, so WCAG 2.2 AA covers them today |
+
+A component library cannot make an app conformant on its own: conformance is a property of the finished pages. Tessera removes the hard parts (focus, keyboard, names, contrast, announcements) so the app only has to use the components as documented.
+
+## What the components guarantee
+
+- **Keyboard.** Everything works without a mouse. Composite widgets have a single tab stop and arrow keys inside, as the Authoring Practices describe. Dialogs trap focus and return it to the trigger.
+- **Visible focus.** A focus ring of 2px or more (3px in Care) with at least 3:1 contrast in every theme and mode, never a shadow alone (WCAG 2.4.7, 2.4.11).
+- **Names and states.** Every interactive element has an accessible name. Icon-only buttons warn in development when they have none. Expanded, selected, checked, invalid and sorted states are exposed through ARIA.
+- **Contrast.** 49 foreground and background pairs are measured in a real browser for every theme and mode: 4.5:1 for text, 3:1 for borders, focus rings and icons (WCAG 1.4.3, 1.4.11).
+- **Target size.** Controls stay at 24 by 24 CSS pixels or more, even in the dense Enterprise theme (WCAG 2.5.8).
+- **Never color alone.** Alerts and toasts speak their tone first ("Warning: …"), badges carry text, stats speak the direction of a change, selected rows add a bar (WCAG 1.4.1).
+- **Announcements.** Toasts, the paginator range, the calendar month and autocomplete results use live regions, and alerts can opt in to one; tooltips are hoverable, dismissible and persistent (WCAG 1.4.13).
+- **User preferences.** Reduced motion stops animations, components that draw their shape with backgrounds have forced-colors (Windows High Contrast) styles, text can be enlarged to 200% because sizes are in rem, and right-to-left layouts mirror.
+
+## How it is tested
+
+| Test              | What it checks                                                                   |
+| ----------------- | -------------------------------------------------------------------------------- |
+| Unit tests        | Roles, names, states and keyboard behavior in real Chromium, for every component |
+| Story tests       | axe-core (WCAG 2.2 A and AA rules) on every story, in all 3 themes × 2 modes     |
+| Contrast tests    | `TES_CONTRAST_PAIRS` resolved from the live tokens in all 6 combinations         |
+| Visual regression | Focus rings, states and open overlays in Playwright screenshots                  |
+
+Automated tools find only part of the issues, which is why the keyboard behavior and the ARIA states of each component are also covered by unit tests. Screen-reader testing (NVDA, VoiceOver) is planned as a per-component conformance table on the roadmap.
+
+## What stays the app's responsibility
+
+- **Labels and text.** Give every field a label (use `tes-form-field`) and every icon-only button an `aria-label`. Write clear error messages and say how to fix them.
+- **When errors appear.** `tes-form-field` shows the message it is given. Show it after the user leaves the field or submits, and move focus to the first error on submit.
+- **Page structure.** Headings in order, landmarks (`header`, `nav`, `main`), a page `<title>` and the `lang` attribute.
+- **Custom colors.** If you change semantic tokens or add a theme, test it against `TES_CONTRAST_PAIRS`, as the built-in themes are.
+- **Content.** Alternative text for images, captions for media, and plain language.
+
+## Reporting a problem
+
+Accessibility bugs are treated as bugs, not features, and their fixes ship in patch releases. Open an issue with the component, the browser and the assistive technology you used.

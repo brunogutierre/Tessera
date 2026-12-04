@@ -63,7 +63,7 @@ for (const [theme, mode] of [
 }
 
 // MDX documentation pages: they render Markdown (tables need remark-gfm), not components.
-const DOC_PAGES = ['introduction--docs', 'foundations-theming--docs'];
+const DOC_PAGES = ['introduction--docs', 'foundations-theming--docs', 'guides-accessibility--docs'];
 test.describe('docs', () => {
   for (const id of DOC_PAGES) {
     test(id, async ({ page }) => {
@@ -71,6 +71,20 @@ test.describe('docs', () => {
       await page.goto(`/iframe.html?id=${id}&viewMode=docs&globals=theme:enterprise;mode:light`);
       await page.waitForSelector('#storybook-docs table');
       await page.evaluate(() => document.fonts.ready);
+      // MDX blocks render progressively: a full-page shot taken too early is cut short.
+      await page.waitForFunction(
+        () => {
+          const w = window as Window & { __lastHeight?: number; __stableSince?: number };
+          const height = document.documentElement.scrollHeight;
+          if (height !== w.__lastHeight) {
+            w.__lastHeight = height;
+            w.__stableSince = performance.now();
+          }
+          return performance.now() - (w.__stableSince ?? 0) > 500;
+        },
+        undefined,
+        { polling: 100 },
+      );
       await page.waitForTimeout(500);
       await expect(page).toHaveScreenshot(`docs/${id}.png`, { fullPage: true });
     });
