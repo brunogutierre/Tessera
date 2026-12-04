@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/brunogutierre/Tessera/security/advisories/new
+    about: Report security issues privately, never in a public issue.
+  - name: Documentation and examples
+    url: https://brunogutierre.github.io/Tessera/
+    about: Live Storybook with every component, theme and guide.
