@@ -42,6 +42,9 @@ jobs:
       - name: Unit tests with coverage
         run: npm run test:coverage
 
+      - name: Design tokens tests
+        run: npm run test:tokens
+
       - name: Build and check the package
         run: npm run check:package
 
