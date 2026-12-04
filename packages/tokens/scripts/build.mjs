@@ -5,6 +5,8 @@ import StyleDictionary from 'style-dictionary';
 import { loadResolver } from '../lib/resolve.mjs';
 import { primitivesCss, themeCss } from '../lib/css.mjs';
 import { color } from '../lib/css-value.mjs';
+import { tailwindCss } from '../lib/tailwind.mjs';
+import { variablesJson } from '../lib/figma.mjs';
 
 // Keep OKLCH: Style Dictionary's color/css would convert to hex and lose the color space.
 StyleDictionary.registerTransform({
@@ -53,6 +55,19 @@ await writeFile(
 ${resolver.modifiers.theme.map((t) => `@import './themes/${t}.css';`).join('\n')}
 `,
 );
+
+// Tailwind CSS v4 theme.
+await mkdir(at('dist/tailwind'), { recursive: true });
+await writeFile(at('dist/tailwind/theme.css'), HEADER + tailwindCss(any));
+
+// Variables for Figma and Tokens Studio, one file per theme and mode.
+await mkdir(at('dist/figma'), { recursive: true });
+for (const theme of resolver.modifiers.theme) {
+  for (const mode of resolver.modifiers.mode) {
+    const tokens = await resolver.resolve({ theme, mode });
+    await writeFile(at(`dist/figma/${theme}.${mode}.tokens.json`), variablesJson(tokens));
+  }
+}
 
 // SCSS variables and TypeScript constants, one file per theme and mode, through Style Dictionary.
 const semantic = (token) => !['palette', 'size', 'time', 'light', 'dark'].includes(token.path[0]);
