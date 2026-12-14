@@ -20,6 +20,8 @@
   font-family: var(--tl-font);
   font-size: 16px;
   line-height: 1.55;
+  /* The Markdown sections below keep the same rhythm as the landing's own sections. */
+  padding-block-end: 32px;
 }
 
 /* The Markdown below the landing uses the same face, so the page reads as one document. */
