@@ -1,16 +1,72 @@
-import { Meta } from '@storybook/addon-docs/blocks';
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks';
+import pkg from '../../package.json';
+import enterprise from '../../../../../visual/__screenshots__/showcase-light-showcase--enterprise-back-office.png';
+import fintech from '../../../../../visual/__screenshots__/showcase-dark-showcase--fintech-dashboard.png';
+import care from '../../../../../visual/__screenshots__/showcase-light-showcase--care-appointment.png';
+import './introduction.css';
 
 <Meta title="Introduction" />
 
-# Tessera
+{/* MDX wraps multi-line text in <p>, so each element keeps its text on one line. */}
 
-**An accessible design system for modern Angular.** 35 components on `@angular/aria` and the Angular CDK, three professional themes with light and dark modes, and an extension API that other packages use to add their own themes.
-
-```bash
-npm install @brunogutierre/tessera @angular/cdk @angular/aria
-```
-
-Use the **Theme**, **Mode** and **Direction** menus in the toolbar to see every story in any combination.
+{/* prettier-ignore */}
+<Unstyled>
+  <div className="tes-landing">
+    <header className="tes-landing__hero">
+      <div className="tes-landing__intro">
+        <p className="tes-landing__release"><a href="https://github.com/brunogutierre/Tessera/blob/main/projects/brunogutierre/tessera/CHANGELOG.md">Version {pkg.version}: design tokens from one DTCG source</a></p>
+        <h1 className="tes-landing__title">Accessible Angular components, themed by tokens</h1>
+        <p className="tes-landing__lead">35 components on <code>@angular/aria</code> and the Angular CDK, three themes in light and dark, and a theme builder that turns your brand color into a contrast-checked theme.</p>
+        <pre className="tes-landing__install"><code>npm install @brunogutierre/tessera @angular/cdk @angular/aria</code></pre>
+        <p className="tes-landing__actions"><a className="tes-landing__primary" href="?path=/story/showcase--enterprise-back-office">Open the showcase</a><a className="tes-landing__secondary" href="?path=/docs/guides-getting-started--docs">Get started</a></p>
+      </div>
+      <div className="tes-landing__mosaic">
+        <a className="tes-landing__tile tes-landing__tile--enterprise" href="?path=/story/showcase--enterprise-back-office"><img src={enterprise} alt="Enterprise theme, light: a purchase-order back office" /></a>
+        <a className="tes-landing__tile tes-landing__tile--fintech" href="?path=/story/showcase--fintech-dashboard"><img src={fintech} alt="Fintech theme, dark: a portfolio dashboard" /></a>
+        <a className="tes-landing__tile tes-landing__tile--care" href="?path=/story/showcase--care-appointment"><img src={care} alt="Care theme, light: an appointment booking form" /></a>
+      </div>
+    </header>
+    <section className="tes-landing__section" aria-labelledby="tes-landing-themes">
+      <h2 id="tes-landing-themes">Three themes, one set of components</h2>
+      <p className="tes-landing__note">A theme is only token values. Switch it with the <strong>Theme</strong>, <strong>Mode</strong> and <strong>Direction</strong> menus in the toolbar, at runtime in your app, or for one part of a page.</p>
+      <ul className="tes-landing__themes">
+        <li className="tes-landing__theme tes-landing__theme--enterprise">
+          <h3>Enterprise</h3>
+          <p>For ERP, back office and admin. Dense and sober: small radii, compact controls, IBM Plex Sans.</p>
+          <a href="?path=/story/showcase--enterprise-back-office">Purchase orders</a>
+        </li>
+        <li className="tes-landing__theme tes-landing__theme--fintech">
+          <h3>Fintech</h3>
+          <p>For trading, banking and dashboards. Dark first, high contrast, tabular numbers, Inter.</p>
+          <a href="?path=/story/showcase--fintech-dashboard">Portfolio dashboard</a>
+        </li>
+        <li className="tes-landing__theme tes-landing__theme--care">
+          <h3>Care</h3>
+          <p>For healthcare and services. Soft and calm: generous spacing, large radii, warm neutrals, Nunito.</p>
+          <a href="?path=/story/showcase--care-appointment">Appointment booking</a>
+        </li>
+      </ul>
+      <p className="tes-landing__note">Seasonal themes for Christmas, Halloween, Easter and Lunar New Year come from <a href="https://brunogutierre.github.io/TesseraThemes/">TesseraThemes</a>, a separate package built only on the public extension API.</p>
+    </section>
+    <section className="tes-landing__section" aria-labelledby="tes-landing-new">
+      <h2 id="tes-landing-new">New in {pkg.version}</h2>
+      <dl className="tes-landing__news">
+        <div>
+          <dt><a href="https://www.npmjs.com/package/@brunogutierre/tessera-tokens">@brunogutierre/tessera-tokens</a></dt>
+          <dd>Every token comes from one W3C DTCG 2025.10 source and ships as CSS, SCSS, TypeScript, a Tailwind v4 theme and files for Figma variables, so you can use the tokens without Angular.</dd>
+        </div>
+        <div>
+          <dt><a href="?path=/story/tools-theme-builder--theme-builder">Theme builder</a></dt>
+          <dd>Pick a brand hue, chroma, radius and density, compare the result in light and dark, check all 98 contrast pairs against WCAG 2.2 AA, and export CSS or DTCG tokens.</dd>
+        </div>
+        <div>
+          <dt>Chart colors</dt>
+          <dd>Six categorical colors and a five-step ramp in every theme and mode, each at 3:1 against the page, so charts stay readable in dark mode.</dd>
+        </div>
+      </dl>
+    </section>
+  </div>
+</Unstyled>
 
 ## Start here
 
@@ -23,16 +79,6 @@ Use the **Theme**, **Mode** and **Direction** menus in the toolbar to see every 
 | Build a theme package or restyle a part | [Foundations: Extending Tessera](?path=/docs/foundations-extending-tessera--docs) |
 | Check what is tested for accessibility  | [Guides: Accessibility](?path=/docs/guides-accessibility--docs)                   |
 | Browse the components                   | [Components: Button](?path=/docs/components-button--docs) and the sidebar         |
-
-## Themes
-
-| Theme          | Built for                    | Character                                                   |
-| -------------- | ---------------------------- | ----------------------------------------------------------- |
-| **Enterprise** | ERP, back office, admin      | Dense and sober: small radii, compact controls              |
-| **Fintech**    | Trading, banking, dashboards | High contrast and data first: dark-first, tabular numbers   |
-| **Care**       | Healthcare and services      | Soft and calm: generous spacing, large radii, warm neutrals |
-
-Each theme has a full showcase screen: a [purchase-order back office](?path=/story/showcase--enterprise-back-office), a [portfolio dashboard](?path=/story/showcase--fintech-dashboard) and an [appointment booking form](?path=/story/showcase--care-appointment). Seasonal themes (Christmas, Halloween, Easter, Lunar New Year) come from [TesseraThemes](https://github.com/brunogutierre/TesseraThemes), a separate package built only on the public extension API.
 
 ## Principles
 
@@ -49,6 +95,7 @@ Each theme has a full showcase screen: a [purchase-order back office](?path=/sto
 | Unit tests        | Real Chromium (Vitest browser mode), about 98% line coverage        |
 | Accessibility     | axe on every story × 3 themes × 2 modes; 49 contrast pairs per mode |
 | Visual regression | 81 Playwright baselines rendered in the official container          |
+| Tokens            | DTCG source checked token by token against the shipped CSS          |
 | Package           | publint, Are the Types Wrong, npm provenance through OIDC           |
 
 Source, changelog and roadmap: [github.com/brunogutierre/Tessera](https://github.com/brunogutierre/Tessera).
