@@ -1,0 +1,104 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Guides/Design tokens" />
+
+# Design tokens
+
+Every color, size, font, radius, shadow and duration in Tessera comes from one source in the [W3C Design Tokens (DTCG) 2025.10](https://www.designtokens.org/tr/2025.10/) format. The [`@brunogutierre/tessera-tokens`](https://www.npmjs.com/package/@brunogutierre/tessera-tokens) package turns that source into files for the web, for build tools and for design tools, so a React app, a marketing site or a Figma library can share the look of an Angular app without using its components.
+
+```bash
+npm install @brunogutierre/tessera-tokens
+```
+
+The Angular package already includes the same CSS. Install the tokens package when you need the tokens somewhere else.
+
+## Pick an output
+
+| You are building…                    | Import                                                             |
+| ------------------------------------ | ------------------------------------------------------------------ |
+| Any web page, with any framework     | `@brunogutierre/tessera-tokens/css/tokens.css`                     |
+| A page with one theme only           | `css/primitives.css`, `css/modes.css` and `css/themes/<theme>.css` |
+| A Tailwind CSS v4 app                | `@brunogutierre/tessera-tokens/tailwind/theme.css`                 |
+| Sass that needs values at build time | `pkg:@brunogutierre/tessera-tokens/scss/<theme>-<mode>`            |
+| Charts, canvas or HTML email         | `@brunogutierre/tessera-tokens/ts/<theme>-<mode>`                  |
+| A Figma library or Tokens Studio     | `figma/<theme>.<mode>.tokens.json`, or the DTCG `resolver`         |
+
+Themes are `enterprise`, `fintech` and `care`; modes are `light` and `dark`.
+
+## CSS custom properties
+
+The CSS works anywhere. Choose the theme and mode with two attributes, on `<html>` or on any element: a part of the page can carry its own theme.
+
+```html
+<link rel="stylesheet" href="/node_modules/@brunogutierre/tessera-tokens/dist/css/tokens.css" />
+
+<body data-tes-theme="care" data-tes-mode="system">
+  <button class="book">Book a visit</button>
+</body>
+```
+
+```css
+.book {
+  min-block-size: var(--tes-control-height-md);
+  padding-inline: var(--tes-space-5);
+  border-radius: var(--tes-radius-md);
+  background: var(--tes-color-primary);
+  color: var(--tes-color-on-primary);
+  font: var(--tes-weight-semibold) var(--tes-text-md) / 1 var(--tes-font-sans);
+}
+```
+
+`data-tes-mode="system"` follows the operating system through `light-dark()`, with no JavaScript. The rules live in the `tessera.tokens` and `tessera.themes` cascade layers, so any rule of yours wins without `!important`.
+
+## Tailwind CSS v4
+
+```css
+@import 'tailwindcss';
+@import '@brunogutierre/tessera-tokens/tailwind/theme.css';
+```
+
+```html
+<body data-tes-theme="fintech" data-tes-mode="system">
+  <button class="bg-primary text-on-primary rounded-md shadow-sm px-tes-6 h-control-md">
+    Trade
+  </button>
+</body>
+```
+
+Utilities read the Tessera variables where they are used (`@theme inline`), so changing `data-tes-theme` or `data-tes-mode` restyles the page and `dark:` variants are not needed. Tessera's spacing steps are `*-tes-1` to `*-tes-8` and control heights `*-control-sm`, `-md` and `-lg`, so Tailwind's own `p-4` keeps its meaning.
+
+## SCSS and TypeScript
+
+Both give resolved values for one theme and mode, for places where a CSS variable cannot reach.
+
+```scss
+@use 'pkg:@brunogutierre/tessera-tokens/scss/enterprise-light' as tes;
+
+.invoice-header {
+  border-block-end: 2px solid tes.$tes-color-primary;
+}
+```
+
+```ts
+import { tesColorDataviz1, tesColorDataviz2 } from '@brunogutierre/tessera-tokens/ts/fintech-dark';
+
+chart.setSeriesColors([tesColorDataviz1, tesColorDataviz2]);
+```
+
+The `pkg:` prefix is Sass's [Node package importer](https://sass-lang.com/documentation/at-rules/use/#node-package-importer), which reads the package's `exports`. The Angular CLI enables it; in Vite, pass `importers: [new NodePackageImporter()]` in `css.preprocessorOptions.scss`.
+
+## Design tools
+
+`figma/<theme>.<mode>.tokens.json` holds every token of one theme and mode, fully resolved, in DTCG JSON: import it with Tokens Studio or a Figma variables plugin, one file per mode. Tools that read DTCG resolver documents can use `@brunogutierre/tessera-tokens/resolver` and get all six combinations at once.
+
+## Chart colors
+
+Each theme and mode has six categorical colors, `--tes-color-dataviz-1` to `-6`, and a five-step sequential ramp, `--tes-color-dataviz-seq-1` to `-5`. Every categorical color stands out from the page and every surface at 3:1, which the tests check in light and dark. See them in [Foundations: Tokens, Chart colors](?path=/story/foundations-tokens--chart-colors), and pair color with labels or markers: it should never be the only cue.
+
+## Your own brand
+
+The [theme builder](?path=/story/tools-theme-builder--theme-builder) starts from a built-in theme and changes the brand hue, chroma, radius and density. It checks every contrast pair in light and dark and exports the result as CSS (load it after Tessera's styles) or as DTCG tokens for your design tool.
+
+## Versioning
+
+The tokens and the Angular package always share one version number, so `tessera-tokens` and `tessera` of the same version hold exactly the same tokens. Token names are public API: renaming or removing one is a breaking change, announced in the [changelog](https://github.com/brunogutierre/Tessera/blob/main/packages/tokens/CHANGELOG.md).

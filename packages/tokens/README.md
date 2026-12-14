@@ -2,7 +2,7 @@
 
 The design tokens of [Tessera](https://github.com/brunogutierre/Tessera), from one source in the [W3C Design Tokens (DTCG) 2025.10](https://www.designtokens.org/tr/2025.10/) format.
 
-> Work in progress (roadmap Phase 2): next, Tessera itself consumes this package.
+These are the tokens [`@brunogutierre/tessera`](https://www.npmjs.com/package/@brunogutierre/tessera) ships, generated from the same source, with the same version. Use this package to share the Tessera look with code that does not use the Angular components: another framework, a Tailwind app, a design tool. Guide: [Design tokens](https://brunogutierre.github.io/Tessera/?path=/docs/guides-design-tokens--docs) in the Storybook.
 
 ## Use it
 
@@ -10,13 +10,15 @@ The design tokens of [Tessera](https://github.com/brunogutierre/Tessera), from o
 npm install @brunogutierre/tessera-tokens
 ```
 
-| Output                | Import                                                          | Contents                                                                                                                                                 |
-| --------------------- | --------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| CSS custom properties | `@brunogutierre/tessera-tokens/css/tokens.css`                  | Primitives and all three themes. Pick one with `data-tes-theme` and `data-tes-mode` on any element; `light-dark()` switches the mode with no JavaScript. |
-| CSS, one theme        | `css/primitives.css`, `css/modes.css`, `css/themes/<theme>.css` | The same files, for loading only what you need                                                                                                           |
-| SCSS variables        | `@brunogutierre/tessera-tokens/scss/<theme>-<mode>`             | `$tes-color-primary`, … resolved for one theme and mode                                                                                                  |
-| TypeScript            | `@brunogutierre/tessera-tokens/ts/<theme>-<mode>`               | `tesColorPrimary`, … as typed constants, for charts, canvas or emails                                                                                    |
-| DTCG source           | `@brunogutierre/tessera-tokens/resolver`                        | The resolver document, for tools that read DTCG (Figma plugins, Tokens Studio)                                                                           |
+| Output                | Import                                                           | Contents                                                                                                                                                 |
+| --------------------- | ---------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| CSS custom properties | `@brunogutierre/tessera-tokens/css/tokens.css`                   | Primitives and all three themes. Pick one with `data-tes-theme` and `data-tes-mode` on any element; `light-dark()` switches the mode with no JavaScript. |
+| CSS, one theme        | `css/primitives.css`, `css/modes.css`, `css/themes/<theme>.css`  | The same files, for loading only what you need                                                                                                           |
+| SCSS variables        | `pkg:@brunogutierre/tessera-tokens/scss/<theme>-<mode>`          | `$tes-color-primary`, … resolved for one theme and mode                                                                                                  |
+| TypeScript            | `@brunogutierre/tessera-tokens/ts/<theme>-<mode>`                | `tesColorPrimary`, … as typed constants, for charts, canvas or emails                                                                                    |
+| Tailwind CSS v4       | `@brunogutierre/tessera-tokens/tailwind/theme.css`               | Utilities such as `bg-primary`, `rounded-md` and `h-control-md` that follow the theme and mode (see below)                                               |
+| Design tools          | `@brunogutierre/tessera-tokens/figma/<theme>.<mode>.tokens.json` | Every token of one theme and mode, resolved, for Figma variables plugins and Tokens Studio                                                               |
+| DTCG source           | `@brunogutierre/tessera-tokens/resolver`                         | The resolver document, for tools that read DTCG (Figma plugins, Tokens Studio)                                                                           |
 
 ```html
 <link rel="stylesheet" href="node_modules/@brunogutierre/tessera-tokens/dist/css/tokens.css" />
@@ -90,4 +92,4 @@ The theme uses `@theme inline`, so every utility reads the Tessera variable wher
 
 ## Tests
 
-`npm test` builds, then checks that the DTCG source and the generated CSS both match the CSS Tessera ships today, token by token: the primitives, and every theme in both modes after resolving aliases, `var()`, `light-dark()` and `color-mix()`. The next step replaces Tessera's hand-written token CSS with this output.
+`npm test` builds, then checks the output token by token: the primitives, and every theme in both modes after resolving aliases, `var()`, `light-dark()` and `color-mix()`, plus the contrast of the chart colors. Tessera copies the generated CSS into its own `styles/` folder, and `npm run check:tokens` at the repository root fails CI when the copy is out of date.

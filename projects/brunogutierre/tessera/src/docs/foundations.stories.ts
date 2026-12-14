@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import type { Meta, StoryObj } from '@storybook/angular-vite';
-import { SEMANTIC_TOKENS } from '../lib/core/tokens';
+import { DATAVIZ_TOKENS, SEMANTIC_TOKENS } from '../lib/core/tokens';
 
 const GROUPS = ['Surfaces', 'Text and borders', 'Brand and interaction', 'Status'] as const;
 
@@ -218,6 +218,130 @@ class Shape {
   protected readonly shadows = ['sm', 'md', 'lg'];
 }
 
+const REGIONS = [
+  { name: 'North', value: 42 },
+  { name: 'South', value: 31 },
+  { name: 'East', value: 55 },
+  { name: 'West', value: 24 },
+  { name: 'Central', value: 38 },
+  { name: 'Online', value: 47 },
+];
+
+@Component({
+  selector: 'tes-docs-dataviz',
+  template: `
+    <h3>Categorical</h3>
+    <p class="note">
+      Six colors for series with no order, starting with the theme's primary hue. Each one stands
+      out at 3:1 against the page and every surface, in light and dark. Label the series as well:
+      color is never the only cue.
+    </p>
+    <figure class="chart">
+      <div class="bars">
+        @for (r of regions; track r.name; let i = $index) {
+          <div class="column">
+            <span class="value">{{ r.value }}</span>
+            <span
+              class="bar"
+              [style.block-size.rem]="r.value / 6"
+              [style.background]="'var(' + categorical[i] + ')'"
+            ></span>
+            <span class="label">{{ r.name }}</span>
+            <code>{{ categorical[i] }}</code>
+          </div>
+        }
+      </div>
+      <figcaption>Orders by region, in thousands</figcaption>
+    </figure>
+    <h3>Sequential</h3>
+    <p class="note">
+      Five steps of the primary hue for ordered values, such as a heat map: faint to strong in both
+      modes.
+    </p>
+    <div class="ramp">
+      @for (token of sequential; track token) {
+        <figure>
+          <span class="cell" [style.background]="'var(' + token + ')'"></span>
+          <figcaption>
+            <code>{{ token }}</code>
+          </figcaption>
+        </figure>
+      }
+    </div>
+  `,
+  styles: `
+    h3 {
+      font-size: var(--tes-text-lg);
+      margin-block: var(--tes-space-6) var(--tes-space-2);
+    }
+    .note {
+      margin-block: 0 var(--tes-space-4);
+      max-inline-size: 60ch;
+      color: var(--tes-color-text-muted);
+    }
+    .chart {
+      margin: 0;
+      padding: var(--tes-space-5);
+      border: var(--tes-border-width) solid var(--tes-color-border);
+      border-radius: var(--tes-radius-lg);
+      background: var(--tes-color-surface);
+    }
+    .bars {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      align-items: end;
+      gap: var(--tes-space-4);
+    }
+    .column {
+      display: grid;
+      justify-items: center;
+      gap: var(--tes-space-2);
+      font-size: var(--tes-text-sm);
+    }
+    .value {
+      font-variant-numeric: tabular-nums;
+    }
+    .bar {
+      inline-size: 100%;
+      border-radius: var(--tes-radius-sm) var(--tes-radius-sm) 0 0;
+    }
+    .label {
+      font-weight: var(--tes-weight-medium);
+    }
+    code {
+      font-size: var(--tes-text-xs);
+      color: var(--tes-color-text-muted);
+      overflow-wrap: anywhere;
+      text-align: center;
+    }
+    .chart > figcaption {
+      margin-block-start: var(--tes-space-4);
+      font-size: var(--tes-text-sm);
+      color: var(--tes-color-text-muted);
+    }
+    .ramp {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--tes-space-2);
+    }
+    .ramp figure {
+      margin: 0;
+      display: grid;
+      gap: var(--tes-space-2);
+    }
+    .cell {
+      block-size: 3rem;
+      border-radius: var(--tes-radius-md);
+    }
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+class Dataviz {
+  protected readonly regions = REGIONS;
+  protected readonly categorical = DATAVIZ_TOKENS.filter((t) => !t.includes('-seq-'));
+  protected readonly sequential = DATAVIZ_TOKENS.filter((t) => t.includes('-seq-'));
+}
+
 const meta: Meta = {
   title: 'Foundations/Tokens',
   tags: ['!autodocs'],
@@ -238,4 +362,8 @@ export const TypeScale: StoryObj = {
 export const SpaceAndShape: StoryObj = {
   name: 'Space, density and shape',
   render: () => ({ moduleMetadata: { imports: [Shape] }, template: '<tes-docs-shape />' }),
+};
+export const ChartColors: StoryObj = {
+  name: 'Chart colors',
+  render: () => ({ moduleMetadata: { imports: [Dataviz] }, template: '<tes-docs-dataviz />' }),
 };
