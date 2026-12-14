@@ -6,6 +6,8 @@ const config: StorybookConfig = {
     '../projects/brunogutierre/tessera/src/**/*.mdx',
     '../projects/brunogutierre/tessera/src/**/*.stories.ts',
   ],
+  // Logo and favicon for the Storybook UI (manager.ts, manager-head.html).
+  staticDirs: [{ from: '../assets/brand', to: '/brand' }],
   addons: [
     {
       name: '@storybook/addon-docs',

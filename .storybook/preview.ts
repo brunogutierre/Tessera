@@ -84,7 +84,7 @@ const preview: Preview = {
     backgrounds: { disable: true },
     options: {
       storySort: {
-        order: ['Introduction', 'Foundations', 'Components', 'Showcase'],
+        order: ['Introduction', 'Guides', 'Showcase', 'Tools', 'Foundations', 'Components'],
       },
     },
   },
