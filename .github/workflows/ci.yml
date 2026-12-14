@@ -45,6 +45,9 @@ jobs:
       - name: Design tokens tests
         run: npm run test:tokens
 
+      - name: Generated token CSS is up to date
+        run: npm run check:tokens
+
       - name: Build and check the package
         run: npm run check:package
 
