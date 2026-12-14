@@ -1,4 +1,9 @@
-# Tessera
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/tessera-logo-dark.svg" />
+    <img src="assets/brand/tessera-logo.svg" alt="Tessera" height="48" />
+  </picture>
+</h1>
 
 [![npm](https://img.shields.io/npm/v/@brunogutierre/tessera?label=npm&color=2563eb)](https://www.npmjs.com/package/@brunogutierre/tessera)
 [![CI](https://github.com/brunogutierre/Tessera/actions/workflows/ci.yml/badge.svg)](https://github.com/brunogutierre/Tessera/actions/workflows/ci.yml)
@@ -100,6 +105,8 @@ Tokens come in three tiers:
 2. **Semantic tokens** (`--tes-color-primary`, `--tes-control-height-md`): what components read. Every theme defines the same set, listed in `SEMANTIC_TOKENS`.
 3. **Component tokens** (`--tes-button-radius`): optional overrides that fall back to semantic tokens.
 
+All of them come from one [W3C DTCG 2025.10](https://www.designtokens.org/tr/2025.10/) source, published with the same version as [`@brunogutierre/tessera-tokens`](packages/tokens/README.md): CSS custom properties, SCSS, TypeScript, a Tailwind CSS v4 theme and files for Figma variables, for apps that want the Tessera look without the Angular components. The [design tokens guide](https://brunogutierre.github.io/Tessera/?path=/docs/guides-design-tokens--docs) shows each output.
+
 ## Usage
 
 ```bash
@@ -187,17 +194,18 @@ Every built-in string (button names, screen-reader text, the paginator summary) 
 ## Repository layout
 
 ```
-packages/                         framework-agnostic packages (npm workspaces)
+packages/tokens/                  @brunogutierre/tessera-tokens: DTCG source and its build
 projects/brunogutierre/tessera/   the library (@brunogutierre/tessera)
   styles/                         tokens and themes, shipped as @brunogutierre/tessera/styles/*
   src/lib/<component>/            component, styles, spec and stories side by side
   src/lib/core/                   tokens, theme service, labels, overlay defaults
   src/docs/                       MDX pages, foundation stories and the showcase pages
   src/test-utils/                 test helpers (stylesheet loader, color and contrast)
-.storybook/                       Storybook config: theme, mode and direction toolbar; fonts
+.storybook/                       Storybook config: theme, mode and direction toolbar; fonts; branding
+assets/brand/                     logo and favicon (SVG, text outlined)
 visual/                           Playwright visual regression and its baselines
 scripts/test-stories.mjs          runs the story tests once per theme and mode
-.github/workflows/                ci.yml (checks), pages.yml (Storybook deploy)
+.github/workflows/                ci.yml (checks), pages.yml (Storybook deploy), publish.yml (npm)
 ```
 
 ## Development
