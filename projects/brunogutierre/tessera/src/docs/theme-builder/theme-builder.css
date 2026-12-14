@@ -2,6 +2,22 @@
   display: block;
 }
 
+.intro {
+  margin-block-end: var(--tes-space-7);
+  max-inline-size: 70ch;
+}
+
+.intro h1 {
+  margin: 0 0 var(--tes-space-2);
+  font-size: var(--tes-text-2xl);
+  line-height: var(--tes-leading-tight);
+}
+
+.intro p {
+  margin: 0;
+  color: var(--tes-color-text-muted);
+}
+
 .builder {
   display: grid;
   grid-template-columns: minmax(16rem, 20rem) 1fr;
