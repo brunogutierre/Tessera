@@ -23,6 +23,11 @@ for (const story of stories) {
 }
 const showcases = stories.filter((story) => story.title === 'Showcase');
 
+// Components that mark today (the calendar) would change their screenshot every day.
+test.beforeEach(async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2026-11-12T12:00:00'));
+});
+
 /** Stories whose play function opens an overlay, so open panels are covered too. */
 const OPEN_OVERLAYS = [
   'components-select--open',
