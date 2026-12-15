@@ -25,7 +25,7 @@ Start with the **Showcase** pages in Storybook: a purchase-order back office (En
 
 ## Highlights
 
-- **Accessible by default, and proven.** Every story runs axe (WCAG 2.2 AA) in all six theme and mode combinations, and unit tests check 49 contrast pairs per combination. Keyboard behavior follows the ARIA Authoring Practices.
+- **Accessible by default, and proven.** Every story runs axe (WCAG 2.2 AA) in all six theme and mode combinations, right to left and in forced colors, and unit tests check 49 contrast pairs per combination. Keyboard behavior follows the ARIA Authoring Practices.
 - **Modern Angular only.** Standalone components, signals, OnPush, zoneless-ready and Signal Forms `FormValueControl`, with no `ControlValueAccessor` anywhere.
 - **Themes are data, not forks.** Tokens are CSS custom properties in cascade layers, so themes switch at runtime, a subtree can carry its own theme, and app CSS always wins without `!important`. A [theme builder](https://brunogutierre.github.io/Tessera/?path=/story/tools-theme-builder--theme-builder) turns a brand hue into a checked theme, exported as CSS or DTCG tokens.
 - **Open to extension.** A typed theme registry, `data-tes-part` styling hooks and exported contrast pairs let packages such as [TesseraThemes](https://github.com/brunogutierre/TesseraThemes) add themes without forking.
@@ -186,7 +186,7 @@ Every built-in string (button names, screen-reader text, the paginator summary) 
 
 - **Library-only workspace.** Storybook is the documentation and the playground, so there is no demo app to keep in sync.
 - **Storybook on Vite (`@storybook/angular-vite`).** It is the only Angular framework that runs stories as Vitest tests. It is still marked preview, so versions are pinned exactly; the fallback is `@storybook/angular`.
-- **Every story is a test, in every theme.** `npm run test:stories` renders each story in Chromium, runs its play function and fails on any axe violation, once per theme and mode, sequentially to keep memory low.
+- **Every story is a test, in every theme.** `npm run test:stories` renders each story in Chromium, runs its play function and fails on any axe violation, once per theme and mode plus a right-to-left run and a forced-colors run (Windows High Contrast, where contrast is the user's choice, so axe skips that one rule), sequentially to keep memory low. Keyboard plays follow the direction: the next tab is to the left in RTL.
 - **Unit tests run in a real browser.** Components rely on the Popover API, focus, `:focus-visible`, `matchMedia` and the CSS cascade; jsdom fakes or lacks all of them. Coverage gate: 80% (currently about 98% of lines).
 - **Visual baselines are rendered in the official Playwright container,** locally with podman and in CI, because screenshots only compare reliably with the same browser build and fonts. The per-pixel tolerance is tight (0.02), so a subtle surface color change is caught. The suite holds 81 images: every component in Enterprise light and Fintech dark, open overlays, and the showcase pages in both modes.
 - **Lint enforces the conventions.** It checks the `tes` selector prefix, OnPush and signals, so reviews can focus on behavior. See [CONTRIBUTING.md](CONTRIBUTING.md).
@@ -204,7 +204,7 @@ projects/brunogutierre/tessera/   the library (@brunogutierre/tessera)
 .storybook/                       Storybook config: theme, mode and direction toolbar; fonts; branding
 assets/brand/                     logo and favicon (SVG, text outlined)
 visual/                           Playwright visual regression and its baselines
-scripts/test-stories.mjs          runs the story tests once per theme and mode
+scripts/test-stories.mjs          runs the story tests per theme and mode, RTL and forced colors
 .github/workflows/                ci.yml (checks), pages.yml (Storybook deploy), publish.yml (npm)
 ```
 
@@ -221,7 +221,7 @@ npm test
 | ------------------------------- | ----------------------------------------------------------------------- |
 | `npm test`                      | Unit tests in headless Chromium                                         |
 | `npm run test:coverage`         | Unit tests with coverage thresholds (80%)                               |
-| `npm run test:stories`          | Every story as a browser test with axe, in 6 theme/mode runs            |
+| `npm run test:stories`          | Every story as a browser test with axe: 6 theme/mode runs, RTL, forced  |
 | `npm run build-storybook`       | Static Storybook in `storybook-static/`                                 |
 | `npm run test:visual:container` | Visual regression in the Playwright container (after `build-storybook`) |
 | `npm run storybook`             | Storybook at http://localhost:6006                                      |
