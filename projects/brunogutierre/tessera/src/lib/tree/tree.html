@@ -1,7 +1,7 @@
 <ul
   ngTree
   #tree="ngTree"
-  class="tree"
+  class="tes-tree__tree"
   data-tes-part="tree"
   [multi]="multiple()"
   selectionMode="explicit"
@@ -23,7 +23,7 @@
     <li
       ngTreeItem
       #item="ngTreeItem"
-      class="item"
+      class="tes-tree__item"
       data-tes-part="item"
       [parent]="level_.parent"
       [value]="node.value"
@@ -32,19 +32,19 @@
       [expanded]="!!node.expanded"
       [attr.aria-label]="node.label"
     >
-      <span class="row" data-tes-part="row">
+      <span class="tes-tree__row" data-tes-part="row">
         @if (node.children?.length) {
-          <tes-icon name="chevron-right" class="twisty" data-tes-part="twisty" />
+          <tes-icon name="chevron-right" class="tes-tree__twisty" data-tes-part="twisty" />
         } @else {
-          <span class="twisty" data-tes-part="twisty"></span>
+          <span class="tes-tree__twisty" data-tes-part="twisty"></span>
         }
         @if (node.icon) {
-          <tes-icon [name]="node.icon" class="node-icon" data-tes-part="node-icon" />
+          <tes-icon [name]="node.icon" class="tes-tree__node-icon" data-tes-part="node-icon" />
         }
-        <span class="text" data-tes-part="text">{{ node.label }}</span>
+        <span class="tes-tree__text" data-tes-part="text">{{ node.label }}</span>
       </span>
       @if (node.children?.length) {
-        <ul role="group" class="group" data-tes-part="group">
+        <ul role="group" class="tes-tree__group" data-tes-part="group">
           <ng-template ngTreeItemGroup [ownedBy]="item" #group="ngTreeItemGroup">
             <ng-container
               [ngTemplateOutlet]="branch"
