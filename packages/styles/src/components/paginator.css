@@ -19,7 +19,8 @@
     gap: var(--tes-space-2);
   }
 
-  .tes-paginator__size-select {
+  /* A nested component: the compound selector wins over the select's own rules in any load order. */
+  .tes-paginator__size-select.tes-select {
     inline-size: 5rem;
   }
 
