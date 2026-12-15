@@ -45,6 +45,9 @@ jobs:
       - name: Server rendering smoke test
         run: npm run test:ssr
 
+      - name: Component stylesheet contract
+        run: npm run test:styles
+
       - name: Design tokens tests
         run: npm run test:tokens
 

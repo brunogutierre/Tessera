@@ -31,6 +31,7 @@
     "changeset": "changeset",
     "version-packages": "changeset version && prettier --write \"**/CHANGELOG.md\"",
     "test:tokens": "npm test -w @brunogutierre/tessera-tokens",
+    "test:styles": "npm test -w @brunogutierre/tessera-styles",
     "tokens:sync": "npm run build -w @brunogutierre/tessera-tokens && node scripts/sync-tokens.mjs",
     "check:tokens": "npm run build -w @brunogutierre/tessera-tokens && node scripts/sync-tokens.mjs --check"
   },
