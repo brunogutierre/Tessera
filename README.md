@@ -29,7 +29,7 @@ Start with the **Showcase** pages in Storybook: a purchase-order back office (En
 - **Modern Angular only.** Standalone components, signals, OnPush, zoneless-ready and Signal Forms `FormValueControl`, with no `ControlValueAccessor` anywhere.
 - **Themes are data, not forks.** Tokens are CSS custom properties in cascade layers, so themes switch at runtime, a subtree can carry its own theme, and app CSS always wins without `!important`. A [theme builder](https://brunogutierre.github.io/Tessera/?path=/story/tools-theme-builder--theme-builder) turns a brand hue into a checked theme, exported as CSS or DTCG tokens.
 - **Open to extension.** A typed theme registry, `data-tes-part` styling hooks and exported contrast pairs let packages such as [TesseraThemes](https://github.com/brunogutierre/TesseraThemes) add themes without forking.
-- **Tested like a product.** About 98% line coverage in a real browser, 81 visual baselines rendered in the official Playwright container, and npm releases with provenance through OIDC trusted publishing.
+- **Tested like a product.** About 98% line coverage in a real browser, 162 visual baselines (two themes, right to left, forced colors and interaction states) rendered in the official Playwright container, and npm releases with provenance through OIDC trusted publishing.
 
 ## Goal
 
