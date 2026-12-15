@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ViewEncapsulation } from '@angular/core';
 
 /**
  * A label that wraps a checkbox, radio or switch with its text. The whole label is the click
@@ -11,7 +11,8 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 @Component({
   selector: 'label[tes-choice]',
   template: '<ng-content />',
-  styleUrl: './choice.css',
+  styleUrl: '../../../../../../packages/styles/src/components/choice.css',
+  encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'tes-choice' },
 })
