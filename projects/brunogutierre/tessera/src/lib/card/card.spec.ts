@@ -34,17 +34,17 @@ describe('TesCard', () => {
   it('projects header, body and footer into their regions', async () => {
     const { el } = await render();
     const card = el.querySelector('.full')!;
-    expect(card.querySelector('.header h3')!.textContent).toBe('Revenue');
-    expect(card.querySelector('.body p')!.textContent).toBe('1,234');
-    expect(card.querySelector('.footer a')).not.toBeNull();
+    expect(card.querySelector('[data-tes-part="header"] h3')!.textContent).toBe('Revenue');
+    expect(card.querySelector('[data-tes-part="body"] p')!.textContent).toBe('1,234');
+    expect(card.querySelector('[data-tes-part="footer"] a')).not.toBeNull();
   });
 
   it('collapses empty header and footer regions', async () => {
     const { el } = await render();
     const bare = el.querySelector('.bare')!;
     expect(bare.tagName).toBe('ARTICLE');
-    expect(getComputedStyle(bare.querySelector('.header')!).display).toBe('none');
-    expect(getComputedStyle(bare.querySelector('.footer')!).display).toBe('none');
+    expect(getComputedStyle(bare.querySelector('[data-tes-part="header"]')!).display).toBe('none');
+    expect(getComputedStyle(bare.querySelector('[data-tes-part="footer"]')!).display).toBe('none');
   });
 
   it('switches surface by variant', async () => {

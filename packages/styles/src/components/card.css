@@ -1,5 +1,5 @@
 @layer tessera.components {
-  :host {
+  .tes-card {
     --_padding: var(--tes-card-padding, var(--tes-space-5));
     display: flex;
     flex-direction: column;
@@ -11,7 +11,7 @@
     color: var(--tes-color-text);
   }
 
-  :host([data-variant='elevated']) {
+  .tes-card[data-variant='elevated'] {
     border-color: transparent;
     background-color: var(--tes-color-surface-raised);
     box-shadow: var(--tes-shadow-md);
@@ -21,33 +21,33 @@
    * Filled: a tinted surface. Not surface-sunken, which equals the page background in dark mode;
    * sunken is for wells inside a surface, never directly on the page.
    */
-  :host([data-variant='filled']) {
+  .tes-card[data-variant='filled'] {
     border-color: transparent;
     background-color: var(--tes-color-neutral-subtle);
   }
 
-  .header,
-  .body,
-  .footer {
+  .tes-card__header,
+  .tes-card__body,
+  .tes-card__footer {
     padding-inline: var(--_padding);
   }
 
-  .body {
+  .tes-card__body {
     flex: 1;
     padding-block: var(--_padding);
   }
 
-  .header {
+  .tes-card__header {
     padding-block-start: var(--_padding);
     font-size: var(--tes-text-lg);
     font-weight: var(--tes-weight-semibold);
   }
 
-  .header + .body {
+  .tes-card__header + .tes-card__body {
     padding-block-start: var(--tes-space-3);
   }
 
-  .footer {
+  .tes-card__footer {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -57,13 +57,13 @@
   }
 
   /* Empty regions take no space (no header, no footer). */
-  .header:empty,
-  .footer:empty {
+  .tes-card__header:empty,
+  .tes-card__footer:empty {
     display: none;
   }
 
   @media (forced-colors: active) {
-    :host {
+    .tes-card {
       border-color: CanvasText;
     }
   }
