@@ -1,5 +1,12 @@
 import { Toolbar, ToolbarWidget } from '@angular/aria/toolbar';
-import { ChangeDetectionStrategy, Component, Directive, computed, inject } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  Directive,
+  computed,
+  inject,
+  ViewEncapsulation,
+} from '@angular/core';
 
 /**
  * Marks a control inside a `tes-toolbar` as one of its items, so the arrow keys reach it.
@@ -15,7 +22,8 @@ export class TesToolbarItem {}
 @Component({
   selector: 'tes-toolbar-separator',
   template: '',
-  styleUrl: './toolbar-separator.css',
+  styleUrl: '../../../../../../packages/styles/src/components/toolbar-separator.css',
+  encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     class: 'tes-toolbar-separator',
@@ -49,7 +57,8 @@ export class TesToolbarSeparator {
 @Component({
   selector: 'tes-toolbar',
   template: '<ng-content />',
-  styleUrl: './toolbar.css',
+  styleUrl: '../../../../../../packages/styles/src/components/toolbar.css',
+  encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
   hostDirectives: [{ directive: Toolbar, inputs: ['orientation', 'wrap'] }],
   host: { class: 'tes-toolbar' },
