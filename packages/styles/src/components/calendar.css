@@ -1,5 +1,5 @@
 @layer tessera.components {
-  :host {
+  .tes-calendar {
     --_cell: max(var(--tes-control-height-sm), 2rem);
 
     display: inline-block;
@@ -9,25 +9,25 @@
     font-variant-numeric: tabular-nums;
   }
 
-  .header {
+  .tes-calendar__header {
     display: flex;
     align-items: center;
     gap: var(--tes-space-2);
     margin-block-end: var(--tes-space-2);
   }
 
-  .title {
+  .tes-calendar__title {
     flex: 1;
     font-size: var(--tes-text-md);
     font-weight: var(--tes-weight-semibold);
     text-align: center;
   }
 
-  .grid {
+  .tes-calendar__grid {
     border-collapse: collapse;
   }
 
-  th {
+  .tes-calendar__grid th {
     block-size: var(--_cell);
     padding: 0;
     color: var(--tes-color-text-muted);
@@ -36,11 +36,11 @@
     text-align: center;
   }
 
-  td {
+  .tes-calendar__grid td {
     padding: 1px;
   }
 
-  .day {
+  .tes-calendar__day {
     display: grid;
     place-items: center;
     inline-size: var(--_cell);
@@ -55,35 +55,35 @@
     cursor: pointer;
   }
 
-  .day:hover:not(:disabled) {
+  .tes-calendar__day:hover:not(:disabled) {
     background-color: var(--tes-color-neutral-subtle);
   }
 
-  .day:focus-visible {
+  .tes-calendar__day:focus-visible {
     outline: var(--tes-focus-ring-width) solid var(--tes-color-focus);
     outline-offset: var(--tes-focus-ring-offset);
   }
 
   /* Today: an outline and bold text, so it is not marked by color alone. */
-  .day[aria-current='date'] {
+  .tes-calendar__day[aria-current='date'] {
     border-color: var(--tes-color-border-strong);
     font-weight: var(--tes-weight-bold);
   }
 
-  td[aria-selected='true'] .day {
+  .tes-calendar__grid td[aria-selected='true'] .tes-calendar__day {
     border-color: var(--tes-color-primary);
     background-color: var(--tes-color-primary);
     color: var(--tes-color-on-primary);
     font-weight: var(--tes-weight-semibold);
   }
 
-  .day:disabled {
+  .tes-calendar__day:disabled {
     color: var(--tes-color-text-disabled);
     cursor: not-allowed;
   }
 
   @media (forced-colors: active) {
-    td[aria-selected='true'] .day {
+    .tes-calendar__grid td[aria-selected='true'] .tes-calendar__day {
       forced-color-adjust: none;
       border-color: Highlight;
       background-color: Highlight;
