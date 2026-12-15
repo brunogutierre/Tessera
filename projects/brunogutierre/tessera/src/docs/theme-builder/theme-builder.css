@@ -64,6 +64,9 @@
 }
 
 .preview {
+  /* The previews show the brand's real colors, also in forced colors, and the contrast report
+     measures them: under the system palette it would report failures that are not the theme's. */
+  forced-color-adjust: none;
   display: grid;
   gap: var(--tes-space-5);
   align-content: start;
