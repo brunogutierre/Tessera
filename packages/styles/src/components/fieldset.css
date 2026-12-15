@@ -1,5 +1,5 @@
 @layer tessera.components {
-  :host {
+  .tes-fieldset {
     display: grid;
     gap: var(--tes-space-2);
     min-inline-size: 0;
@@ -8,7 +8,7 @@
     border: 0;
   }
 
-  .legend {
+  .tes-fieldset__legend {
     padding: 0;
     margin-block-end: var(--tes-space-2);
     color: var(--tes-color-text);
@@ -16,29 +16,29 @@
     font-weight: var(--tes-weight-medium);
   }
 
-  .options {
+  .tes-fieldset__options {
     display: flex;
     flex-direction: column;
     gap: var(--tes-space-2);
   }
 
-  :host([data-orientation='horizontal']) .options {
+  .tes-fieldset[data-orientation='horizontal'] .tes-fieldset__options {
     flex-flow: row wrap;
     gap: var(--tes-space-2) var(--tes-space-5);
   }
 
-  .hint,
-  .error {
+  .tes-fieldset__hint,
+  .tes-fieldset__error {
     margin: 0;
     font-size: var(--tes-text-sm);
     line-height: var(--tes-leading-tight);
   }
 
-  .hint {
+  .tes-fieldset__hint {
     color: var(--tes-color-text-muted);
   }
 
-  .error {
+  .tes-fieldset__error {
     display: flex;
     align-items: start;
     gap: var(--tes-space-1);
