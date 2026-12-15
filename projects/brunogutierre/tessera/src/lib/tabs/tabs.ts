@@ -8,6 +8,7 @@ import {
   inject,
   input,
   model,
+  ViewEncapsulation,
 } from '@angular/core';
 
 /**
@@ -19,7 +20,8 @@ import {
 @Component({
   selector: 'tes-tab-panel',
   template: '<ng-content />',
-  styleUrl: './tab-panel.css',
+  styleUrl: '../../../../../../packages/styles/src/components/tab-panel.css',
+  encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
   hostDirectives: [{ directive: TabPanel, inputs: ['value'] }],
   host: { class: 'tes-tab-panel' },
@@ -50,7 +52,7 @@ export class TesTabPanel {
   template: `
     <div
       ngTabList
-      class="list"
+      class="tes-tabs__list"
       data-tes-part="list"
       [selectedTab]="current()"
       (selectedTabChange)="selected.set($event)"
@@ -61,7 +63,7 @@ export class TesTabPanel {
         <button
           ngTab
           type="button"
-          class="tab"
+          class="tes-tabs__tab"
           data-tes-part="tab"
           [value]="panel.value()"
           [disabled]="panel.disabled()"
@@ -72,7 +74,8 @@ export class TesTabPanel {
     </div>
     <ng-content />
   `,
-  styleUrl: './tabs.css',
+  styleUrl: '../../../../../../packages/styles/src/components/tabs.css',
+  encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
   hostDirectives: [Tabs],
   host: { class: 'tes-tabs' },
