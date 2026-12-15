@@ -70,7 +70,7 @@ export function tesSortRows<T>(
 @Component({
   selector: 'table[tes-table]',
   template: '<ng-content />',
-  styleUrl: './table.css',
+  styleUrl: '../../../../../../packages/styles/src/components/table.css',
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
