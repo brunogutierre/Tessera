@@ -1,7 +1,8 @@
 // Fails when the parts table in extending.mdx and the component templates disagree, so the public
 // styling API cannot change without the docs (and a breaking-change note) changing too.
 // Components already on the shared stylesheets (@brunogutierre/tessera-styles) must also give every
-// part its element class: `data-tes-part="label"` in tes-button carries `tes-button__label`.
+// part its element class, named after its stylesheet: `data-tes-part="label"` in button.css's
+// component carries `tes-button__label`.
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -24,10 +25,21 @@ for (const dir of readdirSync(join(root, 'lib'), { withFileTypes: true })) {
     .map((f) => readFileSync(join(root, 'lib', dir.name, f), 'utf8'))
     .join('\n');
   const parts = [...new Set([...source.matchAll(/data-tes-part="([^"]+)"/g)].map((m) => m[1]))];
-  if (/styleUrl: '[./]*packages\/styles\//.test(source)) {
-    for (const [tag, part] of source.matchAll(/<[a-z][^>]*data-tes-part="([^"]+)"[^>]*>/g)) {
-      if (!new RegExp(`class="[^"]*\\btes-${dir.name}__${part}\\b`).test(tag))
-        errors.push(`${dir.name}: the "${part}" part needs the class tes-${dir.name}__${part}`);
+  for (const file of readdirSync(join(root, 'lib', dir.name))) {
+    if (!file.endsWith('.ts') || /\.(spec|stories)\.ts$/.test(file)) continue;
+    const ts = readFileSync(join(root, 'lib', dir.name, file), 'utf8');
+    // One chunk per component: its block is named after its stylesheet, not its folder.
+    for (const chunk of ts.split('@Component(').slice(1)) {
+      const block = /styleUrl: '[./]*packages\/styles\/src\/components\/([a-z-]+)\.css'/.exec(
+        chunk,
+      )?.[1];
+      if (!block) continue;
+      const url = /templateUrl: '\.\/([^']+)'/.exec(chunk)?.[1];
+      const template = chunk + (url ? readFileSync(join(root, 'lib', dir.name, url), 'utf8') : '');
+      for (const [tag, part] of template.matchAll(/<[a-z][^>]*data-tes-part="([^"]+)"[^>]*>/g)) {
+        if (!new RegExp(`class="[^"]*\\btes-${block}__${part}\\b`).test(tag))
+          errors.push(`${dir.name}: the "${part}" part needs the class tes-${block}__${part}`);
+      }
     }
   }
   const expected = documented.get(dir.name);
