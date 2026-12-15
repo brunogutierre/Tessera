@@ -129,6 +129,8 @@ const STATES: { name: string; story: string; act: (page: Page) => Promise<void> 
       await input.pressSequentially('va');
     },
   },
+  // A nested component styled by its parent: the spinner takes the button's label color.
+  { name: 'button-loading', story: 'components-button--loading', act: async () => {} },
   {
     name: 'dialog-open',
     story: 'components-dialog--confirmation',
