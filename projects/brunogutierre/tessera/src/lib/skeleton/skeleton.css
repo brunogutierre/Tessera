@@ -48,6 +48,14 @@
     }
   }
 
+  /* Forced colors drop background colors: draw the placeholder in the system's gray instead. */
+  @media (forced-colors: active) {
+    .bone {
+      forced-color-adjust: none;
+      background: GrayText;
+    }
+  }
+
   @keyframes tes-shimmer {
     from {
       background-position: 150% 0;
