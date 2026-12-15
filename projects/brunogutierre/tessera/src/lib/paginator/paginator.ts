@@ -6,6 +6,7 @@ import {
   input,
   model,
   numberAttribute,
+  ViewEncapsulation,
 } from '@angular/core';
 import { TES_LABELS } from '../core/labels';
 import { TesButton } from '../button/button';
@@ -27,14 +28,14 @@ import type { TesOption, TesSelectValue } from '../select/select';
   selector: 'tes-paginator',
   imports: [TesButton, TesIcon, TesSelect],
   template: `
-    <nav class="bar" data-tes-part="bar" [attr.aria-label]="labels.pagination">
+    <nav class="tes-paginator__bar" data-tes-part="bar" [attr.aria-label]="labels.pagination">
       @if (pageSizes().length > 1) {
-        <span class="size" data-tes-part="size">
-          <span class="size-label" data-tes-part="size-label" aria-hidden="true">{{
+        <span class="tes-paginator__size" data-tes-part="size">
+          <span class="tes-paginator__size-label" data-tes-part="size-label" aria-hidden="true">{{
             labels.itemsPerPage
           }}</span>
           <tes-select
-            class="size-select"
+            class="tes-paginator__size-select"
             data-tes-part="size-select"
             [label]="labels.itemsPerPage"
             [options]="sizeOptions()"
@@ -43,8 +44,8 @@ import type { TesOption, TesSelectValue } from '../select/select';
           />
         </span>
       }
-      <span class="range" data-tes-part="range" role="status">{{ range() }}</span>
-      <span class="buttons" data-tes-part="buttons">
+      <span class="tes-paginator__range" data-tes-part="range" role="status">{{ range() }}</span>
+      <span class="tes-paginator__buttons" data-tes-part="buttons">
         <button
           tes-button
           variant="ghost"
@@ -96,7 +97,8 @@ import type { TesOption, TesSelectValue } from '../select/select';
       </span>
     </nav>
   `,
-  styleUrl: './paginator.css',
+  styleUrl: '../../../../../../packages/styles/src/components/paginator.css',
+  encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'tes-paginator' },
 })
