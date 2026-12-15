@@ -31,7 +31,7 @@ async function render() {
   await fixture.whenStable();
   const el = fixture.nativeElement as HTMLElement;
   const day = (iso: string) => el.querySelector<HTMLButtonElement>(`[data-date="${iso}"]`)!;
-  const title = () => el.querySelector('.title')!.textContent.trim();
+  const title = () => el.querySelector('[data-tes-part="title"]')!.textContent.trim();
   const press = async (keys: string) => {
     await userEvent.keyboard(keys);
     await fixture.whenStable();
@@ -51,8 +51,8 @@ describe('TesCalendar', () => {
     );
     expect([...el.querySelectorAll('th')].map((th) => th.textContent.trim())[0]).toBe('Sun');
     expect(el.querySelector('th')!.getAttribute('abbr')).toBe('Sunday');
-    expect(el.querySelectorAll('.day')).toHaveLength(30);
-    expect(el.querySelectorAll('.day[tabindex="0"]')).toHaveLength(1);
+    expect(el.querySelectorAll('[data-tes-part="day"]')).toHaveLength(30);
+    expect(el.querySelectorAll('[data-tes-part="day"][tabindex="0"]')).toHaveLength(1);
     expect(day('2026-11-10').tabIndex).toBe(0);
     expect(day('2026-11-10').getAttribute('aria-label')).toBe('Tuesday, November 10, 2026');
     expect(day('2026-11-10').closest('td')!.getAttribute('aria-selected')).toBe('true');

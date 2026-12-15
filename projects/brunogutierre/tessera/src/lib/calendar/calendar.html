@@ -1,4 +1,4 @@
-<div class="header" data-tes-part="header">
+<div class="tes-calendar__header" data-tes-part="header">
   <button
     tes-button
     variant="ghost"
@@ -10,7 +10,13 @@
   >
     <tes-icon name="chevron-left" />
   </button>
-  <div class="title" data-tes-part="title" [id]="headingId" aria-live="polite">{{ title() }}</div>
+  <div
+    class="tes-calendar__title"
+    data-tes-part="title"
+    [id]="headingId"
+    aria-live="polite"
+    [textContent]="title()"
+  ></div>
   <button
     tes-button
     variant="ghost"
@@ -23,7 +29,12 @@
     <tes-icon name="chevron-right" />
   </button>
 </div>
-<table class="grid" data-tes-part="grid" role="grid" [attr.aria-labelledby]="headingId">
+<table
+  class="tes-calendar__grid"
+  data-tes-part="grid"
+  role="grid"
+  [attr.aria-labelledby]="headingId"
+>
   <thead>
     <tr>
       @for (day of weekdays(); track day.long) {
@@ -39,7 +50,7 @@
             @if (day) {
               <button
                 type="button"
-                class="day"
+                class="tes-calendar__day"
                 data-tes-part="day"
                 [attr.data-date]="day.iso"
                 [attr.tabindex]="day.iso === active() ? 0 : -1"
