@@ -4,6 +4,7 @@ import {
   ElementRef,
   afterEveryRender,
   inject,
+  ViewEncapsulation,
 } from '@angular/core';
 
 /**
@@ -21,7 +22,8 @@ import {
 @Component({
   selector: 'input[type=range][tes-slider]',
   template: '',
-  styleUrl: './slider.css',
+  styleUrl: '../../../../../../packages/styles/src/components/slider.css',
+  encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     class: 'tes-slider',
