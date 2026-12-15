@@ -1,5 +1,7 @@
 // Fails when the parts table in extending.mdx and the component templates disagree, so the public
 // styling API cannot change without the docs (and a breaking-change note) changing too.
+// Components already on the shared stylesheets (@brunogutierre/tessera-styles) must also give every
+// part its element class: `data-tes-part="label"` in tes-button carries `tes-button__label`.
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -22,6 +24,12 @@ for (const dir of readdirSync(join(root, 'lib'), { withFileTypes: true })) {
     .map((f) => readFileSync(join(root, 'lib', dir.name, f), 'utf8'))
     .join('\n');
   const parts = [...new Set([...source.matchAll(/data-tes-part="([^"]+)"/g)].map((m) => m[1]))];
+  if (/styleUrl: '[./]*packages\/styles\//.test(source)) {
+    for (const [tag, part] of source.matchAll(/<[a-z][^>]*data-tes-part="([^"]+)"[^>]*>/g)) {
+      if (!new RegExp(`class="[^"]*\\btes-${dir.name}__${part}\\b`).test(tag))
+        errors.push(`${dir.name}: the "${part}" part needs the class tes-${dir.name}__${part}`);
+    }
+  }
   const expected = documented.get(dir.name);
   if (!expected) errors.push(`${dir.name}: missing from the parts table`);
   else if (parts.sort().join() !== expected.join())
