@@ -1,5 +1,5 @@
 @layer tessera.components {
-  :host {
+  .tes-accordion {
     display: block;
     border: var(--tes-border-width) solid var(--tes-color-border);
     border-radius: var(--tes-accordion-radius, var(--tes-radius-lg));
