@@ -9,6 +9,7 @@ import {
   inject,
   input,
   isDevMode,
+  ViewEncapsulation,
 } from '@angular/core';
 import { TesSpinner } from '../spinner/spinner';
 
@@ -32,12 +33,13 @@ export type TesButtonSize = 'sm' | 'md' | 'lg';
   selector: 'button[tes-button], a[tes-button]',
   imports: [TesSpinner],
   template: `
-    <span class="label" data-tes-part="label"><ng-content /></span>
+    <span class="tes-button__label" data-tes-part="label"><ng-content /></span>
     @if (loading()) {
-      <tes-spinner class="spinner" data-tes-part="spinner" size="sm" decorative />
+      <tes-spinner class="tes-button__spinner" data-tes-part="spinner" size="sm" decorative />
     }
   `,
-  styleUrl: './button.css',
+  styleUrl: '../../../../../../packages/styles/src/components/button.css',
+  encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     class: 'tes-button',
