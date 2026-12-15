@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ViewEncapsulation } from '@angular/core';
 
 /**
  * Styles a native checkbox. `checked`, `indeterminate`, `disabled` and validation stay native, so
@@ -14,7 +14,8 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 @Component({
   selector: 'input[type=checkbox][tes-checkbox]',
   template: '',
-  styleUrl: './checkbox.css',
+  styleUrl: '../../../../../../packages/styles/src/components/checkbox.css',
+  encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'tes-checkbox' },
 })
