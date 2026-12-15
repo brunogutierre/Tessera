@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ViewEncapsulation } from '@angular/core';
 
 /**
  * Styles a native radio button. Group radios by `name` inside a `fieldset[tes-fieldset]`; the
@@ -14,7 +14,8 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 @Component({
   selector: 'input[type=radio][tes-radio]',
   template: '',
-  styleUrl: './radio.css',
+  styleUrl: '../../../../../../packages/styles/src/components/radio.css',
+  encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'tes-radio' },
 })
