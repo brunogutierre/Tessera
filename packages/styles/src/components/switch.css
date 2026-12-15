@@ -1,5 +1,5 @@
 @layer tessera.components {
-  :host {
+  .tes-switch {
     --_track-w: 2.25rem;
     --_track-h: 1.25rem;
     --_knob: calc(var(--_track-h) - 0.375rem);
@@ -34,7 +34,7 @@
       background-color var(--tes-duration-fast) var(--tes-easing-standard);
   }
 
-  :host(:checked) {
+  .tes-switch:checked {
     --_knob-color: var(--tes-color-on-primary);
     --_knob-image: var(--tes-switch-knob-checked, var(--tes-switch-knob, var(--_knob-dot)));
     --_x: var(--_end);
@@ -43,24 +43,24 @@
   }
 
   /* The knob starts on the inline-start side, which is the right in right-to-left layouts. */
-  :host(:dir(rtl)) {
+  .tes-switch:dir(rtl) {
     --_x: var(--_end);
   }
 
-  :host(:dir(rtl):checked) {
+  .tes-switch:dir(rtl):checked {
     --_x: var(--_start);
   }
 
-  :host(:hover:not(:disabled, :checked)) {
+  .tes-switch:hover:not(:disabled, :checked) {
     border-color: var(--tes-color-text-muted);
   }
 
-  :host(:focus-visible) {
+  .tes-switch:focus-visible {
     outline: var(--tes-focus-ring-width) solid var(--tes-color-focus);
     outline-offset: var(--tes-focus-ring-offset);
   }
 
-  :host(:disabled) {
+  .tes-switch:disabled {
     --_knob-color: var(--tes-color-text-disabled);
     border-color: var(--tes-color-border);
     background-color: var(--tes-color-neutral-subtle);
@@ -68,14 +68,14 @@
   }
 
   @media (forced-colors: active) {
-    :host {
+    .tes-switch {
       forced-color-adjust: none;
       --_knob-color: CanvasText;
       border-color: CanvasText;
       background-color: Canvas;
     }
 
-    :host(:checked) {
+    .tes-switch:checked {
       --_knob-color: HighlightText;
       border-color: Highlight;
       background-color: Highlight;
