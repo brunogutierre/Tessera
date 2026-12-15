@@ -19,6 +19,7 @@ import {
   inject,
   input,
   numberAttribute,
+  ViewEncapsulation,
 } from '@angular/core';
 import { TES_TOOLTIP_POSITIONS } from '../core/overlay';
 
@@ -26,7 +27,8 @@ import { TES_TOOLTIP_POSITIONS } from '../core/overlay';
 @Component({
   selector: 'tes-tooltip-panel',
   template: `{{ text() }}`,
-  styleUrl: './tooltip.css',
+  styleUrl: '../../../../../../packages/styles/src/components/tooltip.css',
+  encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'tes-tooltip', 'aria-hidden': 'true' },
 })
