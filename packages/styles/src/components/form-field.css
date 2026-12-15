@@ -1,12 +1,12 @@
 @layer tessera.components {
-  :host {
+  .tes-form-field {
     display: grid;
     gap: var(--tes-space-1);
     align-content: start;
     min-inline-size: 0;
   }
 
-  .label {
+  .tes-form-field__label {
     justify-self: start;
     color: var(--tes-color-text);
     font-size: var(--tes-text-sm);
@@ -14,28 +14,28 @@
     line-height: var(--tes-leading-tight);
   }
 
-  .marker {
+  .tes-form-field__marker {
     margin-inline-start: 0.125em;
     color: var(--tes-color-danger-text);
   }
 
-  .optional {
+  .tes-form-field__optional {
     color: var(--tes-color-text-muted);
     font-weight: var(--tes-weight-regular);
   }
 
-  .hint,
-  .error {
+  .tes-form-field__hint,
+  .tes-form-field__error {
     margin: 0;
     font-size: var(--tes-text-sm);
     line-height: var(--tes-leading-tight);
   }
 
-  .hint {
+  .tes-form-field__hint {
     color: var(--tes-color-text-muted);
   }
 
-  .error {
+  .tes-form-field__error {
     display: flex;
     align-items: start;
     gap: var(--tes-space-1);

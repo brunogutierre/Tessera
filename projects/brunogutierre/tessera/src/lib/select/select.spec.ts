@@ -62,9 +62,11 @@ describe('TesSelect', () => {
     const { trigger, el } = await render(SignalHost);
     expect(trigger.getAttribute('aria-expanded')).toBe('false');
     expect(trigger.getAttribute('aria-labelledby')).toBe(el.querySelector('label')!.id);
-    expect(trigger.getAttribute('aria-describedby')).toBe(el.querySelector('.hint')!.id);
+    expect(trigger.getAttribute('aria-describedby')).toBe(
+      el.querySelector('[data-tes-part="hint"]')!.id,
+    );
     expect(trigger.getAttribute('aria-required')).toBe('true');
-    expect(el.querySelector('.marker')).not.toBeNull();
+    expect(el.querySelector('[data-tes-part="marker"]')).not.toBeNull();
     expect(trigger.textContent.trim()).toBe('Choose a country');
   });
 

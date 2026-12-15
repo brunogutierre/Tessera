@@ -46,7 +46,9 @@ describe('TesListbox', () => {
     const { list, el } = await render();
     expect(list('single').getAttribute('aria-label')).toBe('Sort by');
     expect(list('multi').getAttribute('aria-labelledby')).toBe(el.querySelector('label')!.id);
-    expect(list('multi').getAttribute('aria-describedby')).toBe(el.querySelector('.hint')!.id);
+    expect(list('multi').getAttribute('aria-describedby')).toBe(
+      el.querySelector('[data-tes-part="hint"]')!.id,
+    );
     expect(list('multi').getAttribute('aria-multiselectable')).toBe('true');
   });
 
