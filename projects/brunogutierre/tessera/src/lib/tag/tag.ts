@@ -9,6 +9,7 @@ import {
   output,
   signal,
   viewChild,
+  ViewEncapsulation,
 } from '@angular/core';
 import type { ElementRef } from '@angular/core';
 import { TES_LABELS } from '../core/labels';
@@ -28,11 +29,11 @@ import { TesIcon } from '../icon/icon';
   selector: 'tes-tag',
   imports: [TesIcon],
   template: `
-    <span class="label" data-tes-part="label" #label><ng-content /></span>
+    <span class="tes-tag__label" data-tes-part="label" #label><ng-content /></span>
     @if (removable()) {
       <button
         type="button"
-        class="remove"
+        class="tes-tag__remove"
         data-tes-part="remove"
         [attr.aria-label]="removeLabel()"
         [disabled]="disabled()"
@@ -42,7 +43,8 @@ import { TesIcon } from '../icon/icon';
       </button>
     }
   `,
-  styleUrl: './tag.css',
+  styleUrl: '../../../../../../packages/styles/src/components/tag.css',
+  encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     class: 'tes-tag',

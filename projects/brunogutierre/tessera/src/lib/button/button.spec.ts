@@ -96,7 +96,7 @@ describe('TesButton', () => {
     expect(button.getAttribute('aria-busy')).toBe('true');
     expect(button.disabled).toBe(false);
     expect(button.querySelector('tes-spinner')!.getAttribute('aria-hidden')).toBe('true');
-    expect(getComputedStyle(button.querySelector('.label')!).opacity).toBe('0');
+    expect(getComputedStyle(button.querySelector('[data-tes-part="label"]')!).opacity).toBe('0');
 
     host.loading.set(false);
     await fixture.whenStable();
