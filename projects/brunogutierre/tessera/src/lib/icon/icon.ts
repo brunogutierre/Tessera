@@ -1,4 +1,10 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ViewEncapsulation,
+  computed,
+  input,
+} from '@angular/core';
 import { TES_ICONS } from './icons';
 import type { TesIconName } from './icons';
 
@@ -31,7 +37,9 @@ import type { TesIconName } from './icons';
       }
     </svg>
   `,
-  styleUrl: './icon.css',
+  // Shared, framework-agnostic CSS (@brunogutierre/tessera-styles): every rule is scoped by class.
+  styleUrl: '../../../../../../packages/styles/src/components/icon.css',
+  encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     class: 'tes-icon',

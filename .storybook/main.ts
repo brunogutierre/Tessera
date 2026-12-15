@@ -1,5 +1,7 @@
 import type { StorybookConfig } from '@storybook/angular-vite';
+import { Features } from 'lightningcss';
 import remarkGfm from 'remark-gfm';
+import { mergeConfig } from 'vite';
 
 const config: StorybookConfig = {
   stories: [
@@ -22,6 +24,10 @@ const config: StorybookConfig = {
     options: { tsconfig: '.storybook/tsconfig.json' },
   },
   core: { disableTelemetry: true },
+  // Vite's default CSS targets include browsers without :dir(), so Lightning CSS rewrites
+  // :dir(rtl) as a list of :lang() values, which ignores the dir attribute. Keep :dir() as written.
+  viteFinal: (config) =>
+    mergeConfig(config, { css: { lightningcss: { exclude: Features.DirSelector } } }),
 };
 
 export default config;
