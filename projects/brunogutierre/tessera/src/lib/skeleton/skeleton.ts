@@ -4,6 +4,7 @@ import {
   computed,
   input,
   numberAttribute,
+  ViewEncapsulation,
 } from '@angular/core';
 
 export type TesSkeletonShape = 'text' | 'rect' | 'circle';
@@ -23,10 +24,11 @@ export type TesSkeletonShape = 'text' | 'rect' | 'circle';
   selector: 'tes-skeleton',
   template: `
     @for (line of lineList(); track line) {
-      <span class="bone" data-tes-part="bone"></span>
+      <span class="tes-skeleton__bone" data-tes-part="bone"></span>
     }
   `,
-  styleUrl: './skeleton.css',
+  styleUrl: '../../../../../../packages/styles/src/components/skeleton.css',
+  encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     class: 'tes-skeleton',

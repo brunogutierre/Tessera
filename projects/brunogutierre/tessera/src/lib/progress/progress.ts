@@ -8,6 +8,7 @@ import {
   inject,
   input,
   numberAttribute,
+  ViewEncapsulation,
 } from '@angular/core';
 
 export type TesProgressTone = 'primary' | 'success' | 'warning' | 'danger';
@@ -26,18 +27,21 @@ export type TesProgressSize = 'sm' | 'md';
 @Component({
   selector: 'tes-progress',
   template: `
-    <div class="track" data-tes-part="track">
+    <div class="tes-progress__track" data-tes-part="track">
       <div
-        class="bar"
+        class="tes-progress__bar"
         data-tes-part="bar"
         [style.inline-size.%]="indeterminate() ? null : percent()"
       ></div>
     </div>
     @if (showValue() && !indeterminate()) {
-      <span class="value" data-tes-part="value" aria-hidden="true">{{ valueText() }}</span>
+      <span class="tes-progress__value" data-tes-part="value" aria-hidden="true">{{
+        valueText()
+      }}</span>
     }
   `,
-  styleUrl: './progress.css',
+  styleUrl: '../../../../../../packages/styles/src/components/progress.css',
+  encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     class: 'tes-progress',

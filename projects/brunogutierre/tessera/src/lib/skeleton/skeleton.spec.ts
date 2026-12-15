@@ -37,7 +37,7 @@ describe('TesSkeleton', () => {
 
   it('draws text lines with a shorter last line', async () => {
     const { skeleton } = await render();
-    const bones = [...skeleton.querySelectorAll('.bone')];
+    const bones = [...skeleton.querySelectorAll('[data-tes-part="bone"]')];
     expect(bones).toHaveLength(3);
     const widths = bones.map((b) => b.getBoundingClientRect().width);
     expect(widths[0]).toBe(400);
@@ -49,7 +49,7 @@ describe('TesSkeleton', () => {
     host.shape.set('circle');
     host.height.set('48px');
     await fixture.whenStable();
-    const bones = skeleton.querySelectorAll('.bone');
+    const bones = skeleton.querySelectorAll('[data-tes-part="bone"]');
     expect(bones).toHaveLength(1);
     const rect = bones[0]!.getBoundingClientRect();
     expect(rect.width).toBe(48);
@@ -62,7 +62,7 @@ describe('TesSkeleton', () => {
     host.width.set('200px');
     host.height.set('80px');
     await fixture.whenStable();
-    const rect = skeleton.querySelector('.bone')!.getBoundingClientRect();
+    const rect = skeleton.querySelector('[data-tes-part="bone"]')!.getBoundingClientRect();
     expect([rect.width, rect.height]).toEqual([200, 80]);
   });
 
@@ -70,6 +70,6 @@ describe('TesSkeleton', () => {
     const { fixture, host, skeleton } = await render();
     host.lines.set(0);
     await fixture.whenStable();
-    expect(skeleton.querySelectorAll('.bone')).toHaveLength(1);
+    expect(skeleton.querySelectorAll('[data-tes-part="bone"]')).toHaveLength(1);
   });
 });

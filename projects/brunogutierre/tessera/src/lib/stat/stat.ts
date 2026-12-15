@@ -5,6 +5,7 @@ import {
   computed,
   inject,
   input,
+  ViewEncapsulation,
 } from '@angular/core';
 import { TES_LABELS } from '../core/labels';
 import { TesIcon } from '../icon/icon';
@@ -26,11 +27,11 @@ export type TesStatTrend = 'up' | 'down' | 'flat';
   selector: 'tes-stat',
   imports: [TesIcon],
   template: `
-    <span class="label" data-tes-part="label">{{ label() }}</span>
-    <span class="value" data-tes-part="value">{{ value() }}</span>
+    <span class="tes-stat__label" data-tes-part="label">{{ label() }}</span>
+    <span class="tes-stat__value" data-tes-part="value">{{ value() }}</span>
     @if (delta() !== undefined) {
       <span
-        class="delta"
+        class="tes-stat__delta"
         data-tes-part="delta"
         [attr.data-trend]="trend()"
         [attr.data-good]="good()"
@@ -43,12 +44,13 @@ export type TesStatTrend = 'up' | 'down' | 'flat';
           <span class="tes-visually-hidden"> {{ text }}</span>
         }
         @if (deltaLabel(); as context) {
-          <span class="context" data-tes-part="context"> {{ context }}</span>
+          <span class="tes-stat__context" data-tes-part="context"> {{ context }}</span>
         }
       </span>
     }
   `,
-  styleUrl: './stat.css',
+  styleUrl: '../../../../../../packages/styles/src/components/stat.css',
+  encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'tes-stat' },
 })
