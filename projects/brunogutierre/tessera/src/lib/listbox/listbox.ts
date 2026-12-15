@@ -10,6 +10,7 @@ import {
   model,
   output,
   viewChild,
+  ViewEncapsulation,
 } from '@angular/core';
 import type { FormValueControl } from '@angular/forms/signals';
 import { uniqueId } from '../core/id';
@@ -35,7 +36,7 @@ import type { TesOption, TesSelectValue } from '../select/select';
     <div
       ngListbox
       #list
-      class="list"
+      class="tes-listbox__list"
       data-tes-part="list"
       [id]="id"
       [multi]="multiple()"
@@ -53,19 +54,20 @@ import type { TesOption, TesSelectValue } from '../select/select';
       @for (option of options(); track option.value) {
         <div
           ngOption
-          class="option"
+          class="tes-listbox__option"
           data-tes-part="option"
           [value]="option.value"
           [label]="option.label"
           [disabled]="!!option.disabled"
         >
-          <tes-icon name="check" class="check" data-tes-part="check" />
+          <tes-icon name="check" class="tes-listbox__check" data-tes-part="check" />
           <span>{{ option.label }}</span>
         </div>
       }
     </div>
   `,
-  styleUrl: './listbox.css',
+  styleUrl: '../../../../../../packages/styles/src/components/listbox.css',
+  encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'tes-listbox' },
 })
