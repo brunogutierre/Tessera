@@ -17,6 +17,7 @@ import {
   inject,
   signal,
   viewChild,
+  ViewEncapsulation,
 } from '@angular/core';
 import { TES_LABELS } from '../core/labels';
 import type { TesStatusTone } from '../core/tones';
@@ -185,7 +186,7 @@ export class TesToaster {
     @if (toaster.toasts().length > 0) {
       <section
         #stack
-        class="stack"
+        class="tes-toast-stack__stack"
         data-tes-part="stack"
         [attr.aria-label]="labels.notifications"
         (mouseenter)="toaster.setHovered(true)"
@@ -193,16 +194,20 @@ export class TesToaster {
         (focusin)="toaster.setFocused(true)"
         (focusout)="onFocusOut($event)"
       >
-        <ol class="list" data-tes-part="list">
+        <ol class="tes-toast-stack__list" data-tes-part="list">
           @for (toast of toaster.toasts(); track toast.id) {
             <li
-              class="toast"
+              class="tes-toast-stack__toast"
               data-tes-part="toast"
               [attr.data-tone]="toast.tone"
               [attr.data-id]="toast.id"
             >
-              <tes-icon class="icon" data-tes-part="icon" [name]="icons[toast.tone]" />
-              <p class="message" data-tes-part="message">
+              <tes-icon
+                class="tes-toast-stack__icon"
+                data-tes-part="icon"
+                [name]="icons[toast.tone]"
+              />
+              <p class="tes-toast-stack__message" data-tes-part="message">
                 <span class="tes-visually-hidden">{{ labels.tones[toast.tone] }}: </span>
                 {{ toast.message }}
               </p>
@@ -223,7 +228,7 @@ export class TesToaster {
                 size="sm"
                 iconOnly
                 type="button"
-                class="dismiss"
+                class="tes-toast-stack__dismiss"
                 data-tes-part="dismiss"
                 [attr.aria-label]="labels.dismiss"
                 (click)="dismiss(toast.id)"
@@ -236,7 +241,8 @@ export class TesToaster {
       </section>
     }
   `,
-  styleUrl: './toast.css',
+  styleUrl: '../../../../../../packages/styles/src/components/toast-stack.css',
+  encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'tes-toast-stack' },
 })
@@ -257,7 +263,9 @@ export class TesToastStack {
       const stack = this.stack()?.nativeElement;
       if (this.#focusNext !== null && stack) {
         stack
-          .querySelector<HTMLElement>(`[data-id="${String(this.#focusNext)}"] .dismiss`)
+          .querySelector<HTMLElement>(
+            `[data-id="${String(this.#focusNext)}"] [data-tes-part="dismiss"]`,
+          )
           ?.focus();
         this.#focusNext = null;
       }
