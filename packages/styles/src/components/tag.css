@@ -1,5 +1,5 @@
 @layer tessera.components {
-  :host {
+  .tes-tag {
     display: inline-flex;
     align-items: center;
     gap: var(--tes-space-1);
@@ -16,14 +16,14 @@
     vertical-align: middle;
   }
 
-  .label {
+  .tes-tag__label {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
 
   /* 24px target inside a 24px+ tag; the negative margin keeps the visual padding even. */
-  .remove {
+  .tes-tag__remove {
     display: inline-grid;
     place-items: center;
     inline-size: 1.5rem;
@@ -38,27 +38,27 @@
     --tes-icon-size: 1rem;
   }
 
-  .remove:hover:not(:disabled) {
+  .tes-tag__remove:hover:not(:disabled) {
     background-color: var(--tes-color-hover);
     color: var(--tes-color-text);
   }
 
-  .remove:focus-visible {
+  .tes-tag__remove:focus-visible {
     outline: var(--tes-focus-ring-width) solid var(--tes-color-focus);
     outline-offset: calc(-1 * var(--tes-focus-ring-width));
   }
 
-  .remove:disabled {
+  .tes-tag__remove:disabled {
     cursor: not-allowed;
   }
 
   /* Muted rather than disabled text: the label stays readable (4.5:1) for low-vision users. */
-  :host([data-disabled]) {
+  .tes-tag[data-disabled] {
     border-color: var(--tes-color-border);
     color: var(--tes-color-text-muted);
   }
 
-  :host([data-disabled]) .remove {
+  .tes-tag[data-disabled] .tes-tag__remove {
     color: var(--tes-color-text-disabled);
   }
 }
