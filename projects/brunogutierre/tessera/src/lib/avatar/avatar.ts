@@ -5,6 +5,7 @@ import {
   computed,
   input,
   linkedSignal,
+  ViewEncapsulation,
 } from '@angular/core';
 
 export type TesAvatarSize = 'sm' | 'md' | 'lg';
@@ -41,7 +42,8 @@ export function initials(name: string): string {
       <span aria-hidden="true">{{ initials() }}</span>
     }
   `,
-  styleUrl: './avatar.css',
+  styleUrl: '../../../../../../packages/styles/src/components/avatar.css',
+  encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     class: 'tes-avatar',
