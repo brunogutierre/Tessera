@@ -56,7 +56,7 @@ Then export it from `src/public-api.ts` and add it to the README component table
 - Unit tests run in Chromium at the browser's default 16px root size. Call `loadTesseraStyles()` (from `src/test-utils/styles.ts`) when a test reads computed styles; compare colors with `resolveColor()` and `toRgba()` from `src/test-utils/color.ts`.
 - Test behavior and accessibility (roles, names, states, keyboard), not implementation details.
 - Coverage must stay at 80% or more for statements, branches, functions and lines.
-- Stories are tests too: `npm run test:stories` renders every story in all six theme and mode combinations and fails on any axe violation.
+- Stories are tests too: `npm run test:stories` renders every story in all six theme and mode combinations, plus right to left and forced colors, and fails on any axe violation. Run one combination with `npm run test:stories -- enterprise-light-rtl` (or `-forced`). Play functions that press horizontal arrow keys must follow `document.dir`.
 
 ## Git
 
