@@ -15,6 +15,17 @@ Framework-agnostic CSS for [Tessera](https://github.com/brunogutierre/Tessera) c
 
 `components.css` holds every component stylesheet in one file, for pages without a bundler.
 
+### Right to left
+
+The stylesheets follow the `dir` attribute through `:dir(rtl)`. Some CSS tools rewrite `:dir()` for older browsers as a list of `:lang()` values, which ignores `dir`, so right-to-left pages would render left to right. Vite does this through Lightning CSS with its default targets. Keep `:dir()` as written:
+
+```ts
+// vite.config.ts
+import { Features } from 'lightningcss';
+
+export default { css: { lightningcss: { exclude: Features.DirSelector } } };
+```
+
 ## The styling contract
 
 These rules hold for every stylesheet in `src/components/`. `test/contract.test.mjs` checks the first four on every commit.
