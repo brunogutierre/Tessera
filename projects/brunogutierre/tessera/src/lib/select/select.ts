@@ -13,6 +13,7 @@ import {
   output,
   signal,
   viewChild,
+  ViewEncapsulation,
 } from '@angular/core';
 import type { FormValueControl } from '@angular/forms/signals';
 import { uniqueId } from '../core/id';
@@ -57,7 +58,8 @@ export type TesSelectValue<V> = V | readonly V[] | null;
     CdkOverlayOrigin,
   ],
   templateUrl: './select.html',
-  styleUrl: './select.css',
+  styleUrl: '../../../../../../packages/styles/src/components/select.css',
+  encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'tes-select' },
 })

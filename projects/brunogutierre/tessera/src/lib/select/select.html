@@ -3,7 +3,7 @@
   #combobox="ngCombobox"
   cdkOverlayOrigin
   #origin="cdkOverlayOrigin"
-  class="trigger"
+  class="tes-select__trigger"
   data-tes-part="trigger"
   [id]="id"
   [(expanded)]="expanded"
@@ -15,10 +15,13 @@
   [attr.aria-required]="required() || null"
   (focusout)="onFocusOut($event)"
 >
-  <span class="text" data-tes-part="text" [class.placeholder]="!displayText()">{{
-    displayText() || placeholder()
-  }}</span>
-  <tes-icon name="chevron-down" class="chevron" data-tes-part="chevron" />
+  <span
+    class="tes-select__text"
+    data-tes-part="text"
+    [class.tes-select__placeholder]="!displayText()"
+    >{{ displayText() || placeholder() }}</span
+  >
+  <tes-icon name="chevron-down" class="tes-select__chevron" data-tes-part="chevron" />
 </div>
 
 <!--
@@ -38,7 +41,7 @@
       ngComboboxWidget
       ngListbox
       #listbox="ngListbox"
-      class="panel"
+      class="tes-select__panel"
       data-tes-part="panel"
       tabindex="-1"
       (mousedown)="$event.preventDefault()"
@@ -53,14 +56,16 @@
       @for (option of options(); track option.value) {
         <div
           ngOption
-          class="option"
+          class="tes-select__option"
           data-tes-part="option"
           [value]="option.value"
           [label]="option.label"
           [disabled]="!!option.disabled"
         >
-          <span class="option-label" data-tes-part="option-label">{{ option.label }}</span>
-          <tes-icon name="check" class="check" data-tes-part="check" />
+          <span class="tes-select__option-label" data-tes-part="option-label">{{
+            option.label
+          }}</span>
+          <tes-icon name="check" class="tes-select__check" data-tes-part="check" />
         </div>
       }
     </div>
