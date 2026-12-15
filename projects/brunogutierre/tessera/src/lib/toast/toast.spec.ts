@@ -4,7 +4,7 @@ import { userEvent } from 'vitest/browser';
 import { TesToaster } from './toast';
 
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
-const toasts = () => [...document.querySelectorAll<HTMLElement>('.toast')];
+const toasts = () => [...document.querySelectorAll<HTMLElement>('[data-tes-part="toast"]')];
 
 async function settle(): Promise<void> {
   TestBed.tick();
@@ -28,7 +28,9 @@ describe('TesToaster', () => {
     expect(region).not.toBeNull();
     expect(toaster.toasts()).toHaveLength(2);
     expect(
-      toasts().map((t) => t.querySelector('.message')!.textContent.replace(/\s+/g, ' ').trim()),
+      toasts().map((t) =>
+        t.querySelector('[data-tes-part="message"]')!.textContent.replace(/\s+/g, ' ').trim(),
+      ),
     ).toEqual(['Success: Invoice sent', 'Error: Transfer failed']);
     expect(announce).toHaveBeenCalledWith('Success: Invoice sent', 'polite');
     expect(announce).toHaveBeenCalledWith('Error: Transfer failed', 'assertive');
@@ -68,7 +70,7 @@ describe('TesToaster', () => {
     const toaster = TestBed.inject(TesToaster);
     toaster.show({ message: 'Focused', duration: 300 });
     await settle();
-    toasts()[0]!.querySelector<HTMLElement>('.dismiss')!.focus();
+    toasts()[0]!.querySelector<HTMLElement>('[data-tes-part="dismiss"]')!.focus();
     await userEvent.hover(toasts()[0]!);
     await userEvent.unhover(toasts()[0]!);
     await wait(450);
@@ -82,9 +84,9 @@ describe('TesToaster', () => {
     toaster.show({ message: 'Second', duration: 0 });
     await settle();
     const [first, second] = toasts();
-    first!.querySelector<HTMLElement>('.dismiss')!.click();
+    first!.querySelector<HTMLElement>('[data-tes-part="dismiss"]')!.click();
     await settle();
-    expect(document.activeElement).toBe(second!.querySelector('.dismiss'));
+    expect(document.activeElement).toBe(second!.querySelector('[data-tes-part="dismiss"]'));
   });
 
   it('runs its action, then closes, and never times out while it has one', async () => {
