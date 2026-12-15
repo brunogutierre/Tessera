@@ -1,6 +1,13 @@
 import { Tree, TreeItem, TreeItemGroup } from '@angular/aria/tree';
 import { NgTemplateOutlet } from '@angular/common';
-import { ChangeDetectionStrategy, Component, booleanAttribute, input, model } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  booleanAttribute,
+  input,
+  model,
+  ViewEncapsulation,
+} from '@angular/core';
 import { TesIcon } from '../icon/icon';
 import type { TesIconName } from '../icon/icons';
 
@@ -36,7 +43,8 @@ interface Level<V> {
   selector: 'tes-tree',
   imports: [Tree, TreeItem, TreeItemGroup, NgTemplateOutlet, TesIcon],
   templateUrl: './tree.html',
-  styleUrl: './tree.css',
+  styleUrl: '../../../../../../packages/styles/src/components/tree.css',
+  encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'tes-tree' },
 })
