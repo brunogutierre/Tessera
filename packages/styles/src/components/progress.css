@@ -1,5 +1,5 @@
 @layer tessera.components {
-  :host {
+  .tes-progress {
     --_fill: var(--tes-color-primary);
     --_thickness: 0.5rem;
 
@@ -9,19 +9,19 @@
     inline-size: 100%;
   }
 
-  :host([data-size='sm']) {
+  .tes-progress[data-size='sm'] {
     --_thickness: 0.25rem;
   }
 
-  :host([data-tone='success']) {
+  .tes-progress[data-tone='success'] {
     --_fill: var(--tes-color-success);
   }
 
-  :host([data-tone='warning']) {
+  .tes-progress[data-tone='warning'] {
     --_fill: var(--tes-color-warning);
   }
 
-  :host([data-tone='danger']) {
+  .tes-progress[data-tone='danger'] {
     --_fill: var(--tes-color-danger);
   }
 
@@ -29,7 +29,7 @@
    * The track is the plain surface (every fill tone is tested at 3:1 against it), outlined so its
    * extent is visible on any background.
    */
-  .track {
+  .tes-progress__track {
     position: relative;
     flex: 1;
     block-size: var(--_thickness);
@@ -39,21 +39,21 @@
     box-shadow: inset 0 0 0 1px var(--tes-color-border-strong);
   }
 
-  .bar {
+  .tes-progress__bar {
     block-size: 100%;
     border-radius: inherit;
     background-color: var(--_fill);
     transition: inline-size var(--tes-duration-normal) var(--tes-easing-standard);
   }
 
-  :host([data-indeterminate]) .bar {
+  .tes-progress[data-indeterminate] .tes-progress__bar {
     position: absolute;
     inset-block: 0;
     inline-size: 40%;
     animation: tes-indeterminate 1.4s var(--tes-easing-standard) infinite;
   }
 
-  .value {
+  .tes-progress__value {
     min-inline-size: 3.5ch;
     color: var(--tes-color-text-muted);
     font-size: var(--tes-text-sm);
@@ -63,18 +63,18 @@
 
   /* Still visible as "busy", but without movement. */
   @media (prefers-reduced-motion: reduce) {
-    :host([data-indeterminate]) .bar {
+    .tes-progress[data-indeterminate] .tes-progress__bar {
       inline-size: 100%;
       animation: tes-pulse 2s ease-in-out infinite;
     }
   }
 
   @media (forced-colors: active) {
-    .track {
+    .tes-progress__track {
       border: 1px solid CanvasText;
     }
 
-    .bar {
+    .tes-progress__bar {
       background-color: Highlight;
     }
   }
