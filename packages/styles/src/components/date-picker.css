@@ -1,20 +1,22 @@
 @layer tessera.components {
-  :host {
+  .tes-date-picker {
     display: block;
     min-inline-size: 0;
   }
 
-  .field {
+  .tes-date-picker__field {
     position: relative;
   }
 
-  /* Room for the calendar button inside the field. */
-  .input {
+  /* Room for the calendar button inside the field. The input is a nested component, so the
+     compound selector wins over its own padding in any load order. */
+  .tes-date-picker__input.tes-input {
     padding-inline-end: calc(var(--tes-control-height-sm) + var(--tes-space-2));
     font-variant-numeric: tabular-nums;
   }
 
-  .toggle {
+  /* A nested component: the compound selector wins over the button's own rules in any load order. */
+  .tes-date-picker__toggle.tes-button {
     position: absolute;
     inset-block: 0;
     inset-inline-end: var(--tes-space-1);
@@ -23,7 +25,7 @@
   }
 
   /* Panel: resets inherited text styles, since it renders in the top layer. */
-  .panel {
+  .tes-date-picker__panel {
     padding: var(--tes-space-3);
     border: var(--tes-border-width) solid var(--tes-color-border);
     border-radius: var(--tes-radius-lg);
@@ -37,13 +39,13 @@
   }
 
   @starting-style {
-    .panel {
+    .tes-date-picker__panel {
       opacity: 0;
     }
   }
 
   @media (forced-colors: active) {
-    .panel {
+    .tes-date-picker__panel {
       border-color: CanvasText;
     }
   }

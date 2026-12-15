@@ -38,7 +38,7 @@ async function render() {
     el,
     settle,
     input: el.querySelector('input')!,
-    toggle: el.querySelector<HTMLButtonElement>('.toggle')!,
+    toggle: el.querySelector<HTMLButtonElement>('[data-tes-part="toggle"]')!,
     dialog: () => el.querySelector<HTMLElement>('[role="dialog"]'),
     day: (iso: string) => el.querySelector<HTMLButtonElement>(`[data-date="${iso}"]`)!,
   };
@@ -173,18 +173,18 @@ describe('TesDatePicker with Reactive Forms', () => {
     expect(input.getAttribute('aria-invalid')).toBe('true');
     await userEvent.fill(input, '12/30/2026');
     await userEvent.tab();
-    await userEvent.click(el.querySelector<HTMLElement>('.toggle')!);
+    await userEvent.click(el.querySelector<HTMLElement>('[data-tes-part="toggle"]')!);
     await fixture.whenStable();
     await new Promise((resolve) => requestAnimationFrame(resolve));
     el.querySelector<HTMLElement>('[aria-label="Next month"]')!.click();
     await fixture.whenStable();
-    expect(el.querySelector('.title')!.textContent.trim()).toBe('December 2026');
+    expect(el.querySelector('[data-tes-part="title"]')!.textContent.trim()).toBe('December 2026');
     await userEvent.keyboard('{Escape}');
     await fixture.whenStable();
 
     fixture.componentInstance.start.disable();
     await fixture.whenStable();
     expect(input.disabled).toBe(true);
-    expect(el.querySelector<HTMLButtonElement>('.toggle')!.disabled).toBe(true);
+    expect(el.querySelector<HTMLButtonElement>('[data-tes-part="toggle"]')!.disabled).toBe(true);
   });
 });
