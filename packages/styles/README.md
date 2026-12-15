@@ -20,7 +20,7 @@ Framework-agnostic CSS for [Tessera](https://github.com/brunogutierre/Tessera) c
 These rules hold for every stylesheet in `src/components/`. `test/contract.test.mjs` checks the first four on every commit.
 
 1. **One layer.** Every rule sits in `@layer tessera.components`. The order is `tessera.tokens, tessera.themes, tessera.base, tessera.components`, so unlayered app CSS always wins without `!important`, and theme packages add their own layers after these.
-2. **Block and element classes.** The component's root carries `tes-<component>` (for example `tes-button`). Each inner element carries `tes-<component>__<element>`. Element names match the `data-tes-part` names, which are the public hooks (`tes-button__label` is the element with `data-tes-part="label"`).
+2. **Block and element classes.** The component's root carries `tes-<component>` (for example `tes-button`). Each inner element carries `tes-<component>__<element>`. Element names match the `data-tes-part` names, which are the public hooks (`tes-button__label` is the element with `data-tes-part="label"`). Each stylesheet is named after its block: `toast-stack.css` styles `tes-toast-stack`.
 3. **Every selector starts from a `tes-` class.** Element selectors only follow one (`.tes-icon > svg`), so no rule reaches app content, including content an app projects into a component.
 4. **No framework selectors.** No `:host`, `::ng-deep` or generated attributes. The same CSS styles Angular's markup and any other.
 5. **State lives in attributes.** Options are `data-*` attributes set by the component (`data-variant`, `data-size`, `data-tone`). Interactive state comes from native pseudo-classes and ARIA (`:disabled`, `:focus-visible`, `[aria-expanded='true']`, `[aria-invalid='true']`).
