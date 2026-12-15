@@ -1,6 +1,6 @@
 @layer tessera.components {
   /* Inverse colors (text on bg swapped), so it stands out on any surface and keeps 4.5:1. */
-  :host {
+  .tes-tooltip {
     display: block;
     box-sizing: border-box;
     max-inline-size: 18rem;
@@ -20,13 +20,13 @@
   }
 
   @starting-style {
-    :host {
+    .tes-tooltip {
       opacity: 0;
     }
   }
 
   @media (forced-colors: active) {
-    :host {
+    .tes-tooltip {
       border: 1px solid CanvasText;
     }
   }
