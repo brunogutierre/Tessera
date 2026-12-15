@@ -1,9 +1,9 @@
 @layer tessera.components {
-  :host {
+  .tes-tabs {
     display: block;
   }
 
-  .list {
+  .tes-tabs__list {
     display: flex;
     gap: var(--tes-space-1);
     overflow-x: auto;
@@ -11,7 +11,7 @@
     scrollbar-width: thin;
   }
 
-  .tab {
+  .tes-tabs__tab {
     position: relative;
     display: inline-flex;
     align-items: center;
@@ -29,17 +29,17 @@
     cursor: pointer;
   }
 
-  .tab:hover:not([aria-disabled='true']) {
+  .tes-tabs__tab:hover:not([aria-disabled='true']) {
     background-color: var(--tes-color-hover);
     color: var(--tes-color-text);
   }
 
   /* The selected tab: text color plus an underline bar, so it is not color alone. */
-  .tab[aria-selected='true'] {
+  .tes-tabs__tab[aria-selected='true'] {
     color: var(--tes-color-text);
   }
 
-  .tab[aria-selected='true']::after {
+  .tes-tabs__tab[aria-selected='true']::after {
     content: '';
     position: absolute;
     inset-inline: var(--tes-space-2);
@@ -49,18 +49,18 @@
     background-color: var(--tes-color-primary);
   }
 
-  .tab:focus-visible {
+  .tes-tabs__tab:focus-visible {
     outline: var(--tes-focus-ring-width) solid var(--tes-color-focus);
     outline-offset: calc(-1 * var(--tes-focus-ring-width));
   }
 
-  .tab[aria-disabled='true'] {
+  .tes-tabs__tab[aria-disabled='true'] {
     color: var(--tes-color-text-disabled);
     cursor: not-allowed;
   }
 
   @media (forced-colors: active) {
-    .tab[aria-selected='true']::after {
+    .tes-tabs__tab[aria-selected='true']::after {
       background-color: Highlight;
     }
   }

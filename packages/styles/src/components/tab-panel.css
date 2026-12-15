@@ -1,15 +1,15 @@
 @layer tessera.components {
-  :host {
+  .tes-tab-panel {
     display: block;
     padding-block: var(--tes-space-4);
   }
 
   /* Hidden panels are inert (out of the accessibility tree); also take them out of the layout. */
-  :host([inert]) {
+  .tes-tab-panel[inert] {
     display: none;
   }
 
-  :host(:focus-visible) {
+  .tes-tab-panel:focus-visible {
     outline: var(--tes-focus-ring-width) solid var(--tes-color-focus);
     outline-offset: var(--tes-focus-ring-offset);
     border-radius: var(--tes-radius-sm);
