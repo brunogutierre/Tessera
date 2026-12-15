@@ -1,11 +1,11 @@
 @layer tessera.components {
-  :host {
+  .tes-skeleton {
     display: grid;
     gap: var(--tes-space-2);
     inline-size: var(--_width, 100%);
   }
 
-  .bone {
+  .tes-skeleton__bone {
     display: block;
     block-size: var(--_height, 1em);
     border-radius: var(--tes-radius-sm);
@@ -22,27 +22,27 @@
   }
 
   /* A paragraph's last line is shorter. */
-  .bone:last-child:not(:first-child) {
+  .tes-skeleton__bone:last-child:not(:first-child) {
     inline-size: 60%;
   }
 
-  :host([data-shape='rect']) .bone {
+  .tes-skeleton[data-shape='rect'] .tes-skeleton__bone {
     block-size: var(--_height, 6rem);
     border-radius: var(--tes-radius-md);
   }
 
-  :host([data-shape='circle']) {
+  .tes-skeleton[data-shape='circle'] {
     inline-size: var(--_width, var(--_height, 2.5rem));
   }
 
-  :host([data-shape='circle']) .bone {
+  .tes-skeleton[data-shape='circle'] .tes-skeleton__bone {
     block-size: auto;
     aspect-ratio: 1;
     border-radius: var(--tes-radius-full);
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .bone {
+    .tes-skeleton__bone {
       animation: none;
       background-image: none;
     }
@@ -50,7 +50,7 @@
 
   /* Forced colors drop background colors: draw the placeholder in the system's gray instead. */
   @media (forced-colors: active) {
-    .bone {
+    .tes-skeleton__bone {
       forced-color-adjust: none;
       background: GrayText;
     }
