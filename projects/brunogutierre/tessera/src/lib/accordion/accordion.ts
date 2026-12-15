@@ -15,6 +15,7 @@ import {
   input,
   model,
   numberAttribute,
+  ViewEncapsulation,
 } from '@angular/core';
 import { TesIcon } from '../icon/icon';
 
@@ -26,27 +27,38 @@ import { TesIcon } from '../icon/icon';
   selector: 'tes-accordion-item',
   imports: [AccordionTrigger, AccordionPanel, AccordionContent, TesIcon],
   template: `
-    <div class="heading" data-tes-part="heading" role="heading" [attr.aria-level]="level()">
+    <div
+      class="tes-accordion-item__heading"
+      data-tes-part="heading"
+      role="heading"
+      [attr.aria-level]="level()"
+    >
       <button
         ngAccordionTrigger
         type="button"
-        class="trigger"
+        class="tes-accordion-item__trigger"
         data-tes-part="trigger"
         [panel]="panel"
         [disabled]="disabled()"
         [(expanded)]="expanded"
       >
-        <span class="title" data-tes-part="title">{{ heading() }}</span>
-        <tes-icon name="chevron-down" class="chevron" data-tes-part="chevron" />
+        <span class="tes-accordion-item__title" data-tes-part="title">{{ heading() }}</span>
+        <tes-icon name="chevron-down" class="tes-accordion-item__chevron" data-tes-part="chevron" />
       </button>
     </div>
-    <div ngAccordionPanel #panel="ngAccordionPanel" class="panel" data-tes-part="panel">
+    <div
+      ngAccordionPanel
+      #panel="ngAccordionPanel"
+      class="tes-accordion-item__panel"
+      data-tes-part="panel"
+    >
       <ng-template ngAccordionContent>
-        <div class="content" data-tes-part="content"><ng-content /></div>
+        <div class="tes-accordion-item__content" data-tes-part="content"><ng-content /></div>
       </ng-template>
     </div>
   `,
-  styleUrl: './accordion-item.css',
+  styleUrl: '../../../../../../packages/styles/src/components/accordion-item.css',
+  encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'tes-accordion-item' },
 })
@@ -88,7 +100,8 @@ export class TesAccordionItem {
 @Component({
   selector: 'tes-accordion',
   template: '<ng-content />',
-  styleUrl: './accordion.css',
+  styleUrl: '../../../../../../packages/styles/src/components/accordion.css',
+  encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
   // Aria's group allows several open sections by default; single mode is enforced below.
   hostDirectives: [AccordionGroup],
