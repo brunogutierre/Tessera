@@ -1,5 +1,5 @@
 @layer tessera.components {
-  :host {
+  .tes-spinner {
     --_size: var(--tes-spinner-size, 1.5rem);
     display: inline-flex;
     flex-shrink: 0;
@@ -9,38 +9,38 @@
     vertical-align: middle;
   }
 
-  :host([data-size='sm']) {
+  .tes-spinner[data-size='sm'] {
     --_size: var(--tes-spinner-size, 1em);
   }
 
-  :host([data-size='lg']) {
+  .tes-spinner[data-size='lg'] {
     --_size: var(--tes-spinner-size, 2.5rem);
   }
 
-  svg {
+  .tes-spinner > svg {
     inline-size: 100%;
     block-size: 100%;
     animation: tes-spin 0.8s linear infinite;
   }
 
-  circle {
+  .tes-spinner circle {
     fill: none;
     stroke: currentColor;
     stroke-width: 3;
   }
 
-  .track {
+  .tes-spinner__track {
     opacity: 0.2;
   }
 
-  .arc {
+  .tes-spinner__arc {
     stroke-linecap: round;
     stroke-dasharray: 40 60;
   }
 
   /* Still show activity, but as a slow pulse instead of a spin. */
   @media (prefers-reduced-motion: reduce) {
-    svg {
+    .tes-spinner > svg {
       animation: tes-pulse 2s ease-in-out infinite;
     }
   }
