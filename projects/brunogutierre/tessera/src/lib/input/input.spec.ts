@@ -42,7 +42,7 @@ describe('TesFormField + TesInput', () => {
     expect(input.id).toMatch(/^tes-input-\d+$/);
     expect(label.htmlFor).toBe(input.id);
     expect(input.labels?.[0]).toBe(label);
-    const hint = el.querySelector('.hint')!;
+    const hint = el.querySelector('[data-tes-part="hint"]')!;
     expect(input.getAttribute('aria-describedby')).toBe(hint.id);
     expect(input.hasAttribute('aria-invalid')).toBe(false);
   });
@@ -50,7 +50,9 @@ describe('TesFormField + TesInput', () => {
   it('marks required controls with a hidden asterisk and optional ones in words', async () => {
     const { el } = await render(Wiring);
     const [email, notes] = [...el.querySelectorAll('label')];
-    expect(email!.querySelector('.marker')!.getAttribute('aria-hidden')).toBe('true');
+    expect(email!.querySelector('[data-tes-part="marker"]')!.getAttribute('aria-hidden')).toBe(
+      'true',
+    );
     expect(notes!.textContent.replace(/\s+/g, ' ').trim()).toBe('Notes (optional)');
   });
 
@@ -59,10 +61,10 @@ describe('TesFormField + TesInput', () => {
     host.error.set('Enter a valid email address');
     await fixture.whenStable();
     const input = el.querySelector('input')!;
-    const error = el.querySelector('.error')!;
+    const error = el.querySelector('[data-tes-part="error"]')!;
     expect(input.getAttribute('aria-invalid')).toBe('true');
     expect(input.getAttribute('aria-describedby')).toBe(
-      `${el.querySelector('.hint')!.id} ${error.id}`,
+      `${el.querySelector('[data-tes-part="hint"]')!.id} ${error.id}`,
     );
     expect(toRgba(getComputedStyle(input).borderColor)).toEqual(
       resolveColor('--tes-color-danger', input),
@@ -87,12 +89,12 @@ describe('TesFormField + TesInput', () => {
       readonly required = signal(false);
     }
     const { el, fixture, host } = await render(Conditional);
-    expect(el.querySelector('.marker')).toBeNull();
+    expect(el.querySelector('[data-tes-part="marker"]')).toBeNull();
     host.required.set(true);
     await fixture.whenStable();
     await new Promise((resolve) => setTimeout(resolve));
     await fixture.whenStable();
-    expect(el.querySelector('.marker')).not.toBeNull();
+    expect(el.querySelector('[data-tes-part="marker"]')).not.toBeNull();
   });
 
   it("keeps the app's own id and descriptions", async () => {
@@ -173,7 +175,7 @@ describe('forms interop', () => {
     const { el, fixture, host } = await render(SignalForm);
     const input = el.querySelector('input')!;
     expect(input.value).toBe('Ana');
-    expect(el.querySelector('.marker')).not.toBeNull();
+    expect(el.querySelector('[data-tes-part="marker"]')).not.toBeNull();
 
     await userEvent.fill(input, 'Bruno');
     expect(host.model().name).toBe('Bruno');

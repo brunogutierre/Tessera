@@ -6,6 +6,7 @@ import {
   inject,
   input,
   signal,
+  ViewEncapsulation,
 } from '@angular/core';
 import { uniqueId } from '../core/id';
 import { TES_LABELS } from '../core/labels';
@@ -28,25 +29,33 @@ import { TesIcon } from '../icon/icon';
   selector: 'tes-form-field',
   imports: [TesIcon],
   template: `
-    <label class="label" data-tes-part="label" [id]="labelId" [attr.for]="controlId()">
+    <label
+      class="tes-form-field__label"
+      data-tes-part="label"
+      [id]="labelId"
+      [attr.for]="controlId()"
+    >
       {{ label() }}
       @if (controlRequired()) {
-        <span class="marker" data-tes-part="marker" aria-hidden="true">*</span>
+        <span class="tes-form-field__marker" data-tes-part="marker" aria-hidden="true">*</span>
       } @else if (optional()) {
-        <span class="marker optional" data-tes-part="marker"> ({{ labels.optional }})</span>
+        <span class="tes-form-field__marker tes-form-field__optional" data-tes-part="marker">
+          ({{ labels.optional }})</span
+        >
       }
     </label>
     <ng-content />
     @if (hint()) {
-      <p class="hint" data-tes-part="hint" [id]="hintId">{{ hint() }}</p>
+      <p class="tes-form-field__hint" data-tes-part="hint" [id]="hintId">{{ hint() }}</p>
     }
     @if (error()) {
-      <p class="error" data-tes-part="error" [id]="errorId">
+      <p class="tes-form-field__error" data-tes-part="error" [id]="errorId">
         <tes-icon name="circle-alert" />{{ error() }}
       </p>
     }
   `,
-  styleUrl: './form-field.css',
+  styleUrl: '../../../../../../packages/styles/src/components/form-field.css',
+  encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'tes-form-field', '(click)': 'focusCustomControl($event)' },
 })
@@ -87,7 +96,7 @@ export class TesFormField {
   /** A `<label for>` only focuses native controls; custom ones are focused on a label click. */
   protected focusCustomControl(event: Event): void {
     const focus = this.focusControl();
-    const onLabel = (event.target as Element | null)?.closest('.label');
+    const onLabel = (event.target as Element | null)?.closest('.tes-form-field__label');
     if (focus && onLabel) {
       event.preventDefault();
       focus();
