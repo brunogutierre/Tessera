@@ -1,10 +1,10 @@
 @layer tessera.components {
-  :host {
+  .tes-listbox {
     display: block;
     min-inline-size: 0;
   }
 
-  .list {
+  .tes-listbox__list {
     box-sizing: border-box;
     max-block-size: var(--tes-listbox-max-height, 16rem);
     overflow-y: auto;
@@ -15,11 +15,11 @@
     color: var(--tes-color-text);
   }
 
-  .list[aria-invalid='true'] {
+  .tes-listbox__list[aria-invalid='true'] {
     border-color: var(--tes-color-danger);
   }
 
-  .option {
+  .tes-listbox__option {
     display: flex;
     align-items: center;
     gap: var(--tes-space-2);
@@ -30,37 +30,38 @@
     outline: none;
   }
 
-  .check {
+  /* A nested component: the compound selector wins over the icon's own rules in any load order. */
+  .tes-listbox__check.tes-icon {
     visibility: hidden;
     color: var(--tes-color-primary);
     --tes-icon-size: 1rem;
   }
 
-  .option:hover:not([aria-disabled='true']) {
+  .tes-listbox__option:hover:not([aria-disabled='true']) {
     background-color: var(--tes-color-neutral-subtle);
   }
 
   /* Selection: tinted background plus a check mark, never color alone. */
-  .option[aria-selected='true'] {
+  .tes-listbox__option[aria-selected='true'] {
     background-color: var(--tes-color-selected);
   }
 
-  .option[aria-selected='true'] .check {
+  .tes-listbox__option[aria-selected='true'] .tes-listbox__check.tes-icon {
     visibility: visible;
   }
 
-  .option:focus-visible {
+  .tes-listbox__option:focus-visible {
     outline: var(--tes-focus-ring-width) solid var(--tes-color-focus);
     outline-offset: calc(-1 * var(--tes-focus-ring-width));
   }
 
-  .option[aria-disabled='true'] {
+  .tes-listbox__option[aria-disabled='true'] {
     color: var(--tes-color-text-disabled);
     cursor: not-allowed;
   }
 
   @media (forced-colors: active) {
-    .option[aria-selected='true'] {
+    .tes-listbox__option[aria-selected='true'] {
       outline: 1px solid Highlight;
     }
   }

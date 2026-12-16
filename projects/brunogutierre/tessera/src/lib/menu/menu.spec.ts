@@ -103,7 +103,7 @@ describe('TesMenu', () => {
     expect(toRgba(getComputedStyle(remove).color)).toEqual(
       resolveColor('--tes-color-danger-text', remove),
     );
-    const panel = el.querySelector<HTMLElement>('.panel')!;
+    const panel = el.querySelector<HTMLElement>('[data-tes-part="panel"]')!;
     const careDarkPanel = resolveColor('--tes-color-surface-raised', el.querySelector('section')!);
     expect(toRgba(getComputedStyle(panel).backgroundColor)).toEqual(careDarkPanel);
     expect(el.querySelector('[role="separator"]')).not.toBeNull();

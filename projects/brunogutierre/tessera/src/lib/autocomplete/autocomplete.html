@@ -27,12 +27,16 @@
     [cdkConnectedOverlayMatchWidth]="true"
     cdkConnectedOverlayUsePopover="inline"
   >
-    <div class="panel" data-tes-part="panel" (mousedown)="$event.preventDefault()">
+    <div
+      class="tes-autocomplete__panel"
+      data-tes-part="panel"
+      (mousedown)="$event.preventDefault()"
+    >
       <div
         ngComboboxWidget
         ngListbox
         #listbox="ngListbox"
-        class="list"
+        class="tes-autocomplete__list"
         data-tes-part="list"
         tabindex="-1"
         selectionMode="explicit"
@@ -45,7 +49,7 @@
         @for (option of suggestions(); track option.value) {
           <div
             ngOption
-            class="option"
+            class="tes-autocomplete__option"
             data-tes-part="option"
             [value]="option.value"
             [label]="option.label"
@@ -56,7 +60,12 @@
         }
       </div>
       @if (suggestions().length === 0) {
-        <p class="empty" data-tes-part="empty" role="status">{{ labels.noResults }}</p>
+        <p
+          class="tes-autocomplete__empty"
+          data-tes-part="empty"
+          role="status"
+          [textContent]="labels.noResults"
+        ></p>
       }
     </div>
   </ng-template>

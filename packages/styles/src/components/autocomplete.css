@@ -1,11 +1,11 @@
 @layer tessera.components {
-  :host {
+  .tes-autocomplete {
     display: block;
     min-inline-size: 0;
   }
 
   /* Panel: resets inherited text styles, since it renders in the top layer. */
-  .panel {
+  .tes-autocomplete__panel {
     box-sizing: border-box;
     inline-size: 100%;
     max-block-size: min(18rem, 60vh);
@@ -23,15 +23,15 @@
     white-space: normal;
   }
 
-  .list {
+  .tes-autocomplete__list {
     outline: none;
   }
 
-  .list:empty {
+  .tes-autocomplete__list:empty {
     display: none;
   }
 
-  .option {
+  .tes-autocomplete__option {
     display: flex;
     align-items: center;
     min-block-size: max(var(--tes-control-height-sm), 1.75rem);
@@ -40,34 +40,34 @@
     cursor: pointer;
   }
 
-  .option:hover:not([aria-disabled='true']),
-  .option[data-active='true'] {
+  .tes-autocomplete__option:hover:not([aria-disabled='true']),
+  .tes-autocomplete__option[data-active='true'] {
     background-color: var(--tes-color-neutral-subtle);
   }
 
   /* Active descendant: the input keeps focus, the active option shows the ring. */
-  .option[data-active='true'] {
+  .tes-autocomplete__option[data-active='true'] {
     outline: var(--tes-focus-ring-width) solid var(--tes-color-focus);
     outline-offset: calc(-1 * var(--tes-focus-ring-width));
   }
 
-  .option[aria-selected='true'] {
+  .tes-autocomplete__option[aria-selected='true'] {
     font-weight: var(--tes-weight-medium);
   }
 
-  .option[aria-disabled='true'] {
+  .tes-autocomplete__option[aria-disabled='true'] {
     color: var(--tes-color-text-disabled);
     cursor: not-allowed;
   }
 
-  .empty {
+  .tes-autocomplete__empty {
     margin: 0;
     padding: var(--tes-space-2) var(--tes-space-3);
     color: var(--tes-color-text-muted);
   }
 
   @media (forced-colors: active) {
-    .panel {
+    .tes-autocomplete__panel {
       border-color: CanvasText;
     }
   }
