@@ -1,5 +1,5 @@
 @layer tessera.components {
-  :host {
+  .tes-slider {
     --_thumb: 1.25rem;
     --_track: 0.375rem;
     --_filled: var(--tes-slider-filled, var(--tes-color-primary));
@@ -22,11 +22,11 @@
     cursor: pointer;
   }
 
-  :host(:dir(rtl)) {
+  .tes-slider:dir(rtl) {
     --_direction: to left;
   }
 
-  :host::-webkit-slider-thumb {
+  .tes-slider::-webkit-slider-thumb {
     appearance: none;
     inline-size: var(--_thumb);
     block-size: var(--_thumb);
@@ -36,7 +36,7 @@
     box-shadow: var(--tes-shadow-sm);
   }
 
-  :host::-moz-range-thumb {
+  .tes-slider::-moz-range-thumb {
     box-sizing: border-box;
     inline-size: var(--_thumb);
     block-size: var(--_thumb);
@@ -46,32 +46,32 @@
     box-shadow: var(--tes-shadow-sm);
   }
 
-  :host::-moz-range-track {
+  .tes-slider::-moz-range-track {
     background: transparent;
   }
 
-  :host(:focus-visible) {
+  .tes-slider:focus-visible {
     outline: none;
   }
 
-  :host(:focus-visible)::-webkit-slider-thumb {
+  .tes-slider:focus-visible::-webkit-slider-thumb {
     outline: var(--tes-focus-ring-width) solid var(--tes-color-focus);
     outline-offset: var(--tes-focus-ring-offset);
   }
 
-  :host(:focus-visible)::-moz-range-thumb {
+  .tes-slider:focus-visible::-moz-range-thumb {
     outline: var(--tes-focus-ring-width) solid var(--tes-color-focus);
     outline-offset: var(--tes-focus-ring-offset);
   }
 
-  :host(:disabled) {
+  .tes-slider:disabled {
     --_filled: var(--tes-color-text-disabled);
     --_empty: var(--tes-color-border);
     cursor: not-allowed;
   }
 
   @media (forced-colors: active) {
-    :host {
+    .tes-slider {
       appearance: auto;
       background: none;
     }

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ViewEncapsulation } from '@angular/core';
 
 /**
  * A native checkbox presented and announced as an on/off switch (`role="switch"`). Use it for
@@ -11,7 +11,8 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 @Component({
   selector: 'input[type=checkbox][tes-switch]',
   template: '',
-  styleUrl: './switch.css',
+  styleUrl: '../../../../../../packages/styles/src/components/switch.css',
+  encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'tes-switch', role: 'switch' },
 })
