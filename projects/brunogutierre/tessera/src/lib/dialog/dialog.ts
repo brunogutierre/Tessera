@@ -9,6 +9,7 @@ import {
   Injector,
   inject,
   input,
+  ViewEncapsulation,
 } from '@angular/core';
 import { uniqueId } from '../core/id';
 import { TES_LABELS } from '../core/labels';
@@ -102,8 +103,8 @@ export class TesDialog {
   selector: 'tes-dialog',
   imports: [TesButton, TesIcon],
   template: `
-    <div class="header" data-tes-part="header">
-      <h2 class="title" data-tes-part="title" [id]="context?.titleId ?? null">{{ heading() }}</h2>
+    <div class="tes-dialog__header" data-tes-part="header">
+      <h2 class="tes-dialog__title" data-tes-part="title" [id]="titleId">{{ heading() }}</h2>
       @if (context?.dismissible ?? true) {
         <button
           tes-button
@@ -118,10 +119,13 @@ export class TesDialog {
         </button>
       }
     </div>
-    <div class="body" data-tes-part="body"><ng-content /></div>
-    <div class="footer" data-tes-part="footer"><ng-content select="[tesDialogFooter]" /></div>
+    <div class="tes-dialog__body" data-tes-part="body"><ng-content /></div>
+    <div class="tes-dialog__footer" data-tes-part="footer">
+      <ng-content select="[tesDialogFooter]" />
+    </div>
   `,
-  styleUrl: './dialog.css',
+  styleUrl: '../../../../../../packages/styles/src/components/dialog.css',
+  encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     class: 'tes-dialog',
@@ -132,6 +136,7 @@ export class TesDialog {
 export class TesDialogLayout {
   protected readonly labels = inject(TES_LABELS);
   protected readonly context = inject(TES_DIALOG_CONTEXT, { optional: true });
+  protected readonly titleId = this.context?.titleId ?? null;
   readonly #ref = inject(DialogRef, { optional: true });
 
   readonly heading = input.required<string>();

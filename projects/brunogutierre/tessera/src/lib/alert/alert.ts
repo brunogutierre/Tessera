@@ -6,6 +6,7 @@ import {
   inject,
   input,
   output,
+  ViewEncapsulation,
 } from '@angular/core';
 import { TES_LABELS } from '../core/labels';
 import type { TesStatusTone } from '../core/tones';
@@ -38,16 +39,16 @@ const ICONS: Record<TesStatusTone, TesIconName> = {
   selector: 'tes-alert',
   imports: [TesButton, TesIcon],
   template: `
-    <tes-icon class="icon" data-tes-part="icon" [name]="icon()" />
-    <div class="content" data-tes-part="content">
+    <tes-icon class="tes-alert__icon" data-tes-part="icon" [name]="icon()" />
+    <div class="tes-alert__content" data-tes-part="content">
       @if (heading(); as heading) {
-        <p class="heading" data-tes-part="heading">
+        <p class="tes-alert__heading" data-tes-part="heading">
           <span class="tes-visually-hidden">{{ toneLabel() }}: </span>{{ heading }}
         </p>
       } @else {
         <span class="tes-visually-hidden">{{ toneLabel() }}: </span>
       }
-      <div class="body" data-tes-part="body"><ng-content /></div>
+      <div class="tes-alert__body" data-tes-part="body"><ng-content /></div>
     </div>
     @if (dismissible()) {
       <button
@@ -56,7 +57,7 @@ const ICONS: Record<TesStatusTone, TesIconName> = {
         variant="ghost"
         size="sm"
         iconOnly
-        class="dismiss"
+        class="tes-alert__dismiss"
         data-tes-part="dismiss"
         [attr.aria-label]="labels.dismiss"
         (click)="dismissed.emit()"
@@ -65,7 +66,8 @@ const ICONS: Record<TesStatusTone, TesIconName> = {
       </button>
     }
   `,
-  styleUrl: './alert.css',
+  styleUrl: '../../../../../../packages/styles/src/components/alert.css',
+  encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     class: 'tes-alert',
