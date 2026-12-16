@@ -69,7 +69,9 @@ describe('TesAutocomplete', () => {
     const { input, el } = await render();
     expect(input.getAttribute('role')).toBe('combobox');
     expect(input.labels?.[0]?.textContent).toContain('Destination');
-    expect(input.getAttribute('aria-describedby')).toBe(el.querySelector('.hint')!.id);
+    expect(input.getAttribute('aria-describedby')).toBe(
+      el.querySelector('[data-tes-part="hint"]')!.id,
+    );
     expect(input.required).toBe(true);
     expect(input.placeholder).toBe('Start typing');
   });

@@ -1,12 +1,12 @@
 @layer tessera.components {
-  :host {
+  .tes-toolbar-separator {
     align-self: stretch;
     inline-size: var(--tes-border-width);
     margin-inline: var(--tes-space-1);
     background-color: var(--tes-color-border);
   }
 
-  :host([aria-orientation='horizontal']) {
+  .tes-toolbar-separator[aria-orientation='horizontal'] {
     inline-size: auto;
     block-size: var(--tes-border-width);
     margin: var(--tes-space-1) 0;

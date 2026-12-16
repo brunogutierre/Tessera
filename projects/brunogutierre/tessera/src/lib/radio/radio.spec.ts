@@ -54,13 +54,13 @@ describe('TesRadio + TesFieldset', () => {
   it('names the group with a legend and describes it with the hint and error', async () => {
     const { fieldset, fixture, host } = await render();
     expect(fieldset.querySelector('legend')!.textContent).toBe('Delivery');
-    const hintId = fieldset.querySelector('.hint')!.id;
+    const hintId = fieldset.querySelector('[data-tes-part="hint"]')!.id;
     expect(fieldset.getAttribute('aria-describedby')).toBe(hintId);
 
     host.error.set('Choose a delivery option');
     await fixture.whenStable();
     expect(fieldset.getAttribute('aria-describedby')).toBe(
-      `${hintId} ${fieldset.querySelector('.error')!.id}`,
+      `${hintId} ${fieldset.querySelector('[data-tes-part="error"]')!.id}`,
     );
 
     host.hint.set(undefined);
@@ -89,6 +89,8 @@ describe('TesRadio + TesFieldset', () => {
     const { fieldset, fixture, host } = await render();
     host.orientation.set('horizontal');
     await fixture.whenStable();
-    expect(getComputedStyle(fieldset.querySelector('.options')!).flexDirection).toBe('row');
+    expect(
+      getComputedStyle(fieldset.querySelector('[data-tes-part="options"]')!).flexDirection,
+    ).toBe('row');
   });
 });

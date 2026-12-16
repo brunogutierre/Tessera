@@ -31,7 +31,7 @@ import { TES_LABELS } from '../core/labels';
       <ng-content />
     </ol>
   </nav>`,
-  styleUrl: './breadcrumbs.css',
+  styleUrl: '../../../../../../packages/styles/src/components/breadcrumbs.css',
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'tes-breadcrumbs' },

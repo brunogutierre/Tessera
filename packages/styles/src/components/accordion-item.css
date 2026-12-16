@@ -1,17 +1,17 @@
 @layer tessera.components {
-  :host {
+  .tes-accordion-item {
     display: block;
   }
 
-  :host + :host {
+  .tes-accordion-item + .tes-accordion-item {
     border-block-start: var(--tes-border-width) solid var(--tes-color-border);
   }
 
-  .heading {
+  .tes-accordion-item__heading {
     margin: 0;
   }
 
-  .trigger {
+  .tes-accordion-item__trigger {
     display: flex;
     align-items: center;
     gap: var(--tes-space-3);
@@ -30,38 +30,39 @@
     cursor: pointer;
   }
 
-  .trigger:hover:not([aria-disabled='true']) {
+  .tes-accordion-item__trigger:hover:not([aria-disabled='true']) {
     background-color: var(--tes-color-hover);
   }
 
-  .trigger:focus-visible {
+  .tes-accordion-item__trigger:focus-visible {
     outline: var(--tes-focus-ring-width) solid var(--tes-color-focus);
     outline-offset: calc(-1 * var(--tes-focus-ring-width));
   }
 
-  .trigger[aria-disabled='true'] {
+  .tes-accordion-item__trigger[aria-disabled='true'] {
     color: var(--tes-color-text-muted);
     cursor: not-allowed;
   }
 
-  .title {
+  .tes-accordion-item__title {
     flex: 1;
   }
 
-  .chevron {
+  /* A nested component: the compound selector wins over the icon's own rules in any load order. */
+  .tes-accordion-item__chevron.tes-icon {
     color: var(--tes-color-text-muted);
     transition: rotate var(--tes-duration-normal) var(--tes-easing-standard);
   }
 
-  .trigger[aria-expanded='true'] .chevron {
+  .tes-accordion-item__trigger[aria-expanded='true'] .tes-accordion-item__chevron.tes-icon {
     rotate: 180deg;
   }
 
-  .panel[inert] {
+  .tes-accordion-item__panel[inert] {
     display: none;
   }
 
-  .content {
+  .tes-accordion-item__content {
     padding: 0 var(--tes-space-4) var(--tes-space-4);
     color: var(--tes-color-text);
   }
