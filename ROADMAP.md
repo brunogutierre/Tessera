@@ -61,6 +61,7 @@ Each phase ends with something visible: a release, a demo or a page.
 ### Phase 4: React
 
 - `tessera-react` package: Vite library mode, React Storybook, browser tests, axe matrix and a cross-framework contract test
+- The framework-agnostic part of `base.css` (theme scope painting, `.tes-visually-hidden`) moves to `tessera-styles`
 - First 15 components: Button, Badge, Card, Alert, Avatar, Spinner, Skeleton, form field and text field, Checkbox, Radio, Switch, Select, Menu, Tooltip, Tabs, Dialog, Toast, Table
 - Composed Angular and React Storybooks, `llms.txt`, StackBlitz starters (Angular, React, Tailwind with tokens only)
 - Release: `tessera-react` 0.1.0 and all packages 0.5.0
