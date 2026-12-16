@@ -1,36 +1,36 @@
 @layer tessera.components {
-  :host {
+  .tes-tree {
     display: block;
   }
 
-  .tree,
-  .group {
+  .tes-tree__tree,
+  .tes-tree__group {
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  .tree {
+  .tes-tree__tree {
     padding: var(--tes-space-1);
     border-radius: var(--tes-radius-md);
   }
 
-  .tree:focus-visible {
+  .tes-tree__tree:focus-visible {
     outline: var(--tes-focus-ring-width) solid var(--tes-color-focus);
     outline-offset: var(--tes-focus-ring-offset);
   }
 
-  .item {
+  .tes-tree__item {
     outline: none;
   }
 
   /* Collapsed groups are inert (out of the accessibility tree); hide them too. */
-  .item[aria-expanded='false'] > .group,
-  .group:empty {
+  .tes-tree__item[aria-expanded='false'] > .tes-tree__group,
+  .tes-tree__group:empty {
     display: none;
   }
 
-  .row {
+  .tes-tree__row {
     display: flex;
     align-items: center;
     gap: var(--tes-space-2);
@@ -43,11 +43,13 @@
   }
 
   /* Each nested level is indented by one step. */
-  .group {
+  .tes-tree__group {
     padding-inline-start: 1.25rem;
   }
 
-  .twisty {
+  /* The twisty is an icon on a parent node and an empty spacer on a leaf. Two classes cover both
+     and win over the icon's own rules in any load order. */
+  .tes-tree__row > .tes-tree__twisty {
     flex-shrink: 0;
     inline-size: 1rem;
     color: var(--tes-color-text-muted);
@@ -55,52 +57,53 @@
     --tes-icon-size: 1rem;
   }
 
-  .item[aria-expanded='true'] > .row > .twisty {
+  .tes-tree__item[aria-expanded='true'] > .tes-tree__row > .tes-tree__twisty {
     rotate: 90deg;
   }
 
-  :host(:dir(rtl)) .item[aria-expanded='true'] > .row > .twisty {
+  .tes-tree:dir(rtl) .tes-tree__item[aria-expanded='true'] > .tes-tree__row > .tes-tree__twisty {
     rotate: -90deg;
   }
 
-  .node-icon {
+  /* A nested component: the compound selector wins over the icon's own rules in any load order. */
+  .tes-tree__node-icon.tes-icon {
     color: var(--tes-color-text-muted);
     --tes-icon-size: 1.125rem;
   }
 
-  .text {
+  .tes-tree__text {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
 
-  .row:hover {
+  .tes-tree__row:hover {
     background-color: var(--tes-color-neutral-subtle);
   }
 
-  .item[aria-selected='true'] > .row {
+  .tes-tree__item[aria-selected='true'] > .tes-tree__row {
     background-color: var(--tes-color-selected);
     box-shadow: inset 3px 0 0 var(--tes-color-primary);
     font-weight: var(--tes-weight-medium);
   }
 
-  :host(:dir(rtl)) .item[aria-selected='true'] > .row {
+  .tes-tree:dir(rtl) .tes-tree__item[aria-selected='true'] > .tes-tree__row {
     box-shadow: inset -3px 0 0 var(--tes-color-primary);
   }
 
-  .item:focus-visible > .row,
-  .item[data-active='true']:focus-visible > .row {
+  .tes-tree__item:focus-visible > .tes-tree__row,
+  .tes-tree__item[data-active='true']:focus-visible > .tes-tree__row {
     outline: var(--tes-focus-ring-width) solid var(--tes-color-focus);
     outline-offset: calc(-1 * var(--tes-focus-ring-width));
   }
 
-  .item[aria-disabled='true'] > .row {
+  .tes-tree__item[aria-disabled='true'] > .tes-tree__row {
     color: var(--tes-color-text-disabled);
     cursor: not-allowed;
   }
 
   @media (forced-colors: active) {
-    .item[aria-selected='true'] > .row {
+    .tes-tree__item[aria-selected='true'] > .tes-tree__row {
       outline: 1px solid Highlight;
     }
   }

@@ -1,7 +1,12 @@
-<div class="field" data-tes-part="field" cdkOverlayOrigin #origin="cdkOverlayOrigin">
+<div
+  class="tes-date-picker__field"
+  data-tes-part="field"
+  cdkOverlayOrigin
+  #origin="cdkOverlayOrigin"
+>
   <input
     tes-input
-    class="input"
+    class="tes-date-picker__input"
     data-tes-part="input"
     type="text"
     inputmode="numeric"
@@ -17,7 +22,7 @@
   <button
     tes-button
     #toggle
-    class="toggle"
+    class="tes-date-picker__toggle"
     data-tes-part="toggle"
     variant="ghost"
     size="sm"
@@ -43,7 +48,7 @@
   (attach)="onAttach()"
 >
   <div
-    class="panel"
+    class="tes-date-picker__panel"
     data-tes-part="panel"
     role="dialog"
     aria-modal="true"

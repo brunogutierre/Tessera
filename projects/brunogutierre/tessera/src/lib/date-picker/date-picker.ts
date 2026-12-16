@@ -16,6 +16,7 @@ import {
   output,
   signal,
   viewChild,
+  ViewEncapsulation,
 } from '@angular/core';
 import type { FormValueControl } from '@angular/forms/signals';
 import { TesButton } from '../button/button';
@@ -55,7 +56,8 @@ import { TesInput } from '../input/input';
     CdkTrapFocus,
   ],
   templateUrl: './date-picker.html',
-  styleUrl: './date-picker.css',
+  styleUrl: '../../../../../../packages/styles/src/components/date-picker.css',
+  encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     class: 'tes-date-picker',
