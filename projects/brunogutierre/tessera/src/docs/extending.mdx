@@ -22,7 +22,7 @@ Theme packages and apps restyle Tessera from the outside, without forking it. Th
 }
 ```
 
-Component styles use Angular's emulated encapsulation, which only scopes Tessera's own rules: global CSS reaches every part. Put your rules in a cascade layer declared after Tessera's, or leave them unlayered, and they win without `!important`.
+Component styles come from [`@brunogutierre/tessera-styles`](?path=/docs/guides-shared-styles--docs): global CSS without encapsulation, every rule in the `tessera.components` layer. Put your rules in a cascade layer declared after Tessera's, or leave them unlayered, and they win without `!important`. Select parts through `data-tes-part`: element classes such as `tes-card__header` are private.
 
 ## Parts by component
 

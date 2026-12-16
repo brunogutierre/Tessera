@@ -29,8 +29,8 @@
   }
 
   /*
-   * Action rows the app marks inside a card or dialog. The elements are the app's own, so the
-   * components' encapsulated styles cannot lay out their children.
+   * Action rows the app marks inside a card or dialog. The elements are the app's own, and component
+   * stylesheets only select Tessera's classes, so the layout of their children lives here.
    */
   [tesCardFooter],
   [tesDialogFooter] {
