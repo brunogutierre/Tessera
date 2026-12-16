@@ -1,0 +1,78 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Guides/Shared styles" />
+
+# Shared styles
+
+The CSS of every Tessera component lives in [`@brunogutierre/tessera-styles`](https://www.npmjs.com/package/@brunogutierre/tessera-styles): plain stylesheets written against classes, `data-*` and ARIA attributes, and [design tokens](?path=/docs/guides-design-tokens--docs). The Angular components load them without encapsulation, so the same CSS can style any renderer that produces the same markup: server-rendered HTML, another framework, or a static prototype.
+
+Angular apps need nothing from this package: `@brunogutierre/tessera` already includes the CSS of every component it renders.
+
+```bash
+npm install @brunogutierre/tessera-styles @brunogutierre/tessera-tokens
+```
+
+## Use it without Angular
+
+Import the layer order first, then the tokens and a theme, then the components you render:
+
+```css
+@import '@brunogutierre/tessera-styles/layers.css';
+@import '@brunogutierre/tessera-tokens/css/tokens.css';
+@import '@brunogutierre/tessera-styles/components/button.css';
+```
+
+Then write the markup the Angular component renders:
+
+```html
+<body data-tes-theme="enterprise" data-tes-mode="light">
+  <button class="tes-button" data-variant="primary" data-size="md" type="button">
+    <span class="tes-button__label" data-tes-part="label">Approve order</span>
+  </button>
+</body>
+```
+
+The Angular package also paints each theme scope with its text color, background and font (the `tessera.base` layer). Without Angular, give the page those styles yourself:
+
+```css
+[data-tes-theme] {
+  color: var(--tes-color-text);
+  background-color: var(--tes-color-bg);
+  font-family: var(--tes-font-sans);
+  line-height: var(--tes-leading-normal);
+}
+```
+
+`components.css` holds every stylesheet in one file, for pages without a bundler. Behavior is not included: keyboard handling, focus management and ARIA state stay the renderer's job. The [Accessibility](?path=/docs/guides-accessibility--docs) guide lists what each component provides.
+
+## The styling contract
+
+Every stylesheet follows six rules. Tests check them on every commit, against the stylesheets and against the Angular templates.
+
+1. **One layer.** Every rule sits in `@layer tessera.components`, after `tessera.tokens`, `tessera.themes` and `tessera.base`. Unlayered app CSS always wins, without `!important`.
+2. **Block and element classes.** The component's root carries `tes-<component>`; each inner element carries `tes-<component>__<part>`, named after its `data-tes-part`.
+3. **Every selector starts from a `tes-` class,** so no rule reaches app content, including content projected into a component.
+4. **No framework selectors:** no `:host`, `::ng-deep` or generated attributes.
+5. **State lives in attributes:** options in `data-*` (`data-variant`, `data-size`), interactive state in native pseudo-classes and ARIA (`:disabled`, `[aria-expanded='true']`).
+6. **Nested components keep their own contract.** A parent styles a child through the child's custom properties (`--tes-icon-size`), or with a compound selector (`.tes-select__check.tes-icon`) that wins over the child's own rules in any load order.
+
+## Public and private
+
+| Public: semantic versioning applies                                   | Private: may change in any release    |
+| --------------------------------------------------------------------- | ------------------------------------- |
+| Block classes (`tes-button`), `data-tes-part` names, `data-*` options | Element classes (`tes-button__label`) |
+| Component custom properties (`--tes-button-radius`) and design tokens | Private custom properties (`--_bg`)   |
+| The cascade layer names and order                                     | Selector specificity and rule order   |
+
+To restyle a component, use the public hooks described in [Extending Tessera](?path=/docs/foundations-extending-tessera--docs). The element classes exist so the stylesheets can be shared, not as an extension point.
+
+## Right to left
+
+The stylesheets follow the `dir` attribute through `:dir(rtl)`. Some build tools rewrite `:dir()` for older browsers as `:lang()` selectors, which ignore `dir`. Vite does this through Lightning CSS by default; keep `:dir()` as written:
+
+```ts
+// vite.config.ts
+import { Features } from 'lightningcss';
+
+export default { css: { lightningcss: { exclude: Features.DirSelector } } };
+```
