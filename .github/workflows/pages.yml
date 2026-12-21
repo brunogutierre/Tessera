@@ -28,6 +28,12 @@ jobs:
       - run: npm ci
       # Storybook emits relative asset paths, so the same build works under /Tessera/.
       - run: npm run build-storybook
+      # The README coverage badge reads this file through shields.io's endpoint badge.
+      - name: Coverage badge
+        run: |
+          npx playwright install --with-deps chromium-headless-shell
+          npm run test:coverage
+          node scripts/coverage-badge.mjs coverage/@brunogutierre/tessera/coverage-summary.json storybook-static/badges/coverage.json
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
