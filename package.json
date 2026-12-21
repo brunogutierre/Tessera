@@ -31,7 +31,7 @@
     "test:stories": "node scripts/test-stories.mjs",
     "test:stories:react": "npm run build:css -w @brunogutierre/tessera-react && node scripts/test-stories.mjs --project react",
     "test:ssr": "tsc -p ssr/tsconfig.json --noEmit && vitest run --config vitest.ssr.config.mts",
-    "test:contract": "tsc -p contract/tsconfig.json --noEmit && npm run build -w @brunogutierre/tessera-react && vitest run --config vitest.contract.config.mts",
+    "test:contract": "npm run build -w @brunogutierre/tessera-react && tsc -p contract/tsconfig.json --noEmit && vitest run --config vitest.contract.config.mts",
     "changeset": "changeset",
     "version-packages": "changeset version && prettier --write \"**/CHANGELOG.md\"",
     "test:tokens": "npm test -w @brunogutierre/tessera-tokens",
