@@ -17,3 +17,4 @@ export {
   type ButtonVariant,
 } from './button/button.js';
 export { ButtonLink, type ButtonLinkProps } from './button/button-link.js';
+export { Tag, type TagProps } from './tag/tag.js';
