@@ -17,6 +17,11 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    ignore:
+      # The visual tests run in the Playwright container image pinned in ci.yml and package.json,
+      # which Dependabot does not update. Bump the packages, the image and the baselines together.
+      - dependency-name: playwright
+      - dependency-name: '@playwright/test'
     groups:
       # Angular and Storybook pin exact versions that must move together.
       angular:
