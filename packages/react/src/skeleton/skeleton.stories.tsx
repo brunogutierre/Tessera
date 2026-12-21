@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Card } from '../card/card.js';
 import { Skeleton } from './skeleton.js';
 
 const meta = {
@@ -23,8 +24,8 @@ export const Playground: Story = {};
 
 export const CardPlaceholder: Story = {
   render: () => (
-    <section
-      className="tes-card"
+    <Card
+      as="section"
       style={{ maxInlineSize: '22rem' }}
       aria-busy="true"
       aria-label="Loading patient"
@@ -34,6 +35,6 @@ export const CardPlaceholder: Story = {
         <Skeleton lines={2} />
       </div>
       <Skeleton shape="rect" height="7rem" style={{ marginBlockStart: 'var(--tes-space-4)' }} />
-    </section>
+    </Card>
   ),
 };
