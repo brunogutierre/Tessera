@@ -1,0 +1,39 @@
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Skeleton } from './skeleton.js';
+
+const meta = {
+  title: 'Components/Skeleton',
+  component: Skeleton,
+  argTypes: { shape: { control: 'inline-radio', options: ['text', 'rect', 'circle'] } },
+  args: { shape: 'text', lines: 3 },
+  parameters: {
+    docs: {
+      description: {
+        component:
+          'Placeholder shapes for content that is loading. Hidden from assistive technology: mark ' +
+          'the region with `aria-busy` instead. The shimmer stops under reduced motion.',
+      },
+    },
+  },
+} satisfies Meta<typeof Skeleton>;
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Playground: Story = {};
+
+export const CardPlaceholder: Story = {
+  render: () => (
+    <section
+      className="tes-card"
+      style={{ maxInlineSize: '22rem' }}
+      aria-busy="true"
+      aria-label="Loading patient"
+    >
+      <div className="sb-row" style={{ flexWrap: 'nowrap' }}>
+        <Skeleton shape="circle" width="3rem" />
+        <Skeleton lines={2} />
+      </div>
+      <Skeleton shape="rect" height="7rem" style={{ marginBlockStart: 'var(--tes-space-4)' }} />
+    </section>
+  ),
+};

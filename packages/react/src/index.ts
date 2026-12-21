@@ -7,3 +7,5 @@ export { Badge, type BadgeProps, type BadgeVariant } from './badge/badge.js';
 export { Icon, type IconProps } from './icon/icon.js';
 export { ICONS, type IconName } from './icon/icons.js';
 export { Spinner, type SpinnerProps, type SpinnerSize } from './spinner/spinner.js';
+export { Avatar, initials, type AvatarProps, type AvatarSize } from './avatar/avatar.js';
+export { Skeleton, type SkeletonProps, type SkeletonShape } from './skeleton/skeleton.js';
