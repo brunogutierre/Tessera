@@ -29,6 +29,7 @@ Start with the **Showcase** pages in Storybook: a purchase-order back office (En
 - **Modern Angular only.** Standalone components, signals, OnPush, zoneless-ready and Signal Forms `FormValueControl`, with no `ControlValueAccessor` anywhere.
 - **Themes are data, not forks.** Tokens are CSS custom properties in cascade layers, so themes switch at runtime, a subtree can carry its own theme, and app CSS always wins without `!important`. A [theme builder](https://brunogutierre.github.io/Tessera/?path=/story/tools-theme-builder--theme-builder) turns a brand hue into a checked theme, exported as CSS or DTCG tokens.
 - **Open to extension.** A typed theme registry, `data-tes-part` styling hooks and exported contrast pairs let packages such as [TesseraThemes](https://github.com/brunogutierre/TesseraThemes) add themes without forking.
+- **One stylesheet, two frameworks.** A React 19 package (in development) renders the same markup as the Angular components, checked by a cross-framework contract test, so both share the tokens and the component CSS.
 - **Tested like a product.** About 98% line coverage in a real browser, 162 visual baselines (two themes, right to left, forced colors and interaction states) rendered in the official Playwright container, and npm releases with provenance through OIDC trusted publishing.
 
 ## Goal
@@ -50,6 +51,7 @@ Show how a production-grade design system is built with modern Angular: design t
 | Visual tests    | Playwright `toHaveScreenshot` in the official Playwright container             |
 | Lint and format | angular-eslint (type-checked rules), Prettier                                  |
 | Package checks  | publint, `@arethetypeswrong/cli`, `npm pack --dry-run`                         |
+| React package   | React 19, `tsc` build, `@storybook/react-vite`; same CSS and tokens            |
 
 ## Components
 
@@ -177,12 +179,19 @@ Every built-in string (button names, screen-reader text, the paginator summary) 
 - **Dates are ISO strings.** `tes-date-picker` and `tes-calendar` read and write `YYYY-MM-DD` strings, not `Date` objects: a calendar date has no time zone, the value serializes as is, and equality is `===`. Date math runs in UTC; names, the first day of the week and the typed format come from `LOCALE_ID` through `Intl`, with no date library.
 - **The app decides when an error shows.** `tes-form-field` takes the message, not a validation rule, so it works with any form library and any "after blur or submit" policy. The control registers with the field, which wires `for`/`aria-labelledby`, `aria-describedby` and `aria-invalid`.
 
-- **Component CSS is shared, framework-agnostic CSS.** Stylesheets live in [`@brunogutierre/tessera-styles`](packages/styles/README.md) and are written against classes, data and ARIA attributes, not Angular's `:host`. Each Angular component still loads its own stylesheet (`styleUrl` into the package, `ViewEncapsulation.None`), so apps keep per-component CSS and nothing changes for them, while a future React package can render the same markup with the same CSS. Every selector starts from a `tes-` class, so unencapsulated rules never reach app content; contract tests check it. A nested component (an icon inside a select) is styled with a compound selector that wins in any load order, because without encapsulation the order of injected stylesheets is not fixed. The [shared styles guide](https://brunogutierre.github.io/Tessera/?path=/docs/guides-shared-styles--docs) styles plain HTML with it.
+- **Component CSS is shared, framework-agnostic CSS.** Stylesheets live in [`@brunogutierre/tessera-styles`](packages/styles/README.md) and are written against classes, data and ARIA attributes, not Angular's `:host`. Each Angular component still loads its own stylesheet (`styleUrl` into the package, `ViewEncapsulation.None`), so apps keep per-component CSS and nothing changes for them, while the React package renders the same markup with the same CSS. Every selector starts from a `tes-` class, so unencapsulated rules never reach app content; contract tests check it. A nested component (an icon inside a select) is styled with a compound selector that wins in any load order, because without encapsulation the order of injected stylesheets is not fixed. The [shared styles guide](https://brunogutierre.github.io/Tessera/?path=/docs/guides-shared-styles--docs) styles plain HTML with it.
 
 ### Repository and releases
 
 - **npm workspaces, not Nx or Turborepo.** The repository is growing into a tokens package, a shared styles package and a React package next to the Angular library. They change together, so one pull request can update all of them and be gated on the same visual baselines. Workspaces link them with no extra tool; a build orchestrator only pays off with many more packages.
 - **Changesets for versions and changelogs.** Each user-facing change carries a small changeset file written in its pull request; a release turns them into version bumps and `CHANGELOG.md` entries. The changelog lives next to the package and ships inside it.
+
+### React
+
+- **Same markup, same CSS.** [`tessera-react`](packages/react/README.md) components render the classes, parts and data and ARIA attributes of their Angular counterparts. A contract test (`npm run test:contract`) server-renders each case with both frameworks, reduces the HTML to what the stylesheet and assistive technology read, and fails on any difference; the React side is tested from its built `dist`.
+- **Native elements first.** Buttons, inputs, checkboxes and radios are the real elements, so controlled and uncontrolled state, form actions and form libraries work as in plain React. Interactive widgets will use React Aria Components.
+- **A `tsc` build, not a bundler.** One module per source file keeps `'use client'` on the components that need it, so the rest can render as React Server Components.
+- **The same stories, as tests.** A second Storybook runs every React story with axe in the same theme, mode, RTL and forced-colors matrix. Story ids match the Angular ones, and the two Storybooks render pixel-identical screenshots.
 
 ### Documentation and tests
 
@@ -199,6 +208,7 @@ Every built-in string (button names, screen-reader text, the paginator summary) 
 ```
 packages/tokens/                  @brunogutierre/tessera-tokens: DTCG source and its build
 packages/styles/                  @brunogutierre/tessera-styles: framework-agnostic component CSS
+packages/react/                   @brunogutierre/tessera-react: React components, their stories and Storybook
 projects/brunogutierre/tessera/   the library (@brunogutierre/tessera)
   styles/                         tokens and themes, shipped as @brunogutierre/tessera/styles/*
   src/lib/<component>/            component, styles, spec and stories side by side
@@ -208,6 +218,7 @@ projects/brunogutierre/tessera/   the library (@brunogutierre/tessera)
 .storybook/                       Storybook config: theme, mode and direction toolbar; fonts; branding
 assets/brand/                     logo and favicon (SVG, text outlined)
 ssr/                              server-render smoke test for every component
+contract/                         cross-framework contract test (Angular and React markup)
 visual/                           Playwright visual regression and its baselines
 scripts/test-stories.mjs          runs the story tests per theme and mode, RTL and forced colors
 .github/workflows/                ci.yml (checks), pages.yml (Storybook deploy), publish.yml (npm)
@@ -235,6 +246,9 @@ npm test
 | `npm run format:check`          | Prettier check (`npm run format` fixes)                                 |
 | `npm run build`                 | Builds the library into `dist/`                                         |
 | `npm run check:package`         | Build, then publint, attw and `npm pack --dry-run`                      |
+| `npm run storybook:react`       | React Storybook at http://localhost:6007                                |
+| `npm run test:stories:react`    | Every React story with axe, in the same matrix                          |
+| `npm run test:contract`         | Angular and React render the same markup                                |
 
 To accept an intended visual change: `npm run build-storybook && npm run test:visual:container -- --update-snapshots`.
 
@@ -244,7 +258,7 @@ Versions follow SemVer and are listed in [CHANGELOG.md](projects/brunogutierre/t
 
 ## Roadmap
 
-Tessera is growing into a multi-framework design system: a framework-agnostic tokens package (W3C DTCG), shared component CSS, a React package on React Aria, and live demo products. See [ROADMAP.md](ROADMAP.md) for the phases and their status.
+Tessera is growing into a multi-framework design system: a framework-agnostic tokens package (W3C DTCG), shared component CSS, a React package (18 components so far, interactive widgets next on React Aria), and live demo products. See [ROADMAP.md](ROADMAP.md) for the phases and their status.
 
 ## License
 
