@@ -11,6 +11,7 @@ import {
   linkedSignal,
   model,
   output,
+  ViewEncapsulation,
 } from '@angular/core';
 import { TesButton } from '../button/button';
 import {
@@ -54,7 +55,8 @@ interface Day {
   selector: 'tes-calendar',
   imports: [TesButton, TesIcon],
   templateUrl: './calendar.html',
-  styleUrl: './calendar.css',
+  styleUrl: '../../../../../../packages/styles/src/components/calendar.css',
+  encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'tes-calendar', '(keydown)': 'onKeydown($event)' },
 })
@@ -133,7 +135,7 @@ export class TesCalendar {
   }
 
   protected onKeydown(event: KeyboardEvent): void {
-    if (!(event.target as HTMLElement).classList.contains('day')) return;
+    if (!(event.target as HTMLElement).classList.contains('tes-calendar__day')) return;
     const next = this.#move(event);
     if (next === null) return;
     event.preventDefault();
