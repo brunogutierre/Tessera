@@ -40,7 +40,8 @@ type Story = StoryObj<TesTabs>;
 export const Default: Story = {
   play: async ({ canvas, userEvent }) => {
     canvas.getByRole('tab', { name: 'Summary' }).focus();
-    await userEvent.keyboard('{ArrowRight}');
+    // The next item is to the left in right-to-left layouts.
+    await userEvent.keyboard(document.dir === 'rtl' ? '{ArrowLeft}' : '{ArrowRight}');
     await expect(canvas.getByRole('tab', { name: 'History' })).toHaveAttribute(
       'aria-selected',
       'true',

@@ -11,9 +11,11 @@ import { applicationConfig } from '@storybook/angular-vite';
 import type { Decorator, Preview } from '@storybook/angular-vite';
 import { provideTessera } from '../projects/brunogutierre/tessera/src/public-api';
 
-/** Set by the story test runner (vitest.storybook.config.mts) to test each theme and mode. */
-declare const __TES_GLOBALS__: { theme: string; mode: string } | undefined;
-const testGlobals = typeof __TES_GLOBALS__ === 'undefined' ? undefined : __TES_GLOBALS__;
+/** Set by the story test runner (vitest.storybook.config.mts) to test each theme, mode and direction. */
+declare const __TES_GLOBALS__:
+  { theme: string; mode: string; dir: string; forcedColors: boolean } | undefined;
+const { forcedColors = false, ...testGlobals } =
+  typeof __TES_GLOBALS__ === 'undefined' ? {} : __TES_GLOBALS__;
 
 /**
  * Mirrors the toolbar globals onto <html>, exactly like a static `data-tes-*` attribute in an
@@ -79,6 +81,9 @@ const preview: Preview = {
       test: 'error',
       options: {
         runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'] },
+        // In forced colors the user's system palette sets every color, so contrast is theirs to
+        // choose; the run still checks names, roles, focus order and that nothing disappears.
+        ...(forcedColors ? { rules: { 'color-contrast': { enabled: false } } } : {}),
       },
     },
     backgrounds: { disable: true },
