@@ -6,7 +6,7 @@ import { bootstrapApplication } from '@angular/platform-browser';
 import { provideServerRendering, renderApplication } from '@angular/platform-server';
 import * as ng from '@brunogutierre/tessera';
 import * as react from '@brunogutierre/tessera-react';
-import { createElement as h } from 'react';
+import { Fragment, createElement as h } from 'react';
 import type { ReactElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { angularMarkup, reactMarkup } from './normalize';
@@ -199,6 +199,49 @@ const CASES: Record<string, ContractCase> = {
     imports: [ng.TesAlert],
     angular: `<tes-alert tone="success" live="polite">Saved.</tes-alert>`,
     react: h(react.Alert, { tone: 'success', live: 'polite' }, 'Saved.'),
+  },
+  'form field, label and input': {
+    imports: [ng.TesFormField, ng.TesInput],
+    angular: `<tes-form-field label="Name"><input tes-input name="name" /></tes-form-field>`,
+    react: h(react.FormField, { label: 'Name' }, h(react.Input, { name: 'name' })),
+  },
+  'form field, hint, error and an own description': {
+    imports: [ng.TesFormField, ng.TesInput],
+    angular: `<p id="policy">Policy</p>
+      <tes-form-field label="Email" hint="For receipts" error="Enter a valid email">
+        <input tes-input type="email" size="lg" aria-describedby="policy" />
+      </tes-form-field>`,
+    react: h(
+      Fragment,
+      null,
+      h('p', { id: 'policy' }, 'Policy'),
+      h(
+        react.FormField,
+        { label: 'Email', hint: 'For receipts', error: 'Enter a valid email' },
+        h(react.Input, { type: 'email', size: 'lg', 'aria-describedby': 'policy' }),
+      ),
+    ),
+  },
+  'form field, optional, with a textarea': {
+    imports: [ng.TesFormField, ng.TesInput],
+    angular: `<tes-form-field label="Notes" optional><textarea tes-input rows="3"></textarea></tes-form-field>`,
+    react: h(react.FormField, { label: 'Notes', optional: true }, h(react.Textarea, { rows: 3 })),
+  },
+  'form field, required': {
+    imports: [ng.TesFormField, ng.TesInput],
+    angular: `<tes-form-field label="Company"><input tes-input required /></tes-form-field>`,
+    react: h(react.FormField, { label: 'Company', required: true }, h(react.Input)),
+    angularGap: {
+      replace: '"Company"\n',
+      with: '"Company"\n    <span aria-hidden="true" class="tes-form-field__marker" data-tes-part="marker">\n      "*"\n',
+      reason:
+        'TesInput reads `required` from the DOM after render, so the server never draws the asterisk.',
+    },
+  },
+  'input, standalone and invalid': {
+    imports: [ng.TesInput],
+    angular: `<input tes-input id="amount" size="sm" invalid />`,
+    react: h(react.Input, { id: 'amount', size: 'sm', invalid: true }),
   },
 };
 
