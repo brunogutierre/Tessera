@@ -1,0 +1,54 @@
+{
+  "name": "@brunogutierre/tessera-react",
+  "version": "0.0.0",
+  "private": true,
+  "description": "React 19 components for Tessera, sharing the framework-agnostic CSS of @brunogutierre/tessera-styles.",
+  "keywords": [
+    "react",
+    "design-system",
+    "tessera",
+    "components",
+    "accessibility"
+  ],
+  "license": "MIT",
+  "author": "Bruno Gutierre",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brunogutierre/Tessera.git",
+    "directory": "packages/react"
+  },
+  "homepage": "https://brunogutierre.github.io/Tessera/",
+  "bugs": {
+    "url": "https://github.com/brunogutierre/Tessera/issues"
+  },
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "check:package": "npm run build && publint . && attw --pack . --profile esm-only",
+    "lint": "eslint ."
+  },
+  "peerDependencies": {
+    "@brunogutierre/tessera-styles": "^0.3.0",
+    "@brunogutierre/tessera-tokens": "^0.3.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  }
+}
