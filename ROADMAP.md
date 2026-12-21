@@ -11,7 +11,7 @@
 
 ## Direction
 
-1. **One design language, more than one framework.** The Angular components stay first-class. A React package built on [React Aria Components](https://react-aria.adobe.com/) renders the same classes, parts and state attributes, so both frameworks share one set of tokens and one component stylesheet.
+1. **One design language, more than one framework.** The Angular components stay first-class. A React package renders the same classes, parts and state attributes, so both frameworks share one set of tokens and one component stylesheet; a contract test keeps the markup equal. Simple and form components are native elements; interactive widgets (select, menu, tabs, dialog) will build on [React Aria Components](https://react-aria.adobe.com/).
 2. **Tokens from a single standard source.** Tokens move to a package generated from [W3C DTCG 2025.10](https://www.designtokens.org/tr/2025.10/) JSON into CSS, SCSS, TypeScript, a Tailwind v4 preset and Figma Variables, so any stack can use the Tessera look.
 3. **Quality you can check.** WCAG 2.2 AA (with an EN 301 549 / European Accessibility Act note), server rendering, RTL, forced colors, bundle budgets and Lighthouse budgets are tested in CI and shown as public numbers.
 4. **Real products, not only stories.** A separate showcase repository hosts live demo products for fictional companies, built from the published packages exactly as a customer would use them.
@@ -24,7 +24,7 @@ Tessera (npm workspaces, lockstep versions)
   packages/tokens     @brunogutierre/tessera-tokens   DTCG source → CSS, SCSS, TS, Tailwind v4, Figma Variables
   packages/styles     @brunogutierre/tessera-styles   framework-agnostic component CSS (classes, ARIA states, data-tes-part)
   projects/…/tessera  @brunogutierre/tessera          Angular components (@angular/aria + CDK)
-  packages/react      @brunogutierre/tessera-react    React 19 components (React Aria Components)
+  packages/react      @brunogutierre/tessera-react    React 19 components (native elements; React Aria for widgets)
 
 TesseraThemes        seasonal themes on the public hooks (work in both frameworks)
 TesseraShowcase      landing page, live demos and the open-source clinic portal
@@ -60,11 +60,16 @@ Each phase ends with something visible: a release, a demo or a page.
 
 ### Phase 4: React
 
-- `tessera-react` package: Vite library mode, React Storybook, browser tests, axe matrix and a cross-framework contract test
-- The framework-agnostic part of `base.css` (theme scope painting, `.tes-visually-hidden`) moves to `tessera-styles`
-- First 15 components: Button, Badge, Card, Alert, Avatar, Spinner, Skeleton, form field and text field, Checkbox, Radio, Switch, Select, Menu, Tooltip, Tabs, Dialog, Toast, Table
-- Composed Angular and React Storybooks, `llms.txt`, StackBlitz starters (Angular, React, Tailwind with tokens only)
-- Release: `tessera-react` 0.1.0 and all packages 0.5.0
+- Done (unpublished):
+  - `tessera-react` package, built with `tsc` (one module per file, so `'use client'` survives; no bundler);
+  - a React Storybook whose stories run as browser tests with the axe matrix;
+  - a cross-framework contract test: Angular and React server-render the same markup for the same inputs;
+  - the framework-agnostic part of `base.css` (theme scope painting, `.tes-visually-hidden`) moved to `tessera-styles`;
+  - 18 components, all pixel-identical to their Angular stories: Badge, Icon, Spinner, Avatar, Skeleton, Button, ButtonLink, Tag, Card, Alert, FormField, Input, Textarea, Checkbox, Radio, Switch, Choice, Fieldset.
+- Next:
+  - interactive widgets on React Aria Components: Select, Menu, Tooltip, Tabs, Dialog, Toast, Table;
+  - composed Angular and React Storybooks, `llms.txt`, StackBlitz starters (Angular, React, Tailwind with tokens only);
+  - release: `tessera-react` 0.1.0 (its own version line) and all other packages 0.5.0.
 
 ### Phase 5: Showcase and the open-source clinic portal
 

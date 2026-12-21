@@ -1,0 +1,90 @@
+# @brunogutierre/tessera-react
+
+React 19 components for the [Tessera](https://github.com/brunogutierre/Tessera) design system. They render the same classes, parts and state attributes as the Angular components, so both frameworks share one set of design tokens ([`tessera-tokens`](../tokens/README.md)) and one component stylesheet ([`tessera-styles`](../styles/README.md)).
+
+> **Status: in development, not published yet.** The package is private while the first components settle. The first release will be 0.1.0.
+
+## Components
+
+| Group    | Components                                                            |
+| -------- | --------------------------------------------------------------------- |
+| Display  | Badge, Icon, Spinner, Avatar, Skeleton                                |
+| Actions  | Button, ButtonLink, Tag                                               |
+| Surfaces | Card, Alert                                                           |
+| Forms    | FormField, Input, Textarea, Checkbox, Radio, Switch, Choice, Fieldset |
+
+Interactive widgets (Select, Menu, Tabs, Dialog, Toast, Tooltip, Table) come next; see the [roadmap](../../ROADMAP.md).
+
+## Setup
+
+```bash
+npm install @brunogutierre/tessera-react @brunogutierre/tessera-styles @brunogutierre/tessera-tokens
+```
+
+Import the CSS once, in this order, then pick a theme and mode on any element (usually `<html>`):
+
+```ts
+import '@brunogutierre/tessera-styles/layers.css'; // cascade layer order
+import '@brunogutierre/tessera-tokens/css/tokens.css'; // tokens: all three themes, light and dark
+import '@brunogutierre/tessera-styles/base.css'; // theme scope painting, .tes-visually-hidden
+import '@brunogutierre/tessera-styles/components.css'; // every component stylesheet
+```
+
+```html
+<html data-tes-theme="enterprise" data-tes-mode="light"></html>
+```
+
+The CSS is not imported by the components themselves: the app owns its CSS pipeline, so it can load one theme only (`css/themes/fintech.css` with `css/primitives.css` and `css/modes.css`) or one stylesheet per component (`tessera-styles/components/button.css`).
+
+## Usage
+
+```tsx
+import { Alert, Button, FormField, Input, TesseraProvider } from '@brunogutierre/tessera-react';
+
+export function Profile() {
+  return (
+    <TesseraProvider>
+      <Alert tone="warning" heading="Payment overdue">
+        Invoice INV-0184 was due on 30 Nov.
+      </Alert>
+      <FormField label="Email" hint="Receipts are sent here." required>
+        <Input type="email" name="email" />
+      </FormField>
+      <Button variant="primary" type="submit">
+        Save
+      </Button>
+    </TesseraProvider>
+  );
+}
+```
+
+`TesseraProvider` is optional. It sets the built-in labels ("Loading", "Remove {item}", "Dismiss", tone names…); nest it with partial `labels` to translate them:
+
+```tsx
+<TesseraProvider labels={{ loading: 'Chargement', dismiss: 'Fermer' }}>…</TesseraProvider>
+```
+
+## API conventions
+
+- **Props mirror the Angular inputs**, without the `tes` prefix: `<Badge tone="success">` is `<tes-badge tone="success">`. Angular outputs become callbacks: `(removed)` is `onRemove`, `(dismissed)` is `onDismiss`.
+- **Every component takes its root element's props** (`ComponentProps<'button'>` and so on), including `ref`, which React 19 passes as a normal prop. `className` is merged; the contract attributes (`data-tone`, `aria-busy`…) are written last, so they are not overridden by accident.
+- **Form controls are native elements.** `value` / `onChange`, `defaultValue`, `checked`, form actions and any form library work as they do on plain inputs.
+- **FormField wires its control** through context: the label's `for`, the control's `id`, `aria-describedby` (the app's own ids first, then hint and error), `aria-invalid` and `required`. Put `required` on the FormField: it draws the asterisk and makes the control required. Custom controls can join a field with `useFormField()` or `useFieldControl()`.
+- **Server components where possible.** Only files that use state, context or event handlers start with `'use client'`; Badge, Icon, Skeleton, Card, Radio, Switch, Choice and ButtonLink can render as React Server Components.
+
+## Differences from the Angular package
+
+- `ButtonLink` is the link version of `Button` (Angular uses `a[tes-button]`); `Card` takes `as="section" | "article"` (Angular uses `section[tes-card]`).
+- `Card` takes `header` and `footer` props instead of `[tesCardHeader]` / `[tesCardFooter]` content.
+- `Tag` shows its remove button when it has `onRemove`. Its accessible name comes from the text of the children, or from `removeLabel` when they hold no text.
+- On the server, React renders the required asterisk and the Tag remove label; Angular only adds them after the first render in the browser. The contract test records both as known Angular gaps.
+
+## How it is tested
+
+- **Cross-framework contract test** (`npm run test:contract` at the repository root): every case renders on the server with both Angular and React (from this package's built `dist`), and the markup that the stylesheet and assistive technology read must be equal.
+- **Stories are browser tests:** `npm run test:stories:react` renders each story in Chromium, runs its play function and axe (WCAG 2.2 AA) in all three themes, light and dark, right to left and forced colors.
+- **Package checks:** publint and `@arethetypeswrong/cli` on the build. The build is plain `tsc`, one module per source file, so `'use client'` directives survive.
+
+## License
+
+MIT

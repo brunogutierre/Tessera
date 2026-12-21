@@ -2,7 +2,7 @@
   "name": "@brunogutierre/tessera-react",
   "version": "0.0.0",
   "private": true,
-  "description": "React 19 components for Tessera, sharing the framework-agnostic CSS of @brunogutierre/tessera-styles.",
+  "description": "React 19 components for the Tessera design system: the same markup, CSS and design tokens as the Angular components.",
   "keywords": [
     "react",
     "design-system",
@@ -17,7 +17,7 @@
     "url": "git+https://github.com/brunogutierre/Tessera.git",
     "directory": "packages/react"
   },
-  "homepage": "https://brunogutierre.github.io/Tessera/",
+  "homepage": "https://github.com/brunogutierre/Tessera/tree/main/packages/react#readme",
   "bugs": {
     "url": "https://github.com/brunogutierre/Tessera/issues"
   },

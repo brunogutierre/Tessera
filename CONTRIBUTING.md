@@ -55,6 +55,23 @@ Then export it from `src/public-api.ts` and add it to the README component table
 - **Motion** uses `--tes-duration-*`, which drop to `0ms` with reduced motion. Never wait for `transitionend`.
 - Add a `forced-colors` block when a component relies on backgrounds to show its shape.
 
+## React components
+
+The React package (`packages/react`) renders the same markup as the Angular components, so it reuses their stylesheets unchanged. A React component ships, in `packages/react/src/<name>/`:
+
+| File                 | Content                                                                         |
+| -------------------- | ------------------------------------------------------------------------------- |
+| `<name>.tsx`         | A function component; `'use client'` only if it uses state, context or handlers |
+| `<name>.stories.tsx` | The same stories and play functions as the Angular ones, same titles and names  |
+
+Then:
+
+- Export it from `packages/react/src/index.ts` and add it to the [package README](packages/react/README.md) table.
+- Name props after the Angular inputs, without the `tes` prefix; outputs become `on*` callbacks. Spread the root element's props first and write the contract attributes after them.
+- Add cases to `contract/contract.spec.ts` (the same inputs on both sides), and the Angular host tag to `HOST_TAGS` in `contract/normalize.ts` when it is a custom element. A difference that only Angular's browser rendering can close goes in `angularGap`, with its reason.
+- Keep story ids equal to the Angular ones, so the two Storybooks can be compared screenshot by screenshot.
+- Run `npm run test:contract`, `npm run test:stories:react` and `npm run lint`.
+
 ## Tests
 
 - Unit tests run in Chromium at the browser's default 16px root size. Call `loadTesseraStyles()` (from `src/test-utils/styles.ts`) when a test reads computed styles; compare colors with `resolveColor()` and `toRgba()` from `src/test-utils/color.ts`.
