@@ -36,7 +36,8 @@
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "check:package": "npm run build && publint . && attw --pack . --profile esm-only"
+    "check:package": "npm run build && publint . && attw --pack . --profile esm-only",
+    "lint": "eslint ."
   },
   "peerDependencies": {
     "@brunogutierre/tessera-styles": "^0.3.0",
