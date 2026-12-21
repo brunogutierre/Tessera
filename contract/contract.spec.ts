@@ -36,6 +36,61 @@ const CASES: Record<string, ContractCase> = {
     angular: `<tes-badge tone="danger" variant="solid">3</tes-badge>`,
     react: h(react.Badge, { tone: 'danger', variant: 'solid' }, '3'),
   },
+  'icon, decorative': {
+    imports: [ng.TesIcon],
+    angular: `<tes-icon name="search" />`,
+    react: h(react.Icon, { name: 'search' }),
+  },
+  'icon, labelled and directional': {
+    imports: [ng.TesIcon],
+    angular: `<tes-icon name="chevron-left" label="Back" />`,
+    react: h(react.Icon, { name: 'chevron-left', label: 'Back' }),
+  },
+  'spinner, defaults': {
+    imports: [ng.TesSpinner],
+    angular: `<tes-spinner />`,
+    react: h(react.Spinner),
+  },
+  'spinner, small with a label': {
+    imports: [ng.TesSpinner],
+    angular: `<tes-spinner size="sm" label="Saving" />`,
+    react: h(react.Spinner, { size: 'sm', label: 'Saving' }),
+  },
+  'spinner, decorative': {
+    imports: [ng.TesSpinner],
+    angular: `<tes-spinner decorative />`,
+    react: h(react.Spinner, { decorative: true }),
+  },
+  'avatar, initials': {
+    imports: [ng.TesAvatar],
+    angular: `<tes-avatar name="Émile de la Zola" size="lg" />`,
+    react: h(react.Avatar, { name: 'Émile de la Zola', size: 'lg' }),
+  },
+  'avatar, picture': {
+    imports: [ng.TesAvatar],
+    angular: `<tes-avatar name="Ana Souza" src="/ana.jpg" />`,
+    react: h(react.Avatar, { name: 'Ana Souza', src: '/ana.jpg' }),
+  },
+  'avatar, decorative': {
+    imports: [ng.TesAvatar],
+    angular: `<tes-avatar name="Ana Souza" size="sm" decorative />`,
+    react: h(react.Avatar, { name: 'Ana Souza', size: 'sm', decorative: true }),
+  },
+  'skeleton, three lines': {
+    imports: [ng.TesSkeleton],
+    angular: `<tes-skeleton lines="3" />`,
+    react: h(react.Skeleton, { lines: 3 }),
+  },
+  'skeleton, circle': {
+    imports: [ng.TesSkeleton],
+    angular: `<tes-skeleton shape="circle" width="3rem" />`,
+    react: h(react.Skeleton, { shape: 'circle', width: '3rem' }),
+  },
+  'skeleton, rectangle': {
+    imports: [ng.TesSkeleton],
+    angular: `<tes-skeleton shape="rect" width="50%" height="7rem" lines="4" />`,
+    react: h(react.Skeleton, { shape: 'rect', width: '50%', height: '7rem', lines: 4 }),
+  },
 };
 
 async function renderAngular({ imports, angular }: ContractCase): Promise<string> {
@@ -87,6 +142,10 @@ function sampled(labels: object): Record<string, unknown> {
 }
 
 describe('Angular and React share their defaults', () => {
+  it('icons', () => {
+    expect(react.ICONS).toEqual(ng.TES_ICONS);
+  });
+
   it('labels', () => {
     expect(sampled(react.DEFAULT_LABELS)).toEqual(sampled(ng.DEFAULT_LABELS));
   });

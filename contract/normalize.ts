@@ -10,11 +10,16 @@ type ParentNode = DefaultTreeAdapterMap['parentNode'];
  * Angular and a `<span>` in React. Attribute selectors (`button[tes-button]`) need no entry.
  */
 export const HOST_TAGS: Record<string, string> = {
+  'tes-avatar': 'span',
   'tes-badge': 'span',
+  'tes-icon': 'span',
+  'tes-skeleton': 'span',
+  'tes-spinner': 'span',
 };
 
 /** Attributes in the styling and accessibility contract. Anything else is framework detail. */
-const KEEP = /^(class|id|role|type|disabled|for|href|tabindex|hidden|data-(?!ng).+|aria-.+|style)$/;
+const KEEP =
+  /^(class|id|role|type|disabled|for|href|alt|tabindex|hidden|data-(?!ng).+|aria-.+|style)$/;
 /** Attributes whose value names other elements by id. */
 const ID_REFS = new Set([
   'for',
@@ -50,7 +55,8 @@ function find(node: ParentNode, tag: string): Element | undefined {
 
 /**
  * One element per line, indented, with the kept attributes in name order, class names sorted,
- * ids replaced by `id-1`, `id-2`… in document order and whitespace collapsed. Comments vanish.
+ * ids replaced by `id-1`, `id-2`… in document order and whitespace collapsed. Comments and
+ * React's preload hints vanish.
  */
 function serialize(parent: ParentNode): string {
   const ids = new Map<string, string>();
@@ -72,7 +78,7 @@ function serialize(parent: ParentNode): string {
         text += (node as DefaultTreeAdapterMap['textNode']).value;
         continue;
       }
-      if (!('tagName' in node)) continue;
+      if (!('tagName' in node) || isResourceHint(node)) continue;
       flush();
       const tag = HOST_TAGS[node.tagName] ?? node.tagName;
       const attrs = node.attrs
@@ -92,6 +98,14 @@ function serialize(parent: ParentNode): string {
   };
   walk(parent.childNodes, 0);
   return lines.join('\n');
+}
+
+/** React 19 hoists a `<link rel="preload">` for each image it renders; browsers move it to <head>. */
+function isResourceHint(element: Element): boolean {
+  return (
+    element.tagName === 'link' &&
+    element.attrs.some((attr) => attr.name === 'rel' && attr.value === 'preload')
+  );
 }
 
 function normalizeValue(name: string, value: string, idFor: (id: string) => string): string | null {
