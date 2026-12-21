@@ -47,7 +47,7 @@ Show how a production-grade design system is built with modern Angular: design t
 | Behavior        | `@angular/aria` (headless APG widgets) and Angular CDK (overlay, dialog, a11y) |
 | Forms           | Signal Forms `FormValueControl`; works with Reactive Forms and `ngModel`       |
 | Packaging       | ng-packagr (Angular Package Format), single entry point plus `styles/*`        |
-| Documentation   | Storybook 10 (`@storybook/angular-vite`), deployed to GitHub Pages             |
+| Documentation   | Storybook 11 (`@storybook/angular-vite`), deployed to GitHub Pages             |
 | Unit tests      | Vitest 5 via `@angular/build:unit-test`, browser mode in headless Chromium     |
 | Story tests     | `@storybook/addon-vitest` + `@storybook/addon-a11y` (axe, WCAG 2.2 AA)         |
 | Visual tests    | Playwright `toHaveScreenshot` in the official Playwright container             |

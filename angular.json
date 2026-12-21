@@ -56,7 +56,6 @@
           "options": {
             "configDir": ".storybook",
             "tsConfig": ".storybook/tsconfig.json",
-            "compodoc": false,
             "zoneless": true,
             "port": 6006
           }
@@ -66,7 +65,6 @@
           "options": {
             "configDir": ".storybook",
             "tsConfig": ".storybook/tsconfig.json",
-            "compodoc": false,
             "zoneless": true,
             "outputDir": "storybook-static"
           }
