@@ -70,6 +70,8 @@ const PAIRS = [
       gap: var(--tes-space-2);
     }
     .chip {
+      /* A color sample shows the token itself, also in forced colors (Windows High Contrast). */
+      forced-color-adjust: none;
       block-size: 3rem;
       border-radius: var(--tes-radius-md);
       border: var(--tes-border-width) solid var(--tes-color-border);
@@ -79,6 +81,8 @@ const PAIRS = [
       overflow-wrap: anywhere;
     }
     .pair {
+      /* A color sample shows the token itself, also in forced colors (Windows High Contrast). */
+      forced-color-adjust: none;
       padding: var(--tes-space-3) var(--tes-space-4);
       border-radius: var(--tes-radius-md);
       border: var(--tes-border-width) solid var(--tes-color-border);
@@ -183,6 +187,8 @@ class Typography {
       min-inline-size: 8rem;
     }
     .bar {
+      /* A color sample shows the token itself, also in forced colors (Windows High Contrast). */
+      forced-color-adjust: none;
       block-size: var(--tes-space-4);
       background: var(--tes-color-primary);
       border-radius: var(--tes-radius-sm);
@@ -302,6 +308,8 @@ const REGIONS = [
       font-variant-numeric: tabular-nums;
     }
     .bar {
+      /* A color sample shows the token itself, also in forced colors (Windows High Contrast). */
+      forced-color-adjust: none;
       inline-size: 100%;
       border-radius: var(--tes-radius-sm) var(--tes-radius-sm) 0 0;
     }
@@ -330,6 +338,8 @@ const REGIONS = [
       gap: var(--tes-space-2);
     }
     .cell {
+      /* A color sample shows the token itself, also in forced colors (Windows High Contrast). */
+      forced-color-adjust: none;
       block-size: 3rem;
       border-radius: var(--tes-radius-md);
     }
