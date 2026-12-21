@@ -4,6 +4,26 @@ All notable changes to `@brunogutierre/tessera` are documented here. The format 
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [0.4.0] - 2026-12-21
+
+Component CSS moves to the new framework-agnostic package `@brunogutierre/tessera-styles`, released with the same version, so the same stylesheets can style other frameworks and plain HTML. Nothing changes in how apps use Tessera.
+
+### Changed
+
+- Components load their stylesheets from `@brunogutierre/tessera-styles` and render without view encapsulation. Every rule stays in the `tessera.components` layer, so unlayered app CSS still wins.
+- The framework-agnostic part of the base layer (theme scope painting, `.tes-visually-hidden`, the forced-colors focus color) now comes from `tessera-styles` and ships as `styles/shared-base.css`, imported by `styles/tessera.css`.
+
+### Migration
+
+The public styling API is unchanged: host classes, `data-tes-part`, `data-*` options, custom properties and cascade layers. Internal class names are now `tes-<component>__<part>` (for example `tes-card__header`) and stay private. If your CSS reached inside a component through an old internal class (`.tes-card .header`), select the part instead: `.tes-card [data-tes-part='header']`.
+
+### Fixed
+
+- Accordion items show their separator line. It was in the stylesheet but never matched under emulated encapsulation.
+- The active option of an open Select shows the focus ring.
+- Skeleton placeholders stay visible in forced colors mode.
+- The Alert's dismiss button, the Date Picker's button and input, and the Paginator's page-size select keep their styles whatever order the stylesheets load in.
+
 ## [0.3.0] - 2026-12-14
 
 Tessera's tokens now come from one W3C DTCG source, published as `@brunogutierre/tessera-tokens` with the same version. Values are identical: every visual baseline passes unchanged.
