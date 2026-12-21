@@ -1,0 +1,30 @@
+# Weekly update pull requests, grouped so the review load stays small. Actions are pinned by
+# commit SHA; Dependabot keeps both the SHA and its version comment up to date.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ['*']
+    commit-message:
+      prefix: ci
+
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      # Angular and Storybook pin exact versions that must move together.
+      angular:
+        patterns: ['@angular/*', '@angular-devkit/*', 'angular-eslint', 'ng-packagr']
+      storybook:
+        patterns: ['storybook', '@storybook/*']
+      minor-and-patch:
+        update-types: [minor, patch]
+    commit-message:
+      prefix: chore
+      prefix-development: chore

@@ -8,6 +8,7 @@
 [![npm](https://img.shields.io/npm/v/@brunogutierre/tessera?label=npm&color=2563eb)](https://www.npmjs.com/package/@brunogutierre/tessera)
 [![CI](https://github.com/brunogutierre/Tessera/actions/workflows/ci.yml/badge.svg)](https://github.com/brunogutierre/Tessera/actions/workflows/ci.yml)
 [![Coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fbrunogutierre.github.io%2FTessera%2Fbadges%2Fcoverage.json)](https://github.com/brunogutierre/Tessera/actions/workflows/pages.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/brunogutierre/Tessera/badge)](https://scorecard.dev/viewer/?uri=github.com/brunogutierre/Tessera)
 [![Storybook](https://img.shields.io/badge/Storybook-live-ff4785?logo=storybook&logoColor=white)](https://brunogutierre.github.io/Tessera/)
 [![Angular 22](https://img.shields.io/badge/Angular-22-dd0031?logo=angular&logoColor=white)](https://angular.dev)
 [![WCAG 2.2 AA](https://img.shields.io/badge/WCAG-2.2%20AA-0a7d32)](https://www.w3.org/TR/WCAG22/)
@@ -203,6 +204,7 @@ Every built-in string (button names, screen-reader text, the paginator summary) 
 - **Unit tests run in a real browser.** Components rely on the Popover API, focus, `:focus-visible`, `matchMedia` and the CSS cascade; jsdom fakes or lacks all of them. Coverage gate: 80% (currently about 98% of lines).
 - **Visual baselines are rendered in the official Playwright container,** locally with podman and in CI, because screenshots only compare reliably with the same browser build and fonts. The per-pixel tolerance is tight (0.02), so a subtle surface color change is caught. The suite holds 81 images: every component in Enterprise light and Fintech dark, open overlays, and the showcase pages in both modes.
 - **Bundle size budgets.** `npm run size` ([size-limit](https://github.com/ai/size-limit)) measures what an app pays for, minified and brotli-compressed, with the framework excluded: the whole Angular and React libraries, single components (a Button, a form field, the date picker) and the CSS. Angular is measured after the CLI's own linker and optimizer with `ngDevMode` off, as in `ng build`, so unused components drop out exactly as they do in an app. Limits sit about 10% above today's sizes and CI fails past them.
+- **Supply chain checked by OpenSSF Scorecard.** Every GitHub Action is pinned to a commit SHA (Dependabot updates the SHA and its version comment), workflows are read-only by default and each job asks only for the permissions it needs, and `main` requires a pull request. The [Scorecard](https://scorecard.dev/viewer/?uri=github.com/brunogutierre/Tessera) runs weekly and on every push to `main`.
 - **Lint enforces the conventions.** It checks the `tes` selector prefix, OnPush and signals, so reviews can focus on behavior. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Repository layout
@@ -223,7 +225,7 @@ ssr/                              server-render smoke test for every component
 contract/                         cross-framework contract test (Angular and React markup)
 visual/                           Playwright visual regression and its baselines
 scripts/test-stories.mjs          runs the story tests per theme and mode, RTL and forced colors
-.github/workflows/                ci.yml (checks), pages.yml (Storybook deploy), publish.yml (npm)
+.github/workflows/                ci.yml (checks), pages.yml (Storybook deploy), publish.yml (npm), scorecard.yml
 ```
 
 ## Development
