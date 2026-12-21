@@ -42,7 +42,7 @@ describe('TesStat', () => {
 
   it('colors the change by whether its direction is good', async () => {
     const { fixture, host, stat } = await render();
-    const delta = () => stat.querySelector<HTMLElement>('.delta')!;
+    const delta = () => stat.querySelector<HTMLElement>('[data-tes-part="delta"]')!;
     const color = () => toRgba(getComputedStyle(delta()).color);
     expect(color()).toEqual(resolveColor('--tes-color-success-text', delta()));
 
@@ -65,7 +65,7 @@ describe('TesStat', () => {
 
     host.delta.set(undefined);
     await fixture.whenStable();
-    expect(stat.querySelector('.delta')).toBeNull();
+    expect(stat.querySelector('[data-tes-part="delta"]')).toBeNull();
   });
 
   it('formats the change for the app locale', async () => {

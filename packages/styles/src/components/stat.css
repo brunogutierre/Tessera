@@ -1,25 +1,25 @@
 @layer tessera.components {
-  :host {
+  .tes-stat {
     display: grid;
     gap: var(--tes-space-1);
     align-content: start;
     font-variant-numeric: var(--tes-numeric);
   }
 
-  .label {
+  .tes-stat__label {
     color: var(--tes-color-text-muted);
     font-size: var(--tes-text-sm);
     font-weight: var(--tes-weight-medium);
   }
 
-  .value {
+  .tes-stat__value {
     color: var(--tes-color-text);
     font-size: var(--tes-stat-value-size, var(--tes-text-3xl));
     font-weight: var(--tes-weight-semibold);
     line-height: var(--tes-leading-tight);
   }
 
-  .delta {
+  .tes-stat__delta {
     display: inline-flex;
     flex-wrap: wrap;
     align-items: center;
@@ -30,15 +30,15 @@
     --tes-icon-size: 1rem;
   }
 
-  .delta[data-good='true'] {
+  .tes-stat__delta[data-good='true'] {
     color: var(--tes-color-success-text);
   }
 
-  .delta[data-good='false'] {
+  .tes-stat__delta[data-good='false'] {
     color: var(--tes-color-danger-text);
   }
 
-  .context {
+  .tes-stat__context {
     color: var(--tes-color-text-muted);
     font-weight: var(--tes-weight-regular);
   }

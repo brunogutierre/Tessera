@@ -45,12 +45,13 @@ describe('TesProgress', () => {
     expect(progress.getAttribute('aria-valuemax')).toBe('120');
     expect(progress.getAttribute('aria-valuenow')).toBe('30');
     expect(progress.getAttribute('aria-valuetext')).toBe('25%');
-    expect(progress.querySelector('.value')!.textContent).toBe('25%');
+    expect(progress.querySelector('[data-tes-part="value"]')!.textContent).toBe('25%');
   });
 
   it('fills the track proportionally and clamps out-of-range values', async () => {
     const { fixture, host, progress } = await render();
-    const bar = () => progress.querySelector<HTMLElement>('.bar')!.style.inlineSize;
+    const bar = () =>
+      progress.querySelector<HTMLElement>('[data-tes-part="bar"]')!.style.inlineSize;
     expect(bar()).toBe('25%');
     host.value.set(500);
     await fixture.whenStable();
@@ -68,7 +69,7 @@ describe('TesProgress', () => {
     expect(progress.hasAttribute('aria-valuenow')).toBe(false);
     expect(progress.hasAttribute('aria-valuetext')).toBe(false);
     expect(progress.hasAttribute('data-indeterminate')).toBe(true);
-    expect(progress.querySelector('.value')).toBeNull();
+    expect(progress.querySelector('[data-tes-part="value"]')).toBeNull();
     expect(el.querySelector('.static')!.getAttribute('aria-label')).toBe('Sync');
   });
 
@@ -87,8 +88,12 @@ describe('TesProgress', () => {
       for (const tone of ['primary', 'success', 'warning', 'danger'] as const) {
         host.tone.set(tone);
         await fixture.whenStable();
-        const fill = toRgba(getComputedStyle(progress.querySelector('.bar')!).backgroundColor);
-        const track = toRgba(getComputedStyle(progress.querySelector('.track')!).backgroundColor);
+        const fill = toRgba(
+          getComputedStyle(progress.querySelector('[data-tes-part="bar"]')!).backgroundColor,
+        );
+        const track = toRgba(
+          getComputedStyle(progress.querySelector('[data-tes-part="track"]')!).backgroundColor,
+        );
         expect(contrast(fill, track), `${theme} ${mode} ${tone}`).toBeGreaterThanOrEqual(3);
       }
     }

@@ -1,5 +1,5 @@
 @layer tessera.components {
-  :host {
+  .tes-avatar {
     --_size: 2.5rem;
     display: inline-grid;
     place-items: center;
@@ -17,22 +17,22 @@
     vertical-align: middle;
   }
 
-  :host([data-size='sm']) {
+  .tes-avatar[data-size='sm'] {
     --_size: 1.75rem;
   }
 
-  :host([data-size='lg']) {
+  .tes-avatar[data-size='lg'] {
     --_size: 3.5rem;
   }
 
-  img {
+  .tes-avatar > img {
     inline-size: 100%;
     block-size: 100%;
     object-fit: cover;
   }
 
   @media (forced-colors: active) {
-    :host {
+    .tes-avatar {
       border: 1px solid CanvasText;
     }
   }

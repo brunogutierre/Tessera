@@ -5,6 +5,7 @@ import {
   computed,
   inject,
   input,
+  ViewEncapsulation,
 } from '@angular/core';
 import { TES_LABELS } from '../core/labels';
 
@@ -22,10 +23,11 @@ export type TesSpinnerSize = 'sm' | 'md' | 'lg';
 @Component({
   selector: 'tes-spinner',
   template: `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-    <circle class="track" data-tes-part="track" cx="12" cy="12" r="9.5" />
-    <circle class="arc" data-tes-part="arc" cx="12" cy="12" r="9.5" />
+    <circle class="tes-spinner__track" data-tes-part="track" cx="12" cy="12" r="9.5" />
+    <circle class="tes-spinner__arc" data-tes-part="arc" cx="12" cy="12" r="9.5" />
   </svg>`,
-  styleUrl: './spinner.css',
+  styleUrl: '../../../../../../packages/styles/src/components/spinner.css',
+  encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     class: 'tes-spinner',
