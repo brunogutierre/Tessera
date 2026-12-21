@@ -37,7 +37,10 @@
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "check:package": "npm run build && publint . && attw --pack . --profile esm-only",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "build:css": "npm run build --prefix ../tokens && npm run build --prefix ../styles",
+    "storybook": "npm run build:css && storybook dev -p 6007",
+    "build-storybook": "npm run build:css && storybook build -o ../../dist/storybook-react"
   },
   "peerDependencies": {
     "@brunogutierre/tessera-styles": "^0.3.0",
@@ -46,8 +49,11 @@
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
+    "@storybook/react-vite": "^10.6.6",
+    "@types/node": "^24.19.5",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   }
