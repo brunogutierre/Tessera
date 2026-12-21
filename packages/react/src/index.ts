@@ -34,3 +34,8 @@ export {
   type InputSize,
   type TextareaProps,
 } from './input/input.js';
+export { Checkbox, type CheckboxProps } from './checkbox/checkbox.js';
+export { Radio, type RadioProps } from './radio/radio.js';
+export { Switch, type SwitchProps } from './switch/switch.js';
+export { Choice, type ChoiceProps } from './choice/choice.js';
+export { Fieldset, type FieldsetProps } from './fieldset/fieldset.js';

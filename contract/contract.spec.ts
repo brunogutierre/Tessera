@@ -243,6 +243,65 @@ const CASES: Record<string, ContractCase> = {
     angular: `<input tes-input id="amount" size="sm" invalid />`,
     react: h(react.Input, { id: 'amount', size: 'sm', invalid: true }),
   },
+  'checkbox in a choice': {
+    imports: [ng.TesCheckbox, ng.TesChoice],
+    angular: `<label tes-choice><input type="checkbox" tes-checkbox name="copy" checked /> Email me a copy</label>`,
+    react: h(
+      react.Choice,
+      null,
+      h(react.Checkbox, { name: 'copy', defaultChecked: true }),
+      ' Email me a copy',
+    ),
+  },
+  'checkbox, invalid and disabled': {
+    imports: [ng.TesCheckbox],
+    angular: `<input type="checkbox" tes-checkbox aria-invalid="true" disabled />`,
+    react: h(react.Checkbox, { 'aria-invalid': true, disabled: true }),
+  },
+  'switch in a choice': {
+    imports: [ng.TesSwitch, ng.TesChoice],
+    angular: `<label tes-choice><input type="checkbox" tes-switch /> Price alerts</label>`,
+    react: h(react.Choice, null, h(react.Switch), ' Price alerts'),
+  },
+  'fieldset of radios, with hint and error': {
+    imports: [ng.TesFieldset, ng.TesRadio, ng.TesChoice],
+    angular: `<fieldset tes-fieldset legend="Visit" hint="Video needs a camera" error="Choose a visit" orientation="horizontal">
+        <label tes-choice><input type="radio" tes-radio name="visit" value="clinic" /> Clinic</label>
+        <label tes-choice><input type="radio" tes-radio name="visit" value="video" disabled /> Video</label>
+      </fieldset>`,
+    react: h(
+      react.Fieldset,
+      {
+        legend: 'Visit',
+        hint: 'Video needs a camera',
+        error: 'Choose a visit',
+        orientation: 'horizontal',
+      },
+      h(react.Choice, null, h(react.Radio, { name: 'visit', value: 'clinic' }), ' Clinic'),
+      h(
+        react.Choice,
+        null,
+        h(react.Radio, { name: 'visit', value: 'video', disabled: true }),
+        ' Video',
+      ),
+    ),
+  },
+  'fieldset, own description only': {
+    imports: [ng.TesFieldset, ng.TesCheckbox, ng.TesChoice],
+    angular: `<p id="terms">Terms</p><fieldset tes-fieldset legend="Consent" aria-describedby="terms">
+        <label tes-choice><input type="checkbox" tes-checkbox /> I agree</label>
+      </fieldset>`,
+    react: h(
+      Fragment,
+      null,
+      h('p', { id: 'terms' }, 'Terms'),
+      h(
+        react.Fieldset,
+        { legend: 'Consent', 'aria-describedby': 'terms' },
+        h(react.Choice, null, h(react.Checkbox), ' I agree'),
+      ),
+    ),
+  },
 };
 
 async function renderAngular(c: ContractCase): Promise<string> {
