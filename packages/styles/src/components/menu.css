@@ -1,15 +1,16 @@
 @layer tessera.components {
-  :host {
+  .tes-menu {
     display: inline-block;
   }
 
-  .chevron {
+  /* A nested component: the compound selector wins over the icon's own rules in any load order. */
+  .tes-menu__chevron.tes-icon {
     --tes-icon-size: 1rem;
     margin-inline-end: calc(-1 * var(--tes-space-1));
   }
 
   /* The panel resets inherited text styles: it renders in the top layer, next to its origin. */
-  .panel {
+  .tes-menu__panel {
     box-sizing: border-box;
     min-inline-size: 11rem;
     max-inline-size: 20rem;
@@ -33,13 +34,13 @@
   }
 
   @starting-style {
-    .panel {
+    .tes-menu__panel {
       opacity: 0;
       translate: 0 -0.25rem;
     }
   }
 
-  .item {
+  .tes-menu__item {
     display: flex;
     align-items: center;
     gap: var(--tes-space-2);
@@ -52,42 +53,42 @@
     --tes-icon-size: 1.125rem;
   }
 
-  .item-label {
+  .tes-menu__item-label {
     flex: 1;
   }
 
   /* Roving focus: the focused item gets the hover color and the focus ring. */
-  .item:hover,
-  .item[data-active='true'] {
+  .tes-menu__item:hover,
+  .tes-menu__item[data-active='true'] {
     background-color: var(--tes-color-neutral-subtle);
   }
 
-  .item:focus-visible {
+  .tes-menu__item:focus-visible {
     outline: var(--tes-focus-ring-width) solid var(--tes-color-focus);
     outline-offset: calc(-1 * var(--tes-focus-ring-width));
   }
 
-  .item[data-danger] {
+  .tes-menu__item[data-danger] {
     color: var(--tes-color-danger-text);
   }
 
-  .item[aria-disabled='true'] {
+  .tes-menu__item[aria-disabled='true'] {
     color: var(--tes-color-text-disabled);
     cursor: not-allowed;
   }
 
-  .separator {
+  .tes-menu__separator {
     block-size: var(--tes-border-width);
     margin-block: var(--tes-space-1);
     background-color: var(--tes-color-border);
   }
 
   @media (forced-colors: active) {
-    .panel {
+    .tes-menu__panel {
       border-color: CanvasText;
     }
 
-    .item[data-active='true'] {
+    .tes-menu__item[data-active='true'] {
       outline: 2px solid Highlight;
     }
   }

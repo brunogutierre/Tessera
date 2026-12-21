@@ -1,11 +1,11 @@
 @layer tessera.components {
-  :host {
+  .tes-select {
     display: block;
     min-inline-size: 0;
   }
 
   /* The trigger looks like tes-input. */
-  .trigger {
+  .tes-select__trigger {
     --_border: var(--tes-color-border-strong);
 
     display: flex;
@@ -24,27 +24,27 @@
     user-select: none;
   }
 
-  .trigger:hover:not([aria-disabled='true']) {
+  .tes-select__trigger:hover:not([aria-disabled='true']) {
     --_border: var(--tes-color-text-muted);
   }
 
-  .trigger:focus-visible {
+  .tes-select__trigger:focus-visible {
     outline: var(--tes-focus-ring-width) solid var(--tes-color-focus);
     outline-offset: var(--tes-focus-ring-offset);
   }
 
-  .trigger[aria-invalid='true'] {
+  .tes-select__trigger[aria-invalid='true'] {
     --_border: var(--tes-color-danger);
   }
 
-  .trigger[aria-disabled='true'] {
+  .tes-select__trigger[aria-disabled='true'] {
     --_border: var(--tes-color-border);
     background-color: var(--tes-color-neutral-subtle);
     color: var(--tes-color-text-disabled);
     cursor: not-allowed;
   }
 
-  .text {
+  .tes-select__text {
     flex: 1;
     min-inline-size: 0;
     overflow: hidden;
@@ -52,21 +52,22 @@
     white-space: nowrap;
   }
 
-  .placeholder {
+  .tes-select__placeholder {
     color: var(--tes-color-text-muted);
   }
 
-  .chevron {
+  /* A nested component: the compound selector wins over the icon's own rules in any load order. */
+  .tes-select__chevron.tes-icon {
     color: var(--tes-color-text-muted);
     transition: rotate var(--tes-duration-fast) var(--tes-easing-standard);
   }
 
-  .trigger[aria-expanded='true'] .chevron {
+  .tes-select__trigger[aria-expanded='true'] .tes-select__chevron.tes-icon {
     rotate: 180deg;
   }
 
   /* Panel: resets inherited text styles, since it renders in the top layer. */
-  .panel {
+  .tes-select__panel {
     box-sizing: border-box;
     /* The CDK pane is a flex container sized to the trigger (matchWidth); fill it. */
     inline-size: 100%;
@@ -88,12 +89,12 @@
   }
 
   @starting-style {
-    .panel {
+    .tes-select__panel {
       opacity: 0;
     }
   }
 
-  .option {
+  .tes-select__option {
     display: flex;
     align-items: center;
     gap: var(--tes-space-2);
@@ -103,47 +104,48 @@
     cursor: pointer;
   }
 
-  .option-label {
+  .tes-select__option-label {
     flex: 1;
   }
 
-  .check {
+  /* A nested component: the compound selector wins over the icon's own rules in any load order. */
+  .tes-select__check.tes-icon {
     visibility: hidden;
     color: var(--tes-color-primary);
     --tes-icon-size: 1rem;
   }
 
-  .option:hover:not([aria-disabled='true']),
-  .option[data-active='true'] {
+  .tes-select__option:hover:not([aria-disabled='true']),
+  .tes-select__option[data-active='true'] {
     background-color: var(--tes-color-neutral-subtle);
   }
 
   /* Active descendant focus: the ring follows the active option while the list has focus. */
-  .panel:focus-within .option[data-active='true'],
-  .trigger[aria-expanded='true'] ~ * .option[data-active='true'] {
+  .tes-select__panel:focus-within .tes-select__option[data-active='true'],
+  .tes-select__trigger[aria-expanded='true'] ~ * .tes-select__option[data-active='true'] {
     outline: var(--tes-focus-ring-width) solid var(--tes-color-focus);
     outline-offset: calc(-1 * var(--tes-focus-ring-width));
   }
 
-  .option[aria-selected='true'] {
+  .tes-select__option[aria-selected='true'] {
     font-weight: var(--tes-weight-medium);
   }
 
-  .option[aria-selected='true'] .check {
+  .tes-select__option[aria-selected='true'] .tes-select__check.tes-icon {
     visibility: visible;
   }
 
-  .option[aria-disabled='true'] {
+  .tes-select__option[aria-disabled='true'] {
     color: var(--tes-color-text-disabled);
     cursor: not-allowed;
   }
 
   @media (forced-colors: active) {
-    .panel {
+    .tes-select__panel {
       border-color: CanvasText;
     }
 
-    .option[data-active='true'] {
+    .tes-select__option[data-active='true'] {
       outline: 2px solid Highlight;
     }
   }

@@ -7,6 +7,7 @@ import {
   input,
   output,
   viewChild,
+  ViewEncapsulation,
 } from '@angular/core';
 import { TES_DROPDOWN_POSITIONS } from '../core/overlay';
 import { TesButton } from '../button/button';
@@ -68,7 +69,7 @@ export type TesMenuEntry<V = string> = TesMenuItem<V> | 'separator';
       }
       @if (!iconOnly()) {
         {{ label() }}
-        <tes-icon name="chevron-down" class="chevron" data-tes-part="chevron" />
+        <tes-icon name="chevron-down" class="tes-menu__chevron" data-tes-part="chevron" />
       }
     </button>
 
@@ -79,15 +80,15 @@ export type TesMenuEntry<V = string> = TesMenuItem<V> | 'separator';
       [cdkConnectedOverlayPositions]="positions"
       cdkConnectedOverlayUsePopover="inline"
     >
-      <div ngMenu class="panel" data-tes-part="panel" (itemSelected)="onSelected($event)">
+      <div ngMenu class="tes-menu__panel" data-tes-part="panel" (itemSelected)="onSelected($event)">
         <ng-template ngMenuContent>
           @for (entry of items(); track $index) {
             @if (entry === 'separator') {
-              <div class="separator" data-tes-part="separator" role="separator"></div>
+              <div class="tes-menu__separator" data-tes-part="separator" role="separator"></div>
             } @else {
               <div
                 ngMenuItem
-                class="item"
+                class="tes-menu__item"
                 data-tes-part="item"
                 [value]="entry.value"
                 [disabled]="!!entry.disabled"
@@ -97,7 +98,9 @@ export type TesMenuEntry<V = string> = TesMenuItem<V> | 'separator';
                 @if (entry.icon) {
                   <tes-icon [name]="entry.icon" />
                 }
-                <span class="item-label" data-tes-part="item-label">{{ entry.label }}</span>
+                <span class="tes-menu__item-label" data-tes-part="item-label">{{
+                  entry.label
+                }}</span>
               </div>
             }
           }
@@ -105,7 +108,8 @@ export type TesMenuEntry<V = string> = TesMenuItem<V> | 'separator';
       </div>
     </ng-template>
   `,
-  styleUrl: './menu.css',
+  styleUrl: '../../../../../../packages/styles/src/components/menu.css',
+  encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'tes-menu' },
 })

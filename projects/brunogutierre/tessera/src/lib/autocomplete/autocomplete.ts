@@ -12,6 +12,7 @@ import {
   model,
   output,
   signal,
+  ViewEncapsulation,
 } from '@angular/core';
 import type { FormValueControl } from '@angular/forms/signals';
 import { TES_LABELS } from '../core/labels';
@@ -60,7 +61,8 @@ export const containsFilter: TesOptionFilter<unknown> = (option, query) => {
     CdkOverlayOrigin,
   ],
   templateUrl: './autocomplete.html',
-  styleUrl: './autocomplete.css',
+  styleUrl: '../../../../../../packages/styles/src/components/autocomplete.css',
+  encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'tes-autocomplete' },
 })
