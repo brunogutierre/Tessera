@@ -1,6 +1,6 @@
 {
   "name": "@brunogutierre/tessera-styles",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Framework-agnostic CSS for Tessera components: one stylesheet per component, styled through classes, data and ARIA attributes, and design tokens.",
   "keywords": [
     "css",
@@ -23,7 +23,8 @@
   "type": "module",
   "files": [
     "dist",
-    "src"
+    "src",
+    "CHANGELOG.md"
   ],
   "scripts": {
     "build": "node scripts/build.mjs",

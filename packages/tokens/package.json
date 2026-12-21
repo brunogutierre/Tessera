@@ -1,6 +1,6 @@
 {
   "name": "@brunogutierre/tessera-tokens",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Tessera design tokens from one W3C DTCG source: CSS custom properties, SCSS, TypeScript, a Tailwind v4 theme and Figma variables, for any framework.",
   "keywords": [
     "design-tokens",
@@ -25,7 +25,8 @@
   "type": "module",
   "files": [
     "dist",
-    "src"
+    "src",
+    "CHANGELOG.md"
   ],
   "scripts": {
     "build": "node scripts/build.mjs",

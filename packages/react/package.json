@@ -43,8 +43,8 @@
     "build-storybook": "npm run build:css && storybook build -o ../../dist/storybook-react"
   },
   "peerDependencies": {
-    "@brunogutierre/tessera-styles": "^0.3.0",
-    "@brunogutierre/tessera-tokens": "^0.3.0",
+    "@brunogutierre/tessera-styles": "^0.4.0",
+    "@brunogutierre/tessera-tokens": "^0.4.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
