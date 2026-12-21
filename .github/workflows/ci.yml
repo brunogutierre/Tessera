@@ -58,7 +58,7 @@ jobs:
         run: npm run check:package
 
   react:
-    name: 'React: typecheck and package'
+    name: 'React: typecheck, package and stories'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -76,6 +76,15 @@ jobs:
 
       - name: Build and check the package
         run: npm run check:package -w @brunogutierre/tessera-react
+
+      - name: Install Chromium for browser tests
+        run: npx playwright install --with-deps chromium-headless-shell
+
+      - name: Story and accessibility tests
+        run: npm run test:stories:react
+
+      - name: Build Storybook
+        run: npm run build-storybook:react
 
   stories:
     name: Story and accessibility tests
