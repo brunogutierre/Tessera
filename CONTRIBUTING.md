@@ -40,7 +40,7 @@ Then export it from `src/public-api.ts` and add it to the README component table
 - **A nested Tessera component keeps its own rules.** Set its custom properties, or use a compound selector (`.tes-select__check.tes-icon`) that outranks the child's rules whatever order the stylesheets load in.
 - **Element classes are private.** Specs and runtime code find elements through `data-tes-part`, or through the element class when a nested component could carry the same part name (`closest('.tes-form-field__label')`).
 - **Keep text bindings on one line.** When Prettier wraps `<h2>{{ heading() }}</h2>`, the text gains surrounding whitespace. Shorten the line, or bind `[textContent]` on live regions.
-- **Theme and primitive CSS is generated.** Edit the DTCG source in `packages/tokens/src`, then run `npm run tokens:sync`; never edit `styles/tokens/` or `styles/themes/*.css` by hand. The token tests fail when the copy is out of date.
+- **Theme and primitive CSS is generated.** Edit the DTCG source in `packages/tokens/src`, then run `npm run tokens:sync`, which also copies the shared `packages/styles/src/base.css` into `styles/shared-base.css`; never edit `styles/tokens/`, `styles/themes/*.css` or `styles/shared-base.css` by hand. The token tests fail when the copy is out of date.
 - Read **semantic tokens** only (`--tes-color-*`, `--tes-space-*`, `--tes-control-height-*`, …), never primitives (`--tes-palette-*`).
 - Expose a few **component tokens** as public overrides that fall back to semantic tokens: `var(--tes-button-radius, var(--tes-radius-md))`.
 - Internal variables start with `--_` (`--_bg`, `--_height`) and are set per variant.

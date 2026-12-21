@@ -7,15 +7,16 @@ Every Tessera component loads its CSS from this package. Angular apps need nothi
 ## Use
 
 ```css
-/* The layer order first, then tokens and a theme, then the components you render. */
+/* The layer order first, then tokens and a theme, the base styles, then the components you render. */
 @import '@brunogutierre/tessera-styles/layers.css';
 @import '@brunogutierre/tessera-tokens/css/enterprise.css';
+@import '@brunogutierre/tessera-styles/base.css';
 @import '@brunogutierre/tessera-styles/components/icon.css';
 ```
 
 `components.css` holds every component stylesheet in one file, for pages without a bundler.
 
-The Angular package also paints each theme scope with its text color, background and font. Without Angular, give `[data-tes-theme]` elements `color: var(--tes-color-text)`, `background-color: var(--tes-color-bg)`, `font-family: var(--tes-font-sans)` and `line-height: var(--tes-leading-normal)`.
+`base.css` paints each theme scope (`[data-tes-theme]`, `[data-tes-mode]` and the page) with its text color, background and font, and provides `.tes-visually-hidden` for text only assistive technology reads.
 
 ### Right to left
 
