@@ -7,6 +7,7 @@
 
 [![npm](https://img.shields.io/npm/v/@brunogutierre/tessera?label=npm&color=2563eb)](https://www.npmjs.com/package/@brunogutierre/tessera)
 [![CI](https://github.com/brunogutierre/Tessera/actions/workflows/ci.yml/badge.svg)](https://github.com/brunogutierre/Tessera/actions/workflows/ci.yml)
+[![Coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fbrunogutierre.github.io%2FTessera%2Fbadges%2Fcoverage.json)](https://github.com/brunogutierre/Tessera/actions/workflows/pages.yml)
 [![Storybook](https://img.shields.io/badge/Storybook-live-ff4785?logo=storybook&logoColor=white)](https://brunogutierre.github.io/Tessera/)
 [![Angular 22](https://img.shields.io/badge/Angular-22-dd0031?logo=angular&logoColor=white)](https://angular.dev)
 [![WCAG 2.2 AA](https://img.shields.io/badge/WCAG-2.2%20AA-0a7d32)](https://www.w3.org/TR/WCAG22/)
