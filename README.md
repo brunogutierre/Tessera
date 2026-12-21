@@ -187,6 +187,7 @@ Every built-in string (button names, screen-reader text, the paginator summary) 
 - **Library-only workspace.** Storybook is the documentation and the playground, so there is no demo app to keep in sync.
 - **Storybook on Vite (`@storybook/angular-vite`).** It is the only Angular framework that runs stories as Vitest tests. It is still marked preview, so versions are pinned exactly; the fallback is `@storybook/angular`.
 - **Every story is a test, in every theme.** `npm run test:stories` renders each story in Chromium, runs its play function and fails on any axe violation, once per theme and mode plus a right-to-left run and a forced-colors run (Windows High Contrast, where contrast is the user's choice, so axe skips that one rule), sequentially to keep memory low. Keyboard plays follow the direction: the next tab is to the left in RTL.
+- **Every component renders on the server.** `npm run test:ssr` bootstraps each one with `@angular/platform-server` in Node and checks that no browser global is touched, the host class is in the HTML and the component's styles are inlined, so apps using Angular SSR or prerendering get styled HTML.
 - **Unit tests run in a real browser.** Components rely on the Popover API, focus, `:focus-visible`, `matchMedia` and the CSS cascade; jsdom fakes or lacks all of them. Coverage gate: 80% (currently about 98% of lines).
 - **Visual baselines are rendered in the official Playwright container,** locally with podman and in CI, because screenshots only compare reliably with the same browser build and fonts. The per-pixel tolerance is tight (0.02), so a subtle surface color change is caught. The suite holds 81 images: every component in Enterprise light and Fintech dark, open overlays, and the showcase pages in both modes.
 - **Lint enforces the conventions.** It checks the `tes` selector prefix, OnPush and signals, so reviews can focus on behavior. See [CONTRIBUTING.md](CONTRIBUTING.md).
@@ -203,6 +204,7 @@ projects/brunogutierre/tessera/   the library (@brunogutierre/tessera)
   src/test-utils/                 test helpers (stylesheet loader, color and contrast)
 .storybook/                       Storybook config: theme, mode and direction toolbar; fonts; branding
 assets/brand/                     logo and favicon (SVG, text outlined)
+ssr/                              server-render smoke test for every component
 visual/                           Playwright visual regression and its baselines
 scripts/test-stories.mjs          runs the story tests per theme and mode, RTL and forced colors
 .github/workflows/                ci.yml (checks), pages.yml (Storybook deploy), publish.yml (npm)
@@ -222,6 +224,7 @@ npm test
 | `npm test`                      | Unit tests in headless Chromium                                         |
 | `npm run test:coverage`         | Unit tests with coverage thresholds (80%)                               |
 | `npm run test:stories`          | Every story as a browser test with axe: 6 theme/mode runs, RTL, forced  |
+| `npm run test:ssr`              | Server-render smoke test for every component, in Node                   |
 | `npm run build-storybook`       | Static Storybook in `storybook-static/`                                 |
 | `npm run test:visual:container` | Visual regression in the Playwright container (after `build-storybook`) |
 | `npm run storybook`             | Storybook at http://localhost:6006                                      |
