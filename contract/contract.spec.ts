@@ -151,6 +151,55 @@ const CASES: Record<string, ContractCase> = {
       reason: 'TesTag reads its projected text after render, which never runs on the server.',
     },
   },
+  'card, body only': {
+    imports: [ng.TesCard],
+    angular: `<tes-card><p>Revenue grew 4%.</p></tes-card>`,
+    react: h(react.Card, null, h('p', null, 'Revenue grew 4%.')),
+  },
+  'card, section with header and footer': {
+    imports: [ng.TesCard, ng.TesButton],
+    angular: `<section tes-card variant="elevated" aria-label="Revenue">
+      <h3 tesCardHeader>Monthly revenue</h3>
+      <p>Revenue grew 4%.</p>
+      <div tesCardFooter><button tes-button>Details</button></div>
+    </section>`,
+    react: h(
+      react.Card,
+      {
+        as: 'section',
+        variant: 'elevated',
+        'aria-label': 'Revenue',
+        header: h('h3', null, 'Monthly revenue'),
+        // Angular needs a [tesCardFooter] element to project; the React footer is already a row.
+        footer: h('div', null, h(react.Button, null, 'Details')),
+      },
+      h('p', null, 'Revenue grew 4%.'),
+    ),
+  },
+  'alert, defaults': {
+    imports: [ng.TesAlert],
+    angular: `<tes-alert>Exports run overnight.</tes-alert>`,
+    react: h(react.Alert, null, 'Exports run overnight.'),
+  },
+  'alert, warning with heading, live and dismissible': {
+    imports: [ng.TesAlert],
+    angular: `<tes-alert tone="warning" heading="Payment overdue" live="assertive" dismissible>Pay now.</tes-alert>`,
+    react: h(
+      react.Alert,
+      {
+        tone: 'warning',
+        heading: 'Payment overdue',
+        live: 'assertive',
+        onDismiss: () => undefined,
+      },
+      'Pay now.',
+    ),
+  },
+  'alert, polite success': {
+    imports: [ng.TesAlert],
+    angular: `<tes-alert tone="success" live="polite">Saved.</tes-alert>`,
+    react: h(react.Alert, { tone: 'success', live: 'polite' }, 'Saved.'),
+  },
 };
 
 async function renderAngular(c: ContractCase): Promise<string> {
