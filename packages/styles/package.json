@@ -1,0 +1,44 @@
+{
+  "name": "@brunogutierre/tessera-styles",
+  "version": "0.3.0",
+  "description": "Framework-agnostic CSS for Tessera components: one stylesheet per component, styled through classes, data and ARIA attributes, and design tokens.",
+  "keywords": [
+    "css",
+    "design-system",
+    "tessera",
+    "components",
+    "accessibility"
+  ],
+  "license": "MIT",
+  "author": "Bruno Gutierre",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brunogutierre/Tessera.git",
+    "directory": "packages/styles"
+  },
+  "homepage": "https://brunogutierre.github.io/Tessera/",
+  "bugs": {
+    "url": "https://github.com/brunogutierre/Tessera/issues"
+  },
+  "type": "module",
+  "files": [
+    "dist",
+    "src"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "npm run build && node --test \"test/*.test.mjs\""
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    "./components/*": "./src/components/*",
+    "./components.css": "./dist/components.css",
+    "./layers.css": "./dist/layers.css",
+    "./package.json": "./package.json"
+  },
+  "sideEffects": [
+    "*.css"
+  ]
+}

@@ -177,6 +177,8 @@ Every built-in string (button names, screen-reader text, the paginator summary) 
 - **Dates are ISO strings.** `tes-date-picker` and `tes-calendar` read and write `YYYY-MM-DD` strings, not `Date` objects: a calendar date has no time zone, the value serializes as is, and equality is `===`. Date math runs in UTC; names, the first day of the week and the typed format come from `LOCALE_ID` through `Intl`, with no date library.
 - **The app decides when an error shows.** `tes-form-field` takes the message, not a validation rule, so it works with any form library and any "after blur or submit" policy. The control registers with the field, which wires `for`/`aria-labelledby`, `aria-describedby` and `aria-invalid`.
 
+- **Component CSS is shared, framework-agnostic CSS.** Stylesheets live in [`@brunogutierre/tessera-styles`](packages/styles/README.md) and are written against classes, data and ARIA attributes, not Angular's `:host`. Each Angular component still loads its own stylesheet (`styleUrl` into the package, `ViewEncapsulation.None`), so apps keep per-component CSS and nothing changes for them, while a future React package can render the same markup with the same CSS. Every selector starts from a `tes-` class, so unencapsulated rules never reach app content; contract tests check it. Components move one family at a time, each with zero visual diff.
+
 ### Repository and releases
 
 - **npm workspaces, not Nx or Turborepo.** The repository is growing into a tokens package, a shared styles package and a React package next to the Angular library. They change together, so one pull request can update all of them and be gated on the same visual baselines. Workspaces link them with no extra tool; a build orchestrator only pays off with many more packages.
@@ -196,6 +198,7 @@ Every built-in string (button names, screen-reader text, the paginator summary) 
 
 ```
 packages/tokens/                  @brunogutierre/tessera-tokens: DTCG source and its build
+packages/styles/                  @brunogutierre/tessera-styles: framework-agnostic component CSS
 projects/brunogutierre/tessera/   the library (@brunogutierre/tessera)
   styles/                         tokens and themes, shipped as @brunogutierre/tessera/styles/*
   src/lib/<component>/            component, styles, spec and stories side by side
