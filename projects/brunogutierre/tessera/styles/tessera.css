@@ -12,4 +12,5 @@
 @import './themes/enterprise.css';
 @import './themes/fintech.css';
 @import './themes/care.css';
+@import './shared-base.css';
 @import './base.css';
