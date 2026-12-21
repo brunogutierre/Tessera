@@ -1,5 +1,5 @@
 @layer tessera.components {
-  :host {
+  .tes-alert {
     --_accent: var(--tes-color-info);
     --_accent-text: var(--tes-color-info-text);
     --_bg: var(--tes-color-info-subtle);
@@ -19,47 +19,49 @@
     line-height: var(--tes-leading-normal);
   }
 
-  :host([data-tone='success']) {
+  .tes-alert[data-tone='success'] {
     --_accent: var(--tes-color-success);
     --_accent-text: var(--tes-color-success-text);
     --_bg: var(--tes-color-success-subtle);
   }
 
-  :host([data-tone='warning']) {
+  .tes-alert[data-tone='warning'] {
     --_accent: var(--tes-color-warning);
     --_accent-text: var(--tes-color-warning-text);
     --_bg: var(--tes-color-warning-subtle);
   }
 
-  :host([data-tone='danger']) {
+  .tes-alert[data-tone='danger'] {
     --_accent: var(--tes-color-danger);
     --_accent-text: var(--tes-color-danger-text);
     --_bg: var(--tes-color-danger-subtle);
   }
 
-  .icon {
+  /* A nested component: the compound selector wins over the icon's own rules in any load order. */
+  .tes-alert__icon.tes-icon {
     color: var(--_accent-text);
     /* Align with the first line of text. */
     margin-block-start: calc((1lh - 1.25em) / 2);
   }
 
-  .content {
+  .tes-alert__content {
     min-inline-size: 0;
   }
 
-  .heading {
+  .tes-alert__heading {
     margin: 0 0 var(--tes-space-1);
     font-weight: var(--tes-weight-semibold);
   }
 
   /* Align the 24px dismiss button with the first line of text. */
-  .dismiss {
+  /* A nested component: the compound selector wins over the button's own rules in any load order. */
+  .tes-alert__dismiss.tes-button {
     margin-block: calc((1lh - var(--tes-control-height-sm)) / 2);
     color: var(--tes-color-text);
   }
 
   @media (forced-colors: active) {
-    :host {
+    .tes-alert {
       border-color: CanvasText;
     }
   }
