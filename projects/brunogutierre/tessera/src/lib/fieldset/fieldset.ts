@@ -5,6 +5,7 @@ import {
   computed,
   inject,
   input,
+  ViewEncapsulation,
 } from '@angular/core';
 import { uniqueId } from '../core/id';
 import { TesIcon } from '../icon/icon';
@@ -24,18 +25,19 @@ import { TesIcon } from '../icon/icon';
   selector: 'fieldset[tes-fieldset]',
   imports: [TesIcon],
   template: `
-    <legend class="legend" data-tes-part="legend">{{ legend() }}</legend>
+    <legend class="tes-fieldset__legend" data-tes-part="legend">{{ legend() }}</legend>
     @if (hint()) {
-      <p class="hint" data-tes-part="hint" [id]="hintId">{{ hint() }}</p>
+      <p class="tes-fieldset__hint" data-tes-part="hint" [id]="hintId">{{ hint() }}</p>
     }
-    <div class="options" data-tes-part="options"><ng-content /></div>
+    <div class="tes-fieldset__options" data-tes-part="options"><ng-content /></div>
     @if (error()) {
-      <p class="error" data-tes-part="error" [id]="errorId">
+      <p class="tes-fieldset__error" data-tes-part="error" [id]="errorId">
         <tes-icon name="circle-alert" />{{ error() }}
       </p>
     }
   `,
-  styleUrl: './fieldset.css',
+  styleUrl: '../../../../../../packages/styles/src/components/fieldset.css',
+  encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     class: 'tes-fieldset',

@@ -30,7 +30,7 @@ async function render() {
     fixture,
     host: fixture.componentInstance,
     el,
-    triggers: () => [...el.querySelectorAll<HTMLButtonElement>('.trigger')],
+    triggers: () => [...el.querySelectorAll<HTMLButtonElement>('[data-tes-part="trigger"]')],
     regions: () => [...el.querySelectorAll<HTMLElement>('[role="region"]')],
   };
 }
@@ -83,7 +83,9 @@ describe('TesAccordion', () => {
     class OneWay {}
     const fixture = TestBed.createComponent(OneWay);
     await fixture.whenStable();
-    const buttons = [...(fixture.nativeElement as HTMLElement).querySelectorAll('.trigger')];
+    const buttons = [
+      ...(fixture.nativeElement as HTMLElement).querySelectorAll('[data-tes-part="trigger"]'),
+    ];
     await userEvent.click(buttons[1]!);
     await fixture.whenStable();
     expect(buttons.map((b) => b.getAttribute('aria-expanded'))).toEqual(['false', 'true']);

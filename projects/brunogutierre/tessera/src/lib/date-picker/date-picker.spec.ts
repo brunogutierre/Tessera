@@ -52,7 +52,9 @@ describe('TesDatePicker', () => {
     expect(input.value).toBe('11/10/2026');
     expect(input.placeholder).toBe('mm/dd/yyyy');
     expect(input.labels?.[0]?.textContent).toContain('Due date');
-    expect(input.getAttribute('aria-describedby')).toBe(el.querySelector('.hint')!.id);
+    expect(input.getAttribute('aria-describedby')).toBe(
+      el.querySelector('[data-tes-part="hint"]')!.id,
+    );
     expect(input.required).toBe(true);
     expect(toggle.getAttribute('aria-label')).toBe('Choose date, November 10, 2026');
     expect(toggle.getAttribute('aria-haspopup')).toBe('dialog');

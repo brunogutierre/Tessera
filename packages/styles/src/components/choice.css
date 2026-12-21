@@ -1,5 +1,5 @@
 @layer tessera.components {
-  :host {
+  .tes-choice {
     display: inline-flex;
     align-items: center;
     gap: var(--tes-space-2);
@@ -11,7 +11,7 @@
   }
 
   /* Muted, not "disabled" text: the label stays readable (4.5:1). */
-  :host(:has(input:disabled)) {
+  .tes-choice:has(input:disabled) {
     color: var(--tes-color-text-muted);
     cursor: not-allowed;
   }

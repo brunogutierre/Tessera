@@ -1,9 +1,9 @@
 @layer tessera.components {
-  :host {
+  .tes-paginator {
     display: block;
   }
 
-  .bar {
+  .tes-paginator__bar {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -13,22 +13,23 @@
     font-size: var(--tes-text-sm);
   }
 
-  .size {
+  .tes-paginator__size {
     display: inline-flex;
     align-items: center;
     gap: var(--tes-space-2);
   }
 
-  .size-select {
+  /* A nested component: the compound selector wins over the select's own rules in any load order. */
+  .tes-paginator__size-select.tes-select {
     inline-size: 5rem;
   }
 
-  .range {
+  .tes-paginator__range {
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }
 
-  .buttons {
+  .tes-paginator__buttons {
     display: inline-flex;
     gap: var(--tes-space-1);
   }
