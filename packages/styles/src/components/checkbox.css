@@ -1,5 +1,5 @@
 @layer tessera.components {
-  :host {
+  .tes-checkbox {
     --_size: var(--tes-checkbox-size, 1.125rem);
     --_ring: calc(var(--tes-focus-ring-width) + var(--tes-focus-ring-offset));
 
@@ -19,7 +19,7 @@
       border-color var(--tes-duration-fast) var(--tes-easing-standard);
   }
 
-  :host(:hover:not(:disabled, :checked, :indeterminate)) {
+  .tes-checkbox:hover:not(:disabled, :checked, :indeterminate) {
     border-color: var(--tes-color-text-muted);
   }
 
@@ -27,8 +27,8 @@
    * Checked: fill the box and cut the mark out of it. The second mask layer is grown by the focus
    * ring width and not clipped, so the outline stays visible around a checked box.
    */
-  :host(:checked),
-  :host(:indeterminate) {
+  .tes-checkbox:checked,
+  .tes-checkbox:indeterminate {
     border-color: var(--tes-color-primary);
     background-color: var(--tes-color-primary);
     mask-image: var(--_mark), linear-gradient(#000 0 0);
@@ -42,44 +42,44 @@
     mask-composite: exclude;
   }
 
-  :host(:checked) {
+  .tes-checkbox:checked {
     --_mark: var(
       --tes-checkbox-mark,
       url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 6 9 17l-5-5' fill='none' stroke='%23000' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
     );
   }
 
-  :host(:indeterminate) {
+  .tes-checkbox:indeterminate {
     --_mark: var(
       --tes-checkbox-mark-indeterminate,
       url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12h12' fill='none' stroke='%23000' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E")
     );
   }
 
-  :host(:focus-visible) {
+  .tes-checkbox:focus-visible {
     outline: var(--tes-focus-ring-width) solid var(--tes-color-focus);
     outline-offset: var(--tes-focus-ring-offset);
   }
 
-  :host([aria-invalid='true']:not(:checked, :indeterminate)) {
+  .tes-checkbox[aria-invalid='true']:not(:checked, :indeterminate) {
     border-color: var(--tes-color-danger);
   }
 
-  :host(:disabled) {
+  .tes-checkbox:disabled {
     border-color: var(--tes-color-border);
     background-color: var(--tes-color-neutral-subtle);
     cursor: not-allowed;
   }
 
-  :host(:disabled:checked),
-  :host(:disabled:indeterminate) {
+  .tes-checkbox:disabled:checked,
+  .tes-checkbox:disabled:indeterminate {
     background-color: var(--tes-color-text-disabled);
     border-color: var(--tes-color-text-disabled);
   }
 
   /* System colors replace ours: the native control is already right. */
   @media (forced-colors: active) {
-    :host {
+    .tes-checkbox {
       appearance: auto;
       mask: none;
     }

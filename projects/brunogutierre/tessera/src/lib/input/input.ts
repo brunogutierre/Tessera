@@ -10,6 +10,7 @@ import {
   inject,
   input,
   signal,
+  ViewEncapsulation,
 } from '@angular/core';
 import { uniqueId } from '../core/id';
 import { TesFormField } from '../form-field/form-field';
@@ -32,7 +33,8 @@ export type TesInputSize = 'sm' | 'md' | 'lg';
 @Component({
   selector: 'input[tes-input], textarea[tes-input]',
   template: '',
-  styleUrl: './input.css',
+  styleUrl: '../../../../../../packages/styles/src/components/input.css',
+  encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     class: 'tes-input',

@@ -1,5 +1,5 @@
 @layer tessera.components {
-  :host {
+  .tes-input {
     --_height: var(--tes-control-height-md);
     --_border: var(--tes-color-border-strong);
 
@@ -19,18 +19,18 @@
     transition: border-color var(--tes-duration-fast) var(--tes-easing-standard);
   }
 
-  :host([data-size='sm']) {
+  .tes-input[data-size='sm'] {
     --_height: var(--tes-control-height-sm);
     font-size: var(--tes-text-sm);
   }
 
-  :host([data-size='lg']) {
+  .tes-input[data-size='lg'] {
     --_height: var(--tes-control-height-lg);
     font-size: var(--tes-text-lg);
   }
 
   /* Text areas grow with their content, from three lines up to twelve. */
-  :host(textarea) {
+  textarea.tes-input {
     padding-block: var(--tes-space-2);
     resize: vertical;
     field-sizing: content;
@@ -38,29 +38,29 @@
     max-block-size: calc(12lh + 2 * var(--tes-space-2));
   }
 
-  :host::placeholder {
+  .tes-input::placeholder {
     color: var(--tes-color-text-muted);
     opacity: 1;
   }
 
-  :host(:hover:not(:disabled, :read-only, :focus)) {
+  .tes-input:hover:not(:disabled, :read-only, :focus) {
     --_border: var(--tes-color-text-muted);
   }
 
-  :host(:focus-visible) {
+  .tes-input:focus-visible {
     outline: var(--tes-focus-ring-width) solid var(--tes-color-focus);
     outline-offset: var(--tes-focus-ring-offset);
   }
 
-  :host([aria-invalid='true']) {
+  .tes-input[aria-invalid='true'] {
     --_border: var(--tes-color-danger);
   }
 
-  :host(:read-only:not(:disabled)) {
+  .tes-input:read-only:not(:disabled) {
     background-color: var(--tes-color-surface-sunken);
   }
 
-  :host(:disabled) {
+  .tes-input:disabled {
     --_border: var(--tes-color-border);
     background-color: var(--tes-color-neutral-subtle);
     color: var(--tes-color-text-disabled);
@@ -68,7 +68,7 @@
   }
 
   @media (forced-colors: active) {
-    :host([aria-invalid='true']) {
+    .tes-input[aria-invalid='true'] {
       border-width: calc(var(--tes-border-width) * 2);
     }
   }
