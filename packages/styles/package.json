@@ -33,6 +33,7 @@
     "access": "public"
   },
   "exports": {
+    "./base.css": "./src/base.css",
     "./components/*": "./src/components/*",
     "./components.css": "./dist/components.css",
     "./layers.css": "./dist/layers.css",

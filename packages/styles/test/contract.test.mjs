@@ -85,3 +85,10 @@ test('the bundle holds every stylesheet after the layer order', () => {
   for (const file of files)
     assert.ok(bundle.includes(read(file).trim()), `${file} is in the bundle`);
 });
+
+test('base.css sits entirely in the tessera.base layer and names no framework', () => {
+  const css = code(readFileSync(join(root, 'src/base.css'), 'utf8')).trim();
+  assert.match(css, /^@layer tessera\.base \{[\s\S]*\}$/);
+  assert.equal(css.match(/@layer/g)?.length, 1, 'one layer block');
+  assert.doesNotMatch(css, /:host|::ng-deep|_ngcontent|_nghost|cdk-|\[tes[A-Z]/);
+});
