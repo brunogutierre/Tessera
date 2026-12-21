@@ -4,3 +4,6 @@ export { TesseraProvider, useLabels, type TesseraProviderProps } from './provide
 export type { Tone } from './types.js';
 
 export { Badge, type BadgeProps, type BadgeVariant } from './badge/badge.js';
+export { Icon, type IconProps } from './icon/icon.js';
+export { ICONS, type IconName } from './icon/icons.js';
+export { Spinner, type SpinnerProps, type SpinnerSize } from './spinner/spinner.js';
