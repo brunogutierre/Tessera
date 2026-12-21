@@ -15,6 +15,7 @@ export const HOST_TAGS: Record<string, string> = {
   'tes-icon': 'span',
   'tes-skeleton': 'span',
   'tes-spinner': 'span',
+  'tes-tag': 'span',
 };
 
 /** Attributes in the styling and accessibility contract. Anything else is framework detail. */

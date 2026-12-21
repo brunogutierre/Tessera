@@ -23,6 +23,11 @@ interface ContractCase {
   imports: Type<unknown>[];
   angular: string;
   react: ReactElement;
+  /**
+   * A known, documented server-render difference: this text in the Angular markup is replaced
+   * before comparing. Only for Angular behavior that needs the browser (see `reason`).
+   */
+  angularGap?: { replace: string; with: string; reason: string };
 }
 
 const CASES: Record<string, ContractCase> = {
@@ -91,9 +96,65 @@ const CASES: Record<string, ContractCase> = {
     angular: `<tes-skeleton shape="rect" width="50%" height="7rem" lines="4" />`,
     react: h(react.Skeleton, { shape: 'rect', width: '50%', height: '7rem', lines: 4 }),
   },
+  'button, defaults': {
+    imports: [ng.TesButton],
+    angular: `<button tes-button type="submit">Save</button>`,
+    react: h(react.Button, { type: 'submit' }, 'Save'),
+  },
+  'button, primary, large, disabled': {
+    imports: [ng.TesButton],
+    angular: `<button tes-button variant="primary" size="lg" disabled>Save</button>`,
+    react: h(react.Button, { variant: 'primary', size: 'lg', disabled: true }, 'Save'),
+  },
+  'button, loading': {
+    imports: [ng.TesButton],
+    angular: `<button tes-button variant="danger" loading>Delete</button>`,
+    react: h(react.Button, { variant: 'danger', loading: true }, 'Delete'),
+  },
+  'button, soft disabled': {
+    imports: [ng.TesButton],
+    angular: `<button tes-button softDisabled>Next</button>`,
+    react: h(react.Button, { softDisabled: true }, 'Next'),
+  },
+  'button, icon only': {
+    imports: [ng.TesButton, ng.TesIcon],
+    angular: `<button tes-button iconOnly size="sm" aria-label="Edit"><tes-icon name="pencil" /></button>`,
+    react: h(
+      react.Button,
+      { iconOnly: true, size: 'sm', 'aria-label': 'Edit' },
+      h(react.Icon, { name: 'pencil' }),
+    ),
+  },
+  'button link': {
+    imports: [ng.TesButton, ng.TesIcon],
+    angular: `<a tes-button variant="ghost" href="/help"><tes-icon name="info" />Help</a>`,
+    react: h(
+      react.ButtonLink,
+      { variant: 'ghost', href: '/help' },
+      h(react.Icon, { name: 'info' }),
+      'Help',
+    ),
+  },
+  tag: {
+    imports: [ng.TesTag],
+    angular: `<tes-tag>Invoices</tes-tag>`,
+    react: h(react.Tag, null, 'Invoices'),
+  },
+  'tag, removable and disabled': {
+    imports: [ng.TesTag],
+    // Bound, not static: Angular would also copy a static `disabled` onto the <tes-tag> host.
+    angular: `<tes-tag [removable]="true" [disabled]="true">Invoices</tes-tag>`,
+    react: h(react.Tag, { onRemove: () => undefined, disabled: true }, 'Invoices'),
+    angularGap: {
+      replace: 'aria-label="Remove "',
+      with: 'aria-label="Remove Invoices"',
+      reason: 'TesTag reads its projected text after render, which never runs on the server.',
+    },
+  },
 };
 
-async function renderAngular({ imports, angular }: ContractCase): Promise<string> {
+async function renderAngular(c: ContractCase): Promise<string> {
+  const { imports, angular } = c;
   @Component({ selector: 'tes-contract-root', imports, template: angular })
   class Root {}
   const html = await renderApplication(
@@ -114,7 +175,10 @@ async function renderAngular({ imports, angular }: ContractCase): Promise<string
       url: '/',
     },
   );
-  return angularMarkup(html);
+  const markup = angularMarkup(html);
+  if (!c.angularGap) return markup;
+  expect(markup, 'the gap is still there').toContain(c.angularGap.replace);
+  return markup.replace(c.angularGap.replace, c.angularGap.with);
 }
 
 function renderReact({ react: element }: ContractCase): string {
