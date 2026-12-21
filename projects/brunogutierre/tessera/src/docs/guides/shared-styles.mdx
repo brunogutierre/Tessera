@@ -14,11 +14,12 @@ npm install @brunogutierre/tessera-styles @brunogutierre/tessera-tokens
 
 ## Use it without Angular
 
-Import the layer order first, then the tokens and a theme, then the components you render:
+Import the layer order first, then the tokens and a theme, the base styles, then the components you render:
 
 ```css
 @import '@brunogutierre/tessera-styles/layers.css';
 @import '@brunogutierre/tessera-tokens/css/tokens.css';
+@import '@brunogutierre/tessera-styles/base.css';
 @import '@brunogutierre/tessera-styles/components/button.css';
 ```
 
@@ -32,16 +33,7 @@ Then write the markup the Angular component renders:
 </body>
 ```
 
-The Angular package also paints each theme scope with its text color, background and font (the `tessera.base` layer). Without Angular, give the page those styles yourself:
-
-```css
-[data-tes-theme] {
-  color: var(--tes-color-text);
-  background-color: var(--tes-color-bg);
-  font-family: var(--tes-font-sans);
-  line-height: var(--tes-leading-normal);
-}
-```
+`base.css` paints each theme scope with its text color, background and font, and provides `.tes-visually-hidden`.
 
 `components.css` holds every stylesheet in one file, for pages without a bundler. Behavior is not included: keyboard handling, focus management and ARIA state stay the renderer's job. The [Accessibility](?path=/docs/guides-accessibility--docs) guide lists what each component provides.
 
