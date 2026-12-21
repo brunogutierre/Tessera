@@ -1,5 +1,5 @@
 @layer tessera.components {
-  :host {
+  .tes-badge {
     --_bg: var(--tes-color-neutral-subtle);
     --_fg: var(--tes-color-text);
 
@@ -22,64 +22,64 @@
   }
 
   /* Subtle: tinted background, status text color. */
-  :host([data-tone='primary']) {
+  .tes-badge[data-tone='primary'] {
     --_bg: var(--tes-color-primary-subtle);
     --_fg: var(--tes-color-on-primary-subtle);
   }
 
-  :host([data-tone='success']) {
+  .tes-badge[data-tone='success'] {
     --_bg: var(--tes-color-success-subtle);
     --_fg: var(--tes-color-success-text);
   }
 
-  :host([data-tone='warning']) {
+  .tes-badge[data-tone='warning'] {
     --_bg: var(--tes-color-warning-subtle);
     --_fg: var(--tes-color-warning-text);
   }
 
-  :host([data-tone='danger']) {
+  .tes-badge[data-tone='danger'] {
     --_bg: var(--tes-color-danger-subtle);
     --_fg: var(--tes-color-danger-text);
   }
 
-  :host([data-tone='info']) {
+  .tes-badge[data-tone='info'] {
     --_bg: var(--tes-color-info-subtle);
     --_fg: var(--tes-color-info-text);
   }
 
   /* Solid: strong fill, "on" text color. */
-  :host([data-variant='solid']) {
+  .tes-badge[data-variant='solid'] {
     --_bg: var(--tes-color-text);
     --_fg: var(--tes-color-bg);
   }
 
-  :host([data-variant='solid'][data-tone='primary']) {
+  .tes-badge[data-variant='solid'][data-tone='primary'] {
     --_bg: var(--tes-color-primary);
     --_fg: var(--tes-color-on-primary);
   }
 
-  :host([data-variant='solid'][data-tone='success']) {
+  .tes-badge[data-variant='solid'][data-tone='success'] {
     --_bg: var(--tes-color-success);
     --_fg: var(--tes-color-on-success);
   }
 
-  :host([data-variant='solid'][data-tone='warning']) {
+  .tes-badge[data-variant='solid'][data-tone='warning'] {
     --_bg: var(--tes-color-warning);
     --_fg: var(--tes-color-on-warning);
   }
 
-  :host([data-variant='solid'][data-tone='danger']) {
+  .tes-badge[data-variant='solid'][data-tone='danger'] {
     --_bg: var(--tes-color-danger);
     --_fg: var(--tes-color-on-danger);
   }
 
-  :host([data-variant='solid'][data-tone='info']) {
+  .tes-badge[data-variant='solid'][data-tone='info'] {
     --_bg: var(--tes-color-info);
     --_fg: var(--tes-color-on-info);
   }
 
   @media (forced-colors: active) {
-    :host {
+    .tes-badge {
       border: 1px solid CanvasText;
     }
   }

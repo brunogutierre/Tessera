@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, ViewEncapsulation } from '@angular/core';
 
 export type TesTone = 'neutral' | 'primary' | 'success' | 'warning' | 'danger' | 'info';
 export type TesBadgeVariant = 'subtle' | 'solid';
@@ -17,7 +17,8 @@ export type TesBadgeVariant = 'subtle' | 'solid';
 @Component({
   selector: 'tes-badge',
   template: `<ng-content />`,
-  styleUrl: './badge.css',
+  styleUrl: '../../../../../../packages/styles/src/components/badge.css',
+  encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     class: 'tes-badge',

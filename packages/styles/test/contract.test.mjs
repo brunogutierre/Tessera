@@ -10,6 +10,18 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const source = join(root, 'src/components');
 const files = readdirSync(source).filter((file) => file.endsWith('.css'));
 const read = (file) => readFileSync(join(source, file), 'utf8');
+/** Splits at the characters `at` matches, outside parentheses: `:is(a, b)` stays whole. */
+const splitTop = (text, at) => {
+  const parts = [''];
+  let depth = 0;
+  for (const ch of text) {
+    if (ch === '(') depth++;
+    if (ch === ')') depth--;
+    if (depth === 0 && at.test(ch)) parts.push('');
+    else parts[parts.length - 1] += ch;
+  }
+  return parts.map((part) => part.trim()).filter(Boolean);
+};
 /** CSS without comments and strings, so their text never counts as selectors. */
 const code = (css) =>
   css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(["'])(?:\\.|(?!\1).)*\1/g, '""');
@@ -53,9 +65,9 @@ test('every selector starts from a tes- class, so nothing leaks into app content
           !prelude.startsWith('@') &&
           !/^(from|to|[\d.]+%)(\s*,\s*(from|to|[\d.]+%))*$/.test(prelude),
       )
-      .flatMap((list) => list.split(/,(?![^(]*\))/).map((selector) => selector.trim()));
+      .flatMap((list) => splitTop(list, /,/));
     for (const selector of selectors) {
-      const first = selector.split(/\s*[ >+~]\s*(?![^(]*\))/)[0] ?? '';
+      const first = splitTop(selector, /[\s>+~]/)[0] ?? '';
       assert.match(
         first,
         /\.tes-[a-z0-9-]+/,
