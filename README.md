@@ -201,6 +201,7 @@ Every built-in string (button names, screen-reader text, the paginator summary) 
 - **Every component renders on the server.** `npm run test:ssr` bootstraps each one with `@angular/platform-server` in Node and checks that no browser global is touched, the host class is in the HTML and the component's styles are inlined, so apps using Angular SSR or prerendering get styled HTML.
 - **Unit tests run in a real browser.** Components rely on the Popover API, focus, `:focus-visible`, `matchMedia` and the CSS cascade; jsdom fakes or lacks all of them. Coverage gate: 80% (currently about 98% of lines).
 - **Visual baselines are rendered in the official Playwright container,** locally with podman and in CI, because screenshots only compare reliably with the same browser build and fonts. The per-pixel tolerance is tight (0.02), so a subtle surface color change is caught. The suite holds 81 images: every component in Enterprise light and Fintech dark, open overlays, and the showcase pages in both modes.
+- **Bundle size budgets.** `npm run size` ([size-limit](https://github.com/ai/size-limit)) measures what an app pays for, minified and brotli-compressed, with the framework excluded: the whole Angular and React libraries, single components (a Button, a form field, the date picker) and the CSS. Angular is measured after the CLI's own linker and optimizer with `ngDevMode` off, as in `ng build`, so unused components drop out exactly as they do in an app. Limits sit about 10% above today's sizes and CI fails past them.
 - **Lint enforces the conventions.** It checks the `tes` selector prefix, OnPush and signals, so reviews can focus on behavior. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Repository layout
@@ -249,6 +250,7 @@ npm test
 | `npm run storybook:react`       | React Storybook at http://localhost:6007                                |
 | `npm run test:stories:react`    | Every React story with axe, in the same matrix                          |
 | `npm run test:contract`         | Angular and React render the same markup                                |
+| `npm run size`                  | Builds every package and checks the bundle size budgets                 |
 
 To accept an intended visual change: `npm run build-storybook && npm run test:visual:container -- --update-snapshots`.
 
