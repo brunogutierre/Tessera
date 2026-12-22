@@ -11,11 +11,11 @@
 
 ## Direction
 
-1. **One design language, more than one framework.** The Angular components stay first-class. A React package renders the same classes, parts and state attributes, so both frameworks share one set of tokens and one component stylesheet; a contract test keeps the markup equal. Simple and form components are native elements; interactive widgets (select, menu, tabs, dialog) will build on [React Aria Components](https://react-aria.adobe.com/).
+1. **One design language, more than one framework.** The Angular components stay first-class. A React package renders the same classes, parts and state attributes, so both frameworks share one set of tokens and one component stylesheet; a contract test keeps the markup equal. Simple and form components are native elements; interactive widgets (select, menu, tabs, dialog) build on [React Aria](https://react-aria.adobe.com/)'s hooks, which keep the Angular markup.
 2. **Tokens from a single standard source.** Tokens move to a package generated from [W3C DTCG 2025.10](https://www.designtokens.org/tr/2025.10/) JSON into CSS, SCSS, TypeScript, a Tailwind v4 preset and Figma Variables, so any stack can use the Tessera look.
 3. **Quality you can check.** WCAG 2.2 AA (with an EN 301 549 / European Accessibility Act note), server rendering, RTL, forced colors, bundle budgets and Lighthouse budgets are tested in CI and shown as public numbers.
 4. **Real products, not only stories.** A separate showcase repository hosts live demo products for fictional companies, built from the published packages exactly as a customer would use them.
-5. **Open core.** Every component, theme, token and package in this repository stays MIT, as does TesseraThemes and the open-source clinic portal in the showcase. A separate commercial **Tessera Pro** offers the source of the full demo products as page templates. Pro never holds back fixes or accessibility work from the open packages.
+5. **Open core.** Every component, theme, token and package in this repository stays MIT, as does TesseraThemes and the open-source demos in the showcase (the Northvale Bank lite demo and the clinic portal). A separate commercial **Tessera Pro** offers the source of the full demo products as page templates. Pro never holds back fixes or accessibility work from the open packages.
 
 ## Target architecture
 
@@ -27,7 +27,7 @@ Tessera (npm workspaces, lockstep versions)
   packages/react      @brunogutierre/tessera-react    React 19 components (native elements; React Aria for widgets)
 
 TesseraThemes        seasonal themes on the public hooks (work in both frameworks)
-TesseraShowcase      landing page, live demos and the open-source clinic portal
+TesseraShowcase      landing page, live demos (Northvale Bank lite, clinic portal)
 ```
 
 ## Phases
@@ -70,17 +70,23 @@ Each phase ends with something visible: a release, a demo or a page.
   - composed Angular and React Storybooks, `llms.txt`, StackBlitz starters (Angular, React, Tailwind with tokens only) built in CI.
 - Done in `tessera-react` 0.2.0 (released on its own with a `react-v` tag): Stat, Progress, Breadcrumbs and Accordion, pixel-identical to their Angular stories.
 
-### Phase 5: Showcase and the open-source clinic portal
+### Phase 5: React live demo
 
-- New `TesseraShowcase` repository: prerendered, zoneless, deployed to GitHub Pages with Lighthouse budgets
+- New public repository [`TesseraShowcase`](https://github.com/brunogutierre/TesseraShowcase), deployed to GitHub Pages
+- First content: **Northvale Bank lite**, an open-source (MIT) demo of a fictional digital bank: Fintech theme, React, built only from the published npm packages; screens for overview, transactions, transfer and settings
+- Tessera Pro later sells a fuller version of the bank (Phase 7)
+
+### Phase 6: Showcase and the open-source clinic portal
+
+- `TesseraShowcase` grows: prerendering, Lighthouse budgets and a landing page
 - An open-source patient portal (Care theme): sign-in, dashboard, appointment booking, records and messages; English and Canadian French, RTL toggle, Playwright and axe on every route, accessibility statement
 
-### Phase 6: Tessera Pro and the live demos
+### Phase 7: Tessera Pro and the live demos
 
-- Demo products for fictional companies: an admin console (Angular, Enterprise), a digital bank (React, Fintech) and a seasonal store (TesseraThemes)
+- Demo products for fictional companies: an admin console (Angular, Enterprise), the full digital bank (React, Fintech, growing from Northvale Bank lite) and a seasonal store (TesseraThemes)
 - All demos live on the showcase site, plus a pricing page
 
-### Phase 7: Parity and 1.0
+### Phase 8: Parity and 1.0
 
 - The remaining React components: Autocomplete, Calendar, Date picker, Listbox, Slider, Toolbar and Tree
 - `ng add @brunogutierre/tessera`
