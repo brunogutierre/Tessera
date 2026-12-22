@@ -12,9 +12,9 @@ React 19 components for the [Tessera](https://github.com/brunogutierre/Tessera) 
 | Actions  | Button, ButtonLink, Tag                                               |
 | Surfaces | Card, Alert                                                           |
 | Forms    | FormField, Input, Textarea, Checkbox, Radio, Switch, Choice, Fieldset |
-| Widgets  | Tabs, TabPanel, Tooltip, Dialog, Select, Menu                         |
+| Widgets  | Tabs, TabPanel, Tooltip, Dialog, Select, Menu, ToastStack, toaster    |
 
-More interactive widgets (Toast, Table) come next; see the [roadmap](../../ROADMAP.md).
+More interactive widgets (Table) come next; see the [roadmap](../../ROADMAP.md).
 
 ## Setup
 
@@ -89,7 +89,8 @@ The interactive widgets are built on [React Aria](https://react-spectrum.adobe.c
 - `Dialog` is a controlled component (`open`, `onOpenChange`, actions in `footer`) instead of the `TesDialog.open(Component)` service and `<tes-dialog>` layout. It draws its own page layer with `.tes-dialog-overlay` from `tessera-styles`, where the Angular CDK draws its overlay container.
 - `Select` takes `options`, `value` / `defaultValue` / `onChange` (a string, or an array with `multiple`) and `name` for native forms. Its trigger is a button and focus moves into the list while it is open (React Aria's select pattern); Angular's trigger is a `role="combobox"` that keeps focus and moves an active descendant. The invalid state is `data-invalid` on the trigger, since a button takes no `aria-invalid`; the field's error still describes it.
 - `Menu` takes `onAction(value)` instead of the `(selected)` output; items and separators are the same data (`MenuEntry`).
-- Tooltip, Dialog, Select's list and Menu's actions render in a portal at the end of `<body>` (React Aria), where Angular places its popovers next to the trigger. A theme or mode set on an inner element (`data-tes-theme`, `data-tes-mode`) does not reach them; set it on `<html>`.
+- Toasts: `toaster.show({ message, tone, action, duration })` (callable from anywhere) replaces the injected `TesToaster`, and `<ToastStack />` must be rendered once in the app; Angular creates its stack on the first toast. Each toast is a React Aria alert dialog with its message in a `role="alert"`, so every tone is announced assertively and toasts take focus (F6 reaches the region); Angular announces through the CDK `LiveAnnouncer`, politely except for `danger`, and renders a plain list.
+- Tooltip, Dialog, Select's list, Menu's actions and the toast stack render in a portal at the end of `<body>` (React Aria), where Angular places its popovers next to the trigger. A theme or mode set on an inner element (`data-tes-theme`, `data-tes-mode`) does not reach them; set it on `<html>`.
 - On the server, React renders the required asterisk and the Tag remove label; Angular only adds them after the first render in the browser. The contract test records both as known Angular gaps.
 
 ## How it is tested

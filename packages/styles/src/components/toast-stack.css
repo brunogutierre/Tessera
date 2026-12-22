@@ -3,6 +3,24 @@
     display: block;
   }
 
+  /*
+   * Page placement, for renderers that place the stack themselves (React shows it as a manual
+   * popover, in the top layer): resets the popover's user-agent box. Angular's CDK positions its
+   * own pane instead.
+   */
+  .tes-toast-stack[data-placement='page'] {
+    position: fixed;
+    inset: auto;
+    inset-block-end: 1rem;
+    inset-inline-end: 1rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    overflow: visible;
+  }
+
   .tes-toast-stack__list {
     display: flex;
     flex-direction: column;
@@ -33,6 +51,12 @@
     transition:
       opacity var(--tes-duration-normal) var(--tes-easing-emphasized),
       translate var(--tes-duration-normal) var(--tes-easing-emphasized);
+  }
+
+  /* Toasts that take focus (React Aria's alert dialogs) show the focus ring. */
+  .tes-toast-stack__toast:focus-visible {
+    outline: var(--tes-focus-ring-width) solid var(--tes-color-focus);
+    outline-offset: var(--tes-focus-ring-offset);
   }
 
   @starting-style {
