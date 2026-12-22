@@ -267,7 +267,7 @@ Versions follow SemVer and are listed in [CHANGELOG.md](projects/brunogutierre/t
 
 ## Roadmap
 
-Tessera is growing into a multi-framework design system: a framework-agnostic tokens package (W3C DTCG), shared component CSS, a React package (18 components so far, interactive widgets next on React Aria), and live demo products. See [ROADMAP.md](ROADMAP.md) for the phases and their status.
+Tessera is growing into a multi-framework design system: a framework-agnostic tokens package (W3C DTCG), shared component CSS, a React package (30 of the Angular components so far, the rest in the parity phase), and live demo products. See [ROADMAP.md](ROADMAP.md) for the phases and their status.
 
 ## License
 

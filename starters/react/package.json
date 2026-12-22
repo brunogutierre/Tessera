@@ -8,7 +8,7 @@
     "build": "tsc --noEmit && vite build"
   },
   "dependencies": {
-    "@brunogutierre/tessera-react": "^0.1.0",
+    "@brunogutierre/tessera-react": "^0.2.0",
     "@brunogutierre/tessera-styles": "^0.5.0",
     "@brunogutierre/tessera-tokens": "^0.5.0",
     "react": "^19.2.0",
