@@ -88,6 +88,7 @@ export default [
   react('FormField + Input', '{ FormField, Input }', '2.3 kB'),
   react('Tabs', '{ Tabs, TabPanel }', '23.5 kB'),
   react('Select', '{ Select }', '41.5 kB'),
+  react('Menu', '{ Menu }', '39.5 kB'),
   react('Tooltip', '{ Tooltip }', '15.5 kB'),
   react('Dialog', '{ Dialog }', '16.5 kB'),
   css('every component (components.css)', 'packages/styles/dist/components.css', '9.7 kB'),

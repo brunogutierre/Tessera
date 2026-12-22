@@ -49,3 +49,4 @@ export {
   type SelectProps,
   type SingleSelectProps,
 } from './select/select.js';
+export { Menu, type MenuEntry, type MenuItem, type MenuProps } from './menu/menu.js';

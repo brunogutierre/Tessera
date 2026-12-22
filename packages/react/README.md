@@ -12,9 +12,9 @@ React 19 components for the [Tessera](https://github.com/brunogutierre/Tessera) 
 | Actions  | Button, ButtonLink, Tag                                               |
 | Surfaces | Card, Alert                                                           |
 | Forms    | FormField, Input, Textarea, Checkbox, Radio, Switch, Choice, Fieldset |
-| Widgets  | Tabs, TabPanel, Tooltip, Dialog, Select                               |
+| Widgets  | Tabs, TabPanel, Tooltip, Dialog, Select, Menu                         |
 
-More interactive widgets (Menu, Toast, Table) come next; see the [roadmap](../../ROADMAP.md).
+More interactive widgets (Toast, Table) come next; see the [roadmap](../../ROADMAP.md).
 
 ## Setup
 
@@ -88,6 +88,8 @@ The interactive widgets are built on [React Aria](https://react-spectrum.adobe.c
 - `Tooltip` wraps its trigger (`<Tooltip text="…"><Button …/></Tooltip>`) instead of the `tesTooltip` attribute. The description is a hidden element next to the trigger; Angular's `AriaDescriber` keeps it in a container at the end of `<body>`.
 - `Dialog` is a controlled component (`open`, `onOpenChange`, actions in `footer`) instead of the `TesDialog.open(Component)` service and `<tes-dialog>` layout. It draws its own page layer with `.tes-dialog-overlay` from `tessera-styles`, where the Angular CDK draws its overlay container.
 - `Select` takes `options`, `value` / `defaultValue` / `onChange` (a string, or an array with `multiple`) and `name` for native forms. Its trigger is a button and focus moves into the list while it is open (React Aria's select pattern); Angular's trigger is a `role="combobox"` that keeps focus and moves an active descendant. The invalid state is `data-invalid` on the trigger, since a button takes no `aria-invalid`; the field's error still describes it.
+- `Menu` takes `onAction(value)` instead of the `(selected)` output; items and separators are the same data (`MenuEntry`).
+- Tooltip, Dialog, Select's list and Menu's actions render in a portal at the end of `<body>` (React Aria), where Angular places its popovers next to the trigger. A theme or mode set on an inner element (`data-tes-theme`, `data-tes-mode`) does not reach them; set it on `<html>`.
 - On the server, React renders the required asterisk and the Tag remove label; Angular only adds them after the first render in the browser. The contract test records both as known Angular gaps.
 
 ## How it is tested
