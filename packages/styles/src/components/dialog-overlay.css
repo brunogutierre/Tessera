@@ -1,0 +1,27 @@
+@layer tessera.components {
+  /*
+   * The page-level layer under a dialog: a backdrop that centers the dialog, or holds a drawer
+   * against the inline-end edge. For renderers that draw their own (React). The Angular CDK
+   * draws its overlay container and paints its backdrop with `.tes-dialog-backdrop` instead.
+   */
+  .tes-dialog-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--tes-color-backdrop);
+    transition: opacity var(--tes-duration-normal) var(--tes-easing-standard);
+  }
+
+  @starting-style {
+    .tes-dialog-overlay {
+      opacity: 0;
+    }
+  }
+
+  .tes-dialog-overlay[data-drawer] {
+    justify-content: flex-end;
+  }
+}
