@@ -11,6 +11,8 @@ const PICTURE =
 
 const meta = {
   title: 'Components/Avatar',
+  // Unique across the composed Storybooks: the Angular story of the same title has the plain id.
+  id: 'react-components-avatar',
   component: Avatar,
   argTypes: { size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] } },
   args: { name: 'Ana Souza', size: 'md', decorative: false },

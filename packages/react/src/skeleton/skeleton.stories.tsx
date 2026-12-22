@@ -4,6 +4,8 @@ import { Skeleton } from './skeleton.js';
 
 const meta = {
   title: 'Components/Skeleton',
+  // Unique across the composed Storybooks: the Angular story of the same title has the plain id.
+  id: 'react-components-skeleton',
   component: Skeleton,
   argTypes: { shape: { control: 'inline-radio', options: ['text', 'rect', 'circle'] } },
   args: { shape: 'text', lines: 3 },

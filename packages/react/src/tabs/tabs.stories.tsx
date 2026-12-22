@@ -18,6 +18,8 @@ function Stat({ label, value }: { label: string; value: string }) {
 
 const meta = {
   title: 'Components/Tabs',
+  // Unique across the composed Storybooks: the Angular story of the same title has the plain id.
+  id: 'react-components-tabs',
   component: Tabs,
   subcomponents: { TabPanel },
   render: () => (

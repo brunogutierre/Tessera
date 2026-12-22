@@ -14,6 +14,8 @@ const ACTIONS: MenuEntry[] = [
 
 const meta = {
   title: 'Components/Menu',
+  // Unique across the composed Storybooks: the Angular story of the same title has the plain id.
+  id: 'react-components-menu',
   component: Menu,
   argTypes: {
     variant: { control: 'select', options: ['primary', 'secondary', 'outline', 'ghost'] },

@@ -14,6 +14,8 @@ const SPECIALTIES: SelectOption[] = [
 
 const meta = {
   title: 'Components/Select',
+  // Unique across the composed Storybooks: the Angular story of the same title has the plain id.
+  id: 'react-components-select',
   component: Select,
   args: { options: SPECIALTIES, placeholder: 'Choose a specialty', disabled: false },
   render: (args) => (

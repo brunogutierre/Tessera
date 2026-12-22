@@ -6,6 +6,8 @@ import { ButtonLink } from './button-link.js';
 
 const meta = {
   title: 'Components/Button',
+  // Unique across the composed Storybooks: the Angular story of the same title has the plain id.
+  id: 'react-components-button',
   component: Button,
   argTypes: {
     variant: {

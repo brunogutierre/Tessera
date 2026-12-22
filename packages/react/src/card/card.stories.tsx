@@ -5,6 +5,8 @@ import { Card } from './card.js';
 
 const meta = {
   title: 'Components/Card',
+  // Unique across the composed Storybooks: the Angular story of the same title has the plain id.
+  id: 'react-components-card',
   component: Card,
   argTypes: { variant: { control: 'inline-radio', options: ['outlined', 'elevated', 'filled'] } },
   args: { variant: 'outlined' },

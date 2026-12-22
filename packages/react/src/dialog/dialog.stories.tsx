@@ -83,6 +83,8 @@ function Launcher() {
 
 const meta = {
   title: 'Components/Dialog',
+  // Unique across the composed Storybooks: the Angular story of the same title has the plain id.
+  id: 'react-components-dialog',
   component: Dialog,
   render: () => <Launcher />,
   args: { open: false, onOpenChange: () => undefined, heading: '' },

@@ -5,6 +5,8 @@ import { Switch } from './switch.js';
 
 const meta = {
   title: 'Components/Switch',
+  // Unique across the composed Storybooks: the Angular story of the same title has the plain id.
+  id: 'react-components-switch',
   component: Switch,
   render: () => (
     <div className="sb-stack">

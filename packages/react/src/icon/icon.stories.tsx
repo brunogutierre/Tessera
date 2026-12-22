@@ -8,6 +8,8 @@ const NAMES = Object.keys(ICONS) as IconName[];
 
 const meta = {
   title: 'Components/Icon',
+  // Unique across the composed Storybooks: the Angular story of the same title has the plain id.
+  id: 'react-components-icon',
   component: Icon,
   argTypes: { name: { control: 'select', options: NAMES } },
   args: { name: 'circle-check' },

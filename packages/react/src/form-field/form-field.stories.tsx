@@ -7,6 +7,8 @@ import { FormField } from './form-field.js';
 
 const meta = {
   title: 'Components/Form field',
+  // Unique across the composed Storybooks: the Angular story of the same title has the plain id.
+  id: 'react-components-form-field',
   component: FormField,
   subcomponents: { Input, Textarea: TextareaControl },
   args: {

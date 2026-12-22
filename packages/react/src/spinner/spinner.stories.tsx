@@ -3,6 +3,8 @@ import { Spinner } from './spinner.js';
 
 const meta = {
   title: 'Components/Spinner',
+  // Unique across the composed Storybooks: the Angular story of the same title has the plain id.
+  id: 'react-components-spinner',
   component: Spinner,
   argTypes: { size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] } },
   args: { size: 'md', decorative: false },

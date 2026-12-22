@@ -6,6 +6,8 @@ import { Checkbox } from './checkbox.js';
 
 const meta = {
   title: 'Components/Checkbox',
+  // Unique across the composed Storybooks: the Angular story of the same title has the plain id.
+  id: 'react-components-checkbox',
   component: Checkbox,
   subcomponents: { Choice, Fieldset },
   render: () => (
