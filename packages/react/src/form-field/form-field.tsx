@@ -9,6 +9,8 @@ import { useLabels } from '../provider.js';
 export interface FormFieldContextValue {
   /** The control's id, which the label's `for` points to. */
   id: string;
+  /** The label's id, for controls the label's `for` cannot name (such as Select). */
+  labelId: string;
   /** Hint and error ids, for the control's `aria-describedby`. */
   describedBy: string[];
   invalid: boolean;
@@ -71,6 +73,7 @@ export function FormField({
   const hasError = error != null && error !== '';
   const field: FormFieldContextValue = {
     id: ids.control,
+    labelId: ids.label,
     describedBy: [hasHint ? ids.hint : null, hasError ? ids.error : null].filter(
       (id): id is string => id !== null,
     ),

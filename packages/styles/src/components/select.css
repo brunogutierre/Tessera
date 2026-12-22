@@ -4,11 +4,13 @@
     min-inline-size: 0;
   }
 
-  /* The trigger looks like tes-input. */
+  /* The trigger looks like tes-input. It may be a button (React), so it resets the UA styles. */
   .tes-select__trigger {
     --_border: var(--tes-color-border-strong);
 
     display: flex;
+    inline-size: 100%;
+    margin: 0;
     align-items: center;
     gap: var(--tes-space-2);
     box-sizing: border-box;
@@ -18,8 +20,10 @@
     border-radius: var(--tes-input-radius, var(--tes-radius-md));
     background-color: var(--tes-color-surface);
     color: var(--tes-color-text);
+    font-family: inherit;
     font-size: var(--tes-text-md);
     line-height: var(--tes-leading-normal);
+    text-align: start;
     cursor: pointer;
     user-select: none;
   }
@@ -33,7 +37,8 @@
     outline-offset: var(--tes-focus-ring-offset);
   }
 
-  .tes-select__trigger[aria-invalid='true'] {
+  .tes-select__trigger[aria-invalid='true'],
+  .tes-select__trigger[data-invalid='true'] {
     --_border: var(--tes-color-danger);
   }
 

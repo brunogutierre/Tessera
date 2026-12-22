@@ -12,9 +12,9 @@ React 19 components for the [Tessera](https://github.com/brunogutierre/Tessera) 
 | Actions  | Button, ButtonLink, Tag                                               |
 | Surfaces | Card, Alert                                                           |
 | Forms    | FormField, Input, Textarea, Checkbox, Radio, Switch, Choice, Fieldset |
-| Widgets  | Tabs, TabPanel, Tooltip, Dialog                                       |
+| Widgets  | Tabs, TabPanel, Tooltip, Dialog, Select                               |
 
-More interactive widgets (Select, Menu, Toast, Table) come next; see the [roadmap](../../ROADMAP.md).
+More interactive widgets (Menu, Toast, Table) come next; see the [roadmap](../../ROADMAP.md).
 
 ## Setup
 
@@ -87,6 +87,7 @@ The interactive widgets are built on [React Aria](https://react-spectrum.adobe.c
 - `Tabs` builds its tabs from `TabPanel` children, like `tes-tabs`, and takes `selected` / `defaultSelected` / `onSelectedChange` instead of `[(selected)]`. Arrow keys skip a disabled tab (React Aria); in Angular it stays focusable.
 - `Tooltip` wraps its trigger (`<Tooltip text="…"><Button …/></Tooltip>`) instead of the `tesTooltip` attribute. The description is a hidden element next to the trigger; Angular's `AriaDescriber` keeps it in a container at the end of `<body>`.
 - `Dialog` is a controlled component (`open`, `onOpenChange`, actions in `footer`) instead of the `TesDialog.open(Component)` service and `<tes-dialog>` layout. It draws its own page layer with `.tes-dialog-overlay` from `tessera-styles`, where the Angular CDK draws its overlay container.
+- `Select` takes `options`, `value` / `defaultValue` / `onChange` (a string, or an array with `multiple`) and `name` for native forms. Its trigger is a button and focus moves into the list while it is open (React Aria's select pattern); Angular's trigger is a `role="combobox"` that keeps focus and moves an active descendant. The invalid state is `data-invalid` on the trigger, since a button takes no `aria-invalid`; the field's error still describes it.
 - On the server, React renders the required asterisk and the Tag remove label; Angular only adds them after the first render in the browser. The contract test records both as known Angular gaps.
 
 ## How it is tested
