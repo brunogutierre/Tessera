@@ -1,0 +1,5 @@
+@import 'tailwindcss';
+/* Maps Tessera's tokens to Tailwind's theme: bg-primary, text-muted, rounded-lg, h-control-md… */
+@import '@brunogutierre/tessera-tokens/tailwind/theme.css';
+/* The token values themselves: every theme, light and dark. */
+@import '@brunogutierre/tessera-tokens/css/tokens.css';

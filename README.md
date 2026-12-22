@@ -17,7 +17,7 @@
 
 **An accessible design system for modern Angular.** 35 components on `@angular/aria` and the Angular CDK, three professional themes (Enterprise, Fintech and Care) with light and dark modes, and an extension API that other packages already use to add their own themes.
 
-**[Live Storybook](https://brunogutierre.github.io/Tessera/)** (Angular and React) · **[npm](https://www.npmjs.com/package/@brunogutierre/tessera)** · **[Roadmap](ROADMAP.md)** · **[llms.txt](llms.txt)** · **[Seasonal themes (TesseraThemes)](https://github.com/brunogutierre/TesseraThemes)**
+**[Live Storybook](https://brunogutierre.github.io/Tessera/)** (Angular and React) · **[StackBlitz starters](starters/README.md)** · **[npm](https://www.npmjs.com/package/@brunogutierre/tessera)** · **[Roadmap](ROADMAP.md)** · **[llms.txt](llms.txt)** · **[Seasonal themes (TesseraThemes)](https://github.com/brunogutierre/TesseraThemes)**
 
 Start with the **Showcase** pages in Storybook: a purchase-order back office (Enterprise), a portfolio dashboard (Fintech) and an appointment booking form (Care), built only from Tessera components.
 
@@ -224,8 +224,10 @@ projects/brunogutierre/tessera/   the library (@brunogutierre/tessera)
 assets/brand/                     logo and favicon (SVG, text outlined)
 ssr/                              server-render smoke test for every component
 contract/                         cross-framework contract test (Angular and React markup)
+starters/                         StackBlitz starters: Angular, React, Tailwind CSS with tokens only
 visual/                           Playwright visual regression and its baselines
 scripts/test-stories.mjs          runs the story tests per theme and mode, RTL and forced colors
+scripts/check-starters.mjs        builds every starter against the packages packed from this commit
 .github/workflows/                ci.yml (checks), pages.yml (Storybook deploy), publish.yml (npm), scorecard.yml
 ```
 
@@ -251,6 +253,7 @@ npm test
 | `npm run format:check`          | Prettier check (`npm run format` fixes)                                 |
 | `npm run build`                 | Builds the library into `dist/`                                         |
 | `npm run check:package`         | Build, then publint, attw and `npm pack --dry-run`                      |
+| `npm run check:starters`        | Pack the packages and build every starter in `starters/` with them      |
 | `npm run storybook:react`       | React Storybook at http://localhost:6007                                |
 | `npm run test:stories:react`    | Every React story with axe, in the same matrix                          |
 | `npm run test:contract`         | Angular and React render the same markup                                |

@@ -1,0 +1,27 @@
+{
+  "name": "tessera-react-starter",
+  "private": true,
+  "description": "A React app with Tessera components: open it on StackBlitz or run it locally.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build"
+  },
+  "dependencies": {
+    "@brunogutierre/tessera-react": "^0.1.0",
+    "@brunogutierre/tessera-styles": "^0.5.0",
+    "@brunogutierre/tessera-tokens": "^0.5.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^6.0.0",
+    "typescript": "~6.0.2",
+    "vite": "^8.0.0"
+  },
+  "stackblitz": {
+    "startCommand": "npm run dev"
+  }
+}
