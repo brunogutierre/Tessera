@@ -91,6 +91,7 @@ export default [
   react('Menu', '{ Menu }', '39.5 kB'),
   react('Toast', '{ ToastStack, toaster }', '13.5 kB'),
   react('Table', '{ Table, sortRows }', '43 kB'),
+  react('Paginator', '{ Paginator }', '42.5 kB'),
   react('Tooltip', '{ Tooltip }', '15.5 kB'),
   react('Dialog', '{ Dialog }', '16.5 kB'),
   css('every component (components.css)', 'packages/styles/dist/components.css', '9.7 kB'),

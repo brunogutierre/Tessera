@@ -33,6 +33,8 @@ interface SelectBaseProps {
   /** The trigger's id. From the surrounding FormField, or generated, when omitted. */
   id?: string;
   className?: string;
+  /** Styling part name, when the select is part of another component. */
+  'data-tes-part'?: string;
   'aria-describedby'?: string;
   /** Called when focus leaves the select (not while its list is open), to mark a field touched. */
   onBlur?: () => void;
@@ -135,7 +137,7 @@ export function Select(props: SelectProps) {
   const describedBy = [props['aria-describedby'], ...(field?.describedBy ?? [])].filter(Boolean);
 
   return (
-    <div className={cx('tes-select', className)}>
+    <div className={cx('tes-select', className)} data-tes-part={props['data-tes-part']}>
       {name && <HiddenSelect {...hiddenSelectProps} />}
       <button
         {...buttonProps}
