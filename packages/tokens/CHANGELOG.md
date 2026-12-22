@@ -1,5 +1,9 @@
 # @brunogutierre/tessera-tokens
 
+## 0.5.0
+
+No changes in this release.
+
 ## 0.4.0
 
 No token changes. Released with the same version as `@brunogutierre/tessera` and `@brunogutierre/tessera-styles` 0.4.0, which it moves together with.

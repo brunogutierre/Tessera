@@ -4,6 +4,15 @@ All notable changes to `@brunogutierre/tessera` are documented here. The format 
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [0.5.0]
+
+Released with the first version of `@brunogutierre/tessera-react`, which shares Tessera's tokens and component stylesheets. Nothing changes in how Angular apps use Tessera or how its components look.
+
+### Changed
+
+- The shared stylesheets gained rules for renderers that draw their own overlays and focus (the React package): a dialog page layer (`.tes-dialog-overlay`), page placement for the toast stack, a select trigger that can be a `<button>`, and focus rings on focusable table cells and toasts. Angular's components never match them.
+- Built and tested with Angular 22.3 and TypeScript 6.0.
+
 ## [0.4.0] - 2026-12-21
 
 Component CSS moves to the new framework-agnostic package `@brunogutierre/tessera-styles`, released with the same version, so the same stylesheets can style other frameworks and plain HTML. Nothing changes in how apps use Tessera.
