@@ -10,6 +10,13 @@ name: Publish
 on:
   release:
     types: [published]
+  # Re-run a release by hand (for example after fixing a package's trusted publisher). Versions
+  # already on npm are skipped, so only the missing packages are published.
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to publish, for example v0.4.0
+        required: true
 
 # Read-only by default; the publish job adds the OIDC token npm Trusted Publishing needs.
 permissions:
@@ -22,13 +29,19 @@ jobs:
     permissions:
       contents: read
       id-token: write
+    env:
+      # Passed through the environment, never interpolated into scripts.
+      RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          ref: ${{ env.RELEASE_TAG }}
+          persist-credentials: false
       - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
         with:
           node-version: 24
           registry-url: https://registry.npmjs.org
-          cache: npm
+          # No dependency cache here: a poisoned cache entry could end up in a published package.
 
       - name: Install dependencies
         run: npm ci
@@ -36,21 +49,28 @@ jobs:
       - name: Install Chromium for browser tests
         run: npx playwright install --with-deps chromium-headless-shell
 
-      - name: Check that the tag matches the package version
+      - name: Check the tag and find the packages still to publish
         id: version
         run: |
           version=$(node -p "require('./projects/brunogutierre/tessera/package.json').version")
-          if [ "${GITHUB_REF_NAME}" != "v${version}" ]; then
-            echo "Tag ${GITHUB_REF_NAME} does not match package version v${version}." >&2
+          if [ "${RELEASE_TAG}" != "v${version}" ]; then
+            echo "Tag ${RELEASE_TAG} does not match package version v${version}." >&2
             exit 1
           fi
-          if npm view "@brunogutierre/tessera@${version}" version >/dev/null 2>&1; then
-            echo "Version ${version} is already on npm; skipping publish."
-            echo "skip=true" >> "$GITHUB_OUTPUT"
-          fi
+          # Each package is checked on its own, so a run that failed halfway can be repeated.
+          pending=false
+          for pkg in tessera tessera-tokens tessera-styles; do
+            if npm view "@brunogutierre/${pkg}@${version}" version >/dev/null 2>&1; then
+              echo "${pkg} ${version} is already on npm; skipping it."
+              echo "${pkg}=published" >> "$GITHUB_OUTPUT"
+            else
+              pending=true
+            fi
+          done
+          echo "pending=${pending}" >> "$GITHUB_OUTPUT"
 
       - name: Verify
-        if: steps.version.outputs.skip != 'true'
+        if: steps.version.outputs.pending == 'true'
         run: |
           npm run lint
           npm run test:coverage
@@ -60,27 +80,16 @@ jobs:
           npm run check:package
 
       - name: Publish with provenance
-        if: steps.version.outputs.skip != 'true'
+        if: steps.version.outputs.tessera != 'published'
         working-directory: dist/brunogutierre/tessera
         run: npm publish --provenance --access public
 
+      # The first version of a new package is published by hand (trusted publishing needs the
+      # package to exist); the check above skips it.
       - name: Publish the tokens with provenance
-        if: steps.version.outputs.skip != 'true'
-        run: |
-          # The first version of a new package is published by hand (trusted publishing needs the
-          # package to exist), so skip a version that is already on npm.
-          if npm view "@brunogutierre/tessera-tokens@${GITHUB_REF_NAME#v}" version >/dev/null 2>&1; then
-            echo "Tokens ${GITHUB_REF_NAME#v} are already on npm; skipping."
-          else
-            npm publish --provenance --access public -w @brunogutierre/tessera-tokens
-          fi
+        if: steps.version.outputs.tessera-tokens != 'published'
+        run: npm publish --provenance --access public -w @brunogutierre/tessera-tokens
 
       - name: Publish the styles with provenance
-        if: steps.version.outputs.skip != 'true'
-        run: |
-          # Like the tokens: the package's first version is published by hand.
-          if npm view "@brunogutierre/tessera-styles@${GITHUB_REF_NAME#v}" version >/dev/null 2>&1; then
-            echo "Styles ${GITHUB_REF_NAME#v} are already on npm; skipping."
-          else
-            npm publish --provenance --access public -w @brunogutierre/tessera-styles
-          fi
+        if: steps.version.outputs.tessera-styles != 'published'
+        run: npm publish --provenance --access public -w @brunogutierre/tessera-styles
