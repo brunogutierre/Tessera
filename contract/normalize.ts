@@ -19,11 +19,16 @@ export const HOST_TAGS: Record<string, string> = {
   'tes-skeleton': 'span',
   'tes-spinner': 'span',
   'tes-tag': 'span',
+  'tes-tab-panel': 'div',
+  'tes-tabs': 'div',
 };
 
-/** Attributes in the styling and accessibility contract. Anything else is framework detail. */
+/**
+ * Attributes in the styling and accessibility contract. Anything else is framework detail,
+ * including React Aria's bookkeeping (`data-key`, `data-collection`, `data-react-aria-*`).
+ */
 const KEEP =
-  /^(class|id|role|type|disabled|for|href|alt|tabindex|hidden|data-(?!ng).+|aria-.+|style)$/;
+  /^(class|id|role|type|disabled|for|href|alt|tabindex|hidden|data-(?!ng|key$|collection$|react-aria).+|aria-.+|style)$/;
 /** Attributes whose value names other elements by id. */
 const ID_REFS = new Set([
   'for',

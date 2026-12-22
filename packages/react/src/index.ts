@@ -39,3 +39,4 @@ export { Radio, type RadioProps } from './radio/radio.js';
 export { Switch, type SwitchProps } from './switch/switch.js';
 export { Choice, type ChoiceProps } from './choice/choice.js';
 export { Fieldset, type FieldsetProps } from './fieldset/fieldset.js';
+export { TabPanel, Tabs, type TabPanelProps, type TabsProps } from './tabs/tabs.js';

@@ -302,6 +302,30 @@ const CASES: Record<string, ContractCase> = {
       ),
     ),
   },
+  'tabs, second selected and one disabled': {
+    imports: [ng.TesTabs, ng.TesTabPanel],
+    angular: `<tes-tabs label="Patient record" selected="history">
+        <tes-tab-panel value="summary" label="Summary"><p>Next visit 12 Dec.</p></tes-tab-panel>
+        <tes-tab-panel value="history" label="History"><p>Annual check-up.</p></tes-tab-panel>
+        <tes-tab-panel value="billing" label="Billing" disabled><p>Billing team only.</p></tes-tab-panel>
+      </tes-tabs>`,
+    react: h(
+      react.Tabs,
+      { label: 'Patient record', selected: 'history' },
+      h(react.TabPanel, { value: 'summary', label: 'Summary' }, h('p', null, 'Next visit 12 Dec.')),
+      h(react.TabPanel, { value: 'history', label: 'History' }, h('p', null, 'Annual check-up.')),
+      h(
+        react.TabPanel,
+        { value: 'billing', label: 'Billing', disabled: true },
+        h('p', null, 'Billing team only.'),
+      ),
+    ),
+    angularGap: {
+      replace: 'class="tes-tab-panel" disabled id=',
+      with: 'class="tes-tab-panel" id=',
+      reason: 'the static disabled input stays on the Angular host element; it has no effect',
+    },
+  },
 };
 
 async function renderAngular(c: ContractCase): Promise<string> {
