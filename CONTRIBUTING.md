@@ -89,4 +89,6 @@ Then:
 ## Releases
 
 1. `npm run version-packages` applies the pending changesets: it bumps the versions and writes each package's `CHANGELOG.md`. Commit the result in a `chore(release)` pull request.
-2. After it is merged, publish a GitHub Release `vX.Y.Z`; `publish.yml` publishes to npm with provenance.
+2. After it is merged, publish a GitHub Release; `publish.yml` publishes to npm with provenance. The tag picks what is released:
+   - `vX.Y.Z` (the version of `@brunogutierre/tessera`) releases the library, tokens and styles, plus `tessera-react` when its version is not on npm yet.
+   - `react-vX.Y.Z` (the version of `@brunogutierre/tessera-react`) releases only the React components, when the other packages did not change.

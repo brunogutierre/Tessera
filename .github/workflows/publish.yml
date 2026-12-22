@@ -2,7 +2,9 @@ name: Publish
 
 # Publishes the library, its design tokens and its component styles to npm when a GitHub Release
 # is published.
-# Both packages share one version (Changesets fixed mode).
+# The library, tokens and styles share one version (Changesets fixed mode) and are released with
+# a `v<version>` tag. tessera-react has a version line of its own: a `react-v<version>` tag
+# releases only that package.
 # Uses npm Trusted Publishing (OIDC): no NPM_TOKEN secret, and every version gets a signed
 # provenance statement linking it to this workflow run. Configure the trusted publisher on
 # npmjs.com (package settings) with this repository and workflow file name.
@@ -15,7 +17,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: Release tag to publish, for example v0.4.0
+        description: Release tag to publish, for example v0.4.0 or react-v0.2.0
         required: true
 
 # Read-only by default; the publish job adds the OIDC token npm Trusted Publishing needs.
@@ -52,6 +54,28 @@ jobs:
       - name: Check the tag and find the packages still to publish
         id: version
         run: |
+          react=$(node -p "require('./packages/react/package.json').version")
+          # A react-v tag releases tessera-react alone: the other packages are marked as published
+          # so their verify and publish steps are skipped.
+          if [ "${RELEASE_TAG#react-v}" != "${RELEASE_TAG}" ]; then
+            if [ "${RELEASE_TAG}" != "react-v${react}" ]; then
+              echo "Tag ${RELEASE_TAG} does not match tessera-react version react-v${react}." >&2
+              exit 1
+            fi
+            echo "scope=react" >> "$GITHUB_OUTPUT"
+            for pkg in tessera tessera-tokens tessera-styles; do
+              echo "${pkg}=published" >> "$GITHUB_OUTPUT"
+            done
+            if npm view "@brunogutierre/tessera-react@${react}" version >/dev/null 2>&1; then
+              echo "tessera-react ${react} is already on npm; skipping it."
+              echo "tessera-react=published" >> "$GITHUB_OUTPUT"
+              echo "pending=false" >> "$GITHUB_OUTPUT"
+            else
+              echo "pending=true" >> "$GITHUB_OUTPUT"
+            fi
+            exit 0
+          fi
+          echo "scope=all" >> "$GITHUB_OUTPUT"
           version=$(node -p "require('./projects/brunogutierre/tessera/package.json').version")
           if [ "${RELEASE_TAG}" != "v${version}" ]; then
             echo "Tag ${RELEASE_TAG} does not match package version v${version}." >&2
@@ -68,7 +92,6 @@ jobs:
             fi
           done
           # tessera-react has a version line of its own (0.x while the others move in lockstep).
-          react=$(node -p "require('./packages/react/package.json').version")
           if npm view "@brunogutierre/tessera-react@${react}" version >/dev/null 2>&1; then
             echo "tessera-react ${react} is already on npm; skipping it."
             echo "tessera-react=published" >> "$GITHUB_OUTPUT"
@@ -78,7 +101,7 @@ jobs:
           echo "pending=${pending}" >> "$GITHUB_OUTPUT"
 
       - name: Verify
-        if: steps.version.outputs.pending == 'true'
+        if: steps.version.outputs.pending == 'true' && steps.version.outputs.scope == 'all'
         run: |
           npm run lint
           npm run test:coverage
@@ -86,6 +109,14 @@ jobs:
           npm run check:tokens
           npm run test:styles
           npm run check:package
+          npm run typecheck -w @brunogutierre/tessera-react
+          npm run check:package -w @brunogutierre/tessera-react
+          npm run test:contract
+
+      - name: Verify the React components
+        if: steps.version.outputs.pending == 'true' && steps.version.outputs.scope == 'react'
+        run: |
+          npm run lint:react
           npm run typecheck -w @brunogutierre/tessera-react
           npm run check:package -w @brunogutierre/tessera-react
           npm run test:contract
