@@ -36,6 +36,8 @@ jobs:
         run: |
           npm run build-storybook:react
           cp -r dist/storybook-react storybook-static/react
+      # An index of the docs for language models (llmstxt.org), at the site root.
+      - run: cp llms.txt storybook-static/llms.txt
       # The README coverage badge reads this file through shields.io's endpoint badge.
       - name: Coverage badge
         run: |
