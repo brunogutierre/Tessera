@@ -42,6 +42,8 @@ function Launcher() {
 
 const meta = {
   title: 'Components/Toast',
+  // Unique across the composed Storybooks: the Angular story of the same title has the plain id.
+  id: 'react-components-toast',
   component: ToastStack,
   render: () => <Launcher />,
   parameters: {

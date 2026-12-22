@@ -17,7 +17,7 @@
 
 **An accessible design system for modern Angular.** 35 components on `@angular/aria` and the Angular CDK, three professional themes (Enterprise, Fintech and Care) with light and dark modes, and an extension API that other packages already use to add their own themes.
 
-**[Live Storybook](https://brunogutierre.github.io/Tessera/)** · **[npm](https://www.npmjs.com/package/@brunogutierre/tessera)** · **[Roadmap](ROADMAP.md)** · **[Seasonal themes (TesseraThemes)](https://github.com/brunogutierre/TesseraThemes)**
+**[Live Storybook](https://brunogutierre.github.io/Tessera/)** (Angular and React) · **[npm](https://www.npmjs.com/package/@brunogutierre/tessera)** · **[Roadmap](ROADMAP.md)** · **[Seasonal themes (TesseraThemes)](https://github.com/brunogutierre/TesseraThemes)**
 
 Start with the **Showcase** pages in Storybook: a purchase-order back office (Enterprise), a portfolio dashboard (Fintech) and an appointment booking form (Care), built only from Tessera components.
 
@@ -191,9 +191,10 @@ Every built-in string (button names, screen-reader text, the paginator summary) 
 ### React
 
 - **Same markup, same CSS.** [`tessera-react`](packages/react/README.md) components render the classes, parts and data and ARIA attributes of their Angular counterparts. A contract test (`npm run test:contract`) server-renders each case with both frameworks, reduces the HTML to what the stylesheet and assistive technology read, and fails on any difference; the React side is tested from its built `dist`.
-- **Native elements first.** Buttons, inputs, checkboxes and radios are the real elements, so controlled and uncontrolled state, form actions and form libraries work as in plain React. Interactive widgets will use React Aria Components.
+- **Native elements first.** Buttons, inputs, checkboxes and radios are the real elements, so controlled and uncontrolled state, form actions and form libraries work as in plain React. Interactive widgets (Tabs, Tooltip, Dialog, Select, Menu, Toast, Table, Paginator) use React Aria's hooks, not React Aria Components, so they keep the Angular markup.
 - **A `tsc` build, not a bundler.** One module per source file keeps `'use client'` on the components that need it, so the rest can render as React Server Components.
-- **The same stories, as tests.** A second Storybook runs every React story with axe in the same theme, mode, RTL and forced-colors matrix. Story ids match the Angular ones, and the two Storybooks render pixel-identical screenshots.
+- **The same stories, as tests.** A second Storybook runs every React story with axe in the same theme, mode, RTL and forced-colors matrix. The stories match the Angular ones by name and render the same screenshots.
+- **One Storybook site, both frameworks.** The published Storybook composes the React one under a "React" section (Storybook refs; built into `react/` by `pages.yml`). React story ids carry a `react-` prefix: with the Angular ids, the composed site mixed the two stories' controls.
 
 ### Documentation and tests
 

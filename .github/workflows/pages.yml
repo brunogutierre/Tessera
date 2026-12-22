@@ -31,6 +31,11 @@ jobs:
       - run: npm ci
       # Storybook emits relative asset paths, so the same build works under /Tessera/.
       - run: npm run build-storybook
+      # The React Storybook goes in react/, where the Angular one composes it (refs in .storybook/main.ts).
+      - name: Build the React Storybook
+        run: |
+          npm run build-storybook:react
+          cp -r dist/storybook-react storybook-static/react
       # The README coverage badge reads this file through shields.io's endpoint badge.
       - name: Coverage badge
         run: |

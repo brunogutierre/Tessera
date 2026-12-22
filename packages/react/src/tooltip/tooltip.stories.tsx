@@ -6,6 +6,8 @@ import { Tooltip } from './tooltip.js';
 
 const meta = {
   title: 'Components/Tooltip',
+  // Unique across the composed Storybooks: the Angular story of the same title has the plain id.
+  id: 'react-components-tooltip',
   component: Tooltip,
   render: () => (
     <div className="sb-row" style={{ padding: '3rem 4rem' }}>

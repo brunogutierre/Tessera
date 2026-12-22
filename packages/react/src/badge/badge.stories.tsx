@@ -5,6 +5,8 @@ const TONES = ['neutral', 'primary', 'success', 'warning', 'danger', 'info'] as 
 
 const meta = {
   title: 'Components/Badge',
+  // Unique across the composed Storybooks: the Angular story of the same title has the plain id.
+  id: 'react-components-badge',
   component: Badge,
   argTypes: {
     tone: { control: 'select', options: TONES },

@@ -4,6 +4,8 @@ import { Alert } from './alert.js';
 
 const meta = {
   title: 'Components/Alert',
+  // Unique across the composed Storybooks: the Angular story of the same title has the plain id.
+  id: 'react-components-alert',
   component: Alert,
   argTypes: {
     tone: { control: 'inline-radio', options: ['info', 'success', 'warning', 'danger'] },
