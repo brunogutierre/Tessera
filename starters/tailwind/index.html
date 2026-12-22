@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en" data-tes-theme="fintech" data-tes-mode="system">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tessera · Tailwind starter</title>
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body class="m-0 bg-bg font-sans text-text">
+    <main class="mx-auto my-tes-8 grid max-w-xl gap-tes-5 px-tes-4">
+      <h1 class="text-xl font-semibold">Portfolio</h1>
+
+      <div class="flex flex-wrap gap-tes-3">
+        <label class="grid flex-1 gap-tes-1 text-sm font-medium">
+          Theme
+          <select
+            data-attribute="data-tes-theme"
+            class="h-control-md rounded-md border border-border-strong bg-surface px-tes-2 text-md"
+          >
+            <option value="enterprise">Enterprise</option>
+            <option value="fintech">Fintech</option>
+            <option value="care">Care</option>
+          </select>
+        </label>
+        <label class="grid flex-1 gap-tes-1 text-sm font-medium">
+          Mode
+          <select
+            data-attribute="data-tes-mode"
+            class="h-control-md rounded-md border border-border-strong bg-surface px-tes-2 text-md"
+          >
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+            <option value="system">System</option>
+          </select>
+        </label>
+      </div>
+
+      <section
+        class="grid gap-tes-4 rounded-lg border border-border bg-surface-raised p-tes-5 shadow-sm"
+      >
+        <div class="flex items-baseline justify-between">
+          <h2 class="m-0 text-md font-medium text-text-muted">Balance</h2>
+          <span
+            class="rounded-full bg-success-subtle px-tes-2 text-xs font-medium text-success-text"
+          >
+            +2.4% this month
+          </span>
+        </div>
+        <p class="m-0 text-xl font-semibold tabular-nums">$48,210.50</p>
+        <div class="flex gap-tes-2">
+          <button
+            class="h-control-md cursor-pointer rounded-md border-0 bg-primary px-tes-5 font-medium text-on-primary hover:bg-primary-hover"
+          >
+            Trade
+          </button>
+          <button
+            class="h-control-md cursor-pointer rounded-md border border-border-strong bg-transparent px-tes-5 font-medium text-text hover:bg-hover"
+          >
+            Transfer
+          </button>
+        </div>
+      </section>
+
+      <p class="m-0 text-sm text-text-muted">
+        No <code>dark:</code> variants: every utility reads a Tessera variable, so changing the
+        theme or mode restyles the page.
+      </p>
+    </main>
+  </body>
+</html>
