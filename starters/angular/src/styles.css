@@ -1,0 +1,33 @@
+/* App styles. Tessera's CSS is in cascade layers, so these always win. */
+body {
+  margin: 0;
+  font-family: var(--tes-font-sans);
+}
+
+main {
+  display: grid;
+  gap: var(--tes-space-5);
+  max-inline-size: 36rem;
+  margin: var(--tes-space-8) auto;
+  padding-inline: var(--tes-space-4);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--tes-space-3);
+}
+
+.toolbar > * {
+  flex: 1 1 10rem;
+}
+
+form {
+  display: grid;
+  gap: var(--tes-space-4);
+  justify-items: start;
+}
+
+form > tes-form-field {
+  justify-self: stretch;
+}
