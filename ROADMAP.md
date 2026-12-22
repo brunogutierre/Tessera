@@ -68,6 +68,7 @@ Each phase ends with something visible: a release, a demo or a page.
   - 18 components, all pixel-identical to their Angular stories: Badge, Icon, Spinner, Avatar, Skeleton, Button, ButtonLink, Tag, Card, Alert, FormField, Input, Textarea, Checkbox, Radio, Switch, Choice, Fieldset;
   - interactive widgets on React Aria's hooks (the hooks keep the Angular markup, which React Aria Components would replace): Tabs, Tooltip, Dialog, Select, Menu, Toast, Table (a grid with keyboard navigation) and Paginator;
   - composed Angular and React Storybooks, `llms.txt`, StackBlitz starters (Angular, React, Tailwind with tokens only) built in CI.
+- Done in `tessera-react` 0.2.0 (released on its own with a `react-v` tag): Stat, Progress, Breadcrumbs and Accordion, pixel-identical to their Angular stories.
 
 ### Phase 5: Showcase and the open-source clinic portal
 
@@ -81,7 +82,7 @@ Each phase ends with something visible: a release, a demo or a page.
 
 ### Phase 7: Parity and 1.0
 
-- The remaining React components
+- The remaining React components: Autocomplete, Calendar, Date picker, Listbox, Slider, Toolbar and Tree
 - `ng add @brunogutierre/tessera`
 - Per-component WCAG 2.2 mapping and keyboard maps
 - 1.0.0 for all packages: API freeze and a deprecation policy

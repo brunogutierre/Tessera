@@ -1,5 +1,11 @@
 # @brunogutierre/tessera-react
 
+## 0.2.0
+
+### Minor Changes
+
+- Add `Stat`, `Progress`, `Breadcrumbs`, `Accordion` and `AccordionItem`, with the same markup as their Angular counterparts. `Stat` and `Progress` format their percentages for the `TesseraProvider` locale; `Accordion` supports controlled and uncontrolled items, single or `multiple` expansion and arrow-key navigation between headers.
+
 ## 0.1.0
 
 ### Minor Changes

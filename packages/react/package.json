@@ -1,6 +1,6 @@
 {
   "name": "@brunogutierre/tessera-react",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "React 19 components for the Tessera design system: the same markup, CSS and design tokens as the Angular components.",
   "keywords": [
     "react",
