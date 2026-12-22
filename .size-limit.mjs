@@ -96,6 +96,8 @@ export default [
   react('Dialog', '{ Dialog }', '16.5 kB'),
   react('Stat', '{ Stat }', '3.2 kB'),
   react('Progress', '{ Progress }', '1.6 kB'),
+  react('Breadcrumbs', '{ Breadcrumbs }', '550 B'),
+  react('Accordion', '{ Accordion, AccordionItem }', '2.3 kB'),
   css('every component (components.css)', 'packages/styles/dist/components.css', '9.7 kB'),
   css(
     'tokens, one theme',

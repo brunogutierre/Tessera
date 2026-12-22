@@ -61,3 +61,10 @@ export {
   type ProgressSize,
   type ProgressTone,
 } from './progress/progress.js';
+export { Breadcrumbs, type BreadcrumbsProps } from './breadcrumbs/breadcrumbs.js';
+export {
+  Accordion,
+  AccordionItem,
+  type AccordionItemProps,
+  type AccordionProps,
+} from './accordion/accordion.js';

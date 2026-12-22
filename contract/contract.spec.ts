@@ -389,6 +389,50 @@ const CASES: Record<string, ContractCase> = {
     angular: `<tes-progress aria-label="Quota" [value]="5" />`,
     react: h(react.Progress, { 'aria-label': 'Quota', value: 5 }),
   },
+  breadcrumbs: {
+    imports: [ng.TesBreadcrumbs],
+    angular: `<tes-breadcrumbs><li><a href="/">Home</a></li><li aria-current="page">Invoices</li></tes-breadcrumbs>`,
+    react: h(
+      react.Breadcrumbs,
+      null,
+      h('li', null, h('a', { href: '/' }, 'Home')),
+      h('li', { 'aria-current': 'page' }, 'Invoices'),
+    ),
+  },
+  'accordion, collapsed, a level and a disabled item': {
+    imports: [ng.TesAccordion, ng.TesAccordionItem],
+    angular: `<tes-accordion multiple>
+      <tes-accordion-item heading="Fees">Flat.</tes-accordion-item>
+      <tes-accordion-item heading="Settlement" [level]="4">Same day.</tes-accordion-item>
+      <tes-accordion-item heading="Manager" [disabled]="true">Enterprise.</tes-accordion-item>
+    </tes-accordion>`,
+    react: h(
+      react.Accordion,
+      { multiple: true },
+      h(react.AccordionItem, { heading: 'Fees' }, 'Flat.'),
+      h(react.AccordionItem, { heading: 'Settlement', level: 4 }, 'Same day.'),
+      h(react.AccordionItem, { heading: 'Manager', disabled: true }, 'Enterprise.'),
+    ),
+  },
+  'accordion, expanded': {
+    imports: [ng.TesAccordion, ng.TesAccordionItem],
+    angular: `<tes-accordion><tes-accordion-item heading="Fees" [expanded]="true">Flat.</tes-accordion-item></tes-accordion>`,
+    react: h(
+      react.Accordion,
+      null,
+      h(react.AccordionItem, { heading: 'Fees', defaultExpanded: true }, 'Flat.'),
+    ),
+    angularGap: {
+      replace: 'id="id-1" role="region">',
+      with: [
+        'id="id-1" role="region">',
+        '      <div class="tes-accordion-item__content" data-tes-part="content">',
+        '        "Flat."',
+      ].join('\n'),
+      reason:
+        '@angular/aria renders the content of an expanded panel (ngAccordionContent) only in the browser',
+    },
+  },
   'menu, closed with an icon': {
     imports: [ng.TesMenu],
     angular: `<tes-menu label="Actions" icon="download" [items]="[]" />`,
