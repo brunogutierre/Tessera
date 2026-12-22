@@ -12,9 +12,9 @@ React 19 components for the [Tessera](https://github.com/brunogutierre/Tessera) 
 | Actions  | Button, ButtonLink, Tag                                               |
 | Surfaces | Card, Alert                                                           |
 | Forms    | FormField, Input, Textarea, Checkbox, Radio, Switch, Choice, Fieldset |
-| Widgets  | Tabs, TabPanel, Tooltip                                               |
+| Widgets  | Tabs, TabPanel, Tooltip, Dialog                                       |
 
-More interactive widgets (Select, Menu, Dialog, Toast, Table) come next; see the [roadmap](../../ROADMAP.md).
+More interactive widgets (Select, Menu, Toast, Table) come next; see the [roadmap](../../ROADMAP.md).
 
 ## Setup
 
@@ -86,6 +86,7 @@ The interactive widgets are built on [React Aria](https://react-spectrum.adobe.c
 - `Tag` shows its remove button when it has `onRemove`. Its accessible name comes from the text of the children, or from `removeLabel` when they hold no text.
 - `Tabs` builds its tabs from `TabPanel` children, like `tes-tabs`, and takes `selected` / `defaultSelected` / `onSelectedChange` instead of `[(selected)]`. Arrow keys skip a disabled tab (React Aria); in Angular it stays focusable.
 - `Tooltip` wraps its trigger (`<Tooltip text="…"><Button …/></Tooltip>`) instead of the `tesTooltip` attribute. The description is a hidden element next to the trigger; Angular's `AriaDescriber` keeps it in a container at the end of `<body>`.
+- `Dialog` is a controlled component (`open`, `onOpenChange`, actions in `footer`) instead of the `TesDialog.open(Component)` service and `<tes-dialog>` layout. It draws its own page layer with `.tes-dialog-overlay` from `tessera-styles`, where the Angular CDK draws its overlay container.
 - On the server, React renders the required asterisk and the Tag remove label; Angular only adds them after the first render in the browser. The contract test records both as known Angular gaps.
 
 ## How it is tested

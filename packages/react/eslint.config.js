@@ -20,6 +20,8 @@ export default defineConfig([
     rules: {
       // Destructuring a prop out to leave it off the DOM element is intended.
       '@typescript-eslint/no-unused-vars': ['error', { ignoreRestSiblings: true }],
+      // DOM autofocus stays banned; React Aria's FocusScope autoFocus moves focus into a modal.
+      'jsx-a11y-x/no-autofocus': ['error', { ignoreNonDOM: true }],
     },
   },
 ]);
