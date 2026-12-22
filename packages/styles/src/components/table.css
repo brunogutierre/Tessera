@@ -59,6 +59,12 @@
     box-shadow: inset 3px 0 0 var(--tes-color-primary);
   }
 
+  /* Grid navigation (the React Table): the focused row, cell or header shows the ring inside it. */
+  .tes-table :is(tr, th, td):focus-visible {
+    outline: var(--tes-focus-ring-width) solid var(--tes-color-focus);
+    outline-offset: calc(-1 * var(--tes-focus-ring-width));
+  }
+
   .tes-table [data-type='number'] {
     text-align: end;
     font-variant-numeric: tabular-nums;
