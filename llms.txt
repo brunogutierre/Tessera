@@ -1,0 +1,45 @@
+# Tessera
+
+> Tessera is an accessible design system (WCAG 2.2 AA) for Angular and React, with three themes (Enterprise, Fintech, Care), each in light and dark modes. One set of design tokens and one framework-agnostic stylesheet are shared by both component packages, so the same component renders the same markup and looks the same in either framework.
+
+Facts that are easy to get wrong:
+
+- npm packages, all under the `@brunogutierre` scope: `tessera` (Angular components), `tessera-react` (React components), `tessera-styles` (component CSS, shared), `tessera-tokens` (design tokens: CSS, SCSS, TypeScript, Tailwind CSS v4, Figma JSON), `tessera-themes` (seasonal themes, separate repository).
+- Themes and modes are HTML attributes on any element, usually `<html>`: `data-tes-theme="enterprise|fintech|care"` and `data-tes-mode="light|dark|system"`. Changing them restyles the page; there are no `dark:` classes.
+- All CSS lives in cascade layers (`tessera.*`), so unlayered app CSS always wins without `!important`.
+- Angular: `npm install @brunogutierre/tessera @angular/cdk @angular/aria`; add `node_modules/@brunogutierre/tessera/styles/tessera.css` to the `styles` in `angular.json`; optional `provideTessera({ theme, mode, labels })`. Components are standalone and prefixed `Tes` / `tes-` (`TesButton` is `button[tes-button]`, `TesSelect` is `<tes-select>`). Form controls work with Signal Forms (`[formField]`), Reactive Forms and `ngModel`.
+- React: `npm install @brunogutierre/tessera-react @brunogutierre/tessera-styles @brunogutierre/tessera-tokens`, then import, in this order: `tessera-styles/layers.css`, `tessera-tokens/css/tokens.css`, `tessera-styles/base.css`, `tessera-styles/components.css`. Components do not import CSS themselves. Names drop the prefix (`<Button variant="primary">`, `<Select>`); Angular outputs become callbacks (`(removed)` is `onRemove`).
+- React form controls are native elements (`<Input>`, `<Checkbox>`): `value` / `onChange`, `defaultValue` and form libraries work as on plain inputs. Put `label`, `hint`, `error` and `required` on `<FormField>`; it wires `id`, `for`, `aria-describedby` and `aria-invalid` to the control inside.
+- React interactive widgets (Tabs, Tooltip, Dialog, Select, Menu, Toast, Table, Paginator) use React Aria hooks. Right-to-left apps pass the locale, which sets the keyboard direction: `<TesseraProvider locale="ar-EG">`.
+- React toasts: render `<ToastStack />` once, then call `toaster.show({ message, tone, action, duration })` from anywhere. Angular: `inject(TesToaster).show(...)`.
+- React `Dialog` is controlled (`open`, `onOpenChange`, `heading`, `footer`); Angular opens a component with the `TesDialog` service.
+- React `Table` takes data (`columns`, `rows`, `rowKey`, `caption`) and is a keyboard grid; Angular's `table[tes-table]` styles a native table the app writes, with `th[tes-sort-header]`. Both sort with `{ active, direction: 'asc' | 'desc' }` and `sortRows` / `tesSortRows`.
+- Built-in strings (close, dismiss, page labels, tone names) are translatable: `provideTessera({ labels })` in Angular, `<TesseraProvider labels={...}>` in React.
+- Tailwind CSS v4 without the components: `@import '@brunogutierre/tessera-tokens/tailwind/theme.css'` after `@import 'tailwindcss'`; utilities such as `bg-primary`, `text-on-primary`, `rounded-md`, `h-control-md` and `px-tes-6` follow the theme and mode.
+
+## Packages
+
+- [Angular package](https://raw.githubusercontent.com/brunogutierre/Tessera/main/projects/brunogutierre/tessera/README.md): install, setup, usage and themes for `@brunogutierre/tessera`
+- [React package](https://raw.githubusercontent.com/brunogutierre/Tessera/main/packages/react/README.md): setup, components, API conventions and every difference from the Angular package
+- [Design tokens](https://raw.githubusercontent.com/brunogutierre/Tessera/main/packages/tokens/README.md): CSS, SCSS, TypeScript, Tailwind CSS v4 and Figma outputs, and the DTCG source
+- [Shared styles](https://raw.githubusercontent.com/brunogutierre/Tessera/main/packages/styles/README.md): the component stylesheets and the styling contract (classes, `data-tes-part` parts, public custom properties)
+
+## Guides
+
+- [Getting started](https://raw.githubusercontent.com/brunogutierre/Tessera/main/projects/brunogutierre/tessera/src/docs/guides/getting-started.mdx): first setup in an Angular app
+- [Theming](https://raw.githubusercontent.com/brunogutierre/Tessera/main/projects/brunogutierre/tessera/src/docs/theming.mdx): themes, modes, scoped themes and custom themes
+- [Design tokens](https://raw.githubusercontent.com/brunogutierre/Tessera/main/projects/brunogutierre/tessera/src/docs/guides/design-tokens.mdx): the three token tiers and how to override them
+- [Shared styles](https://raw.githubusercontent.com/brunogutierre/Tessera/main/projects/brunogutierre/tessera/src/docs/guides/shared-styles.mdx): using Tessera's CSS from any framework
+- [Accessibility](https://raw.githubusercontent.com/brunogutierre/Tessera/main/projects/brunogutierre/tessera/src/docs/guides/accessibility.mdx): what each component guarantees and how it is tested
+- [Extending](https://raw.githubusercontent.com/brunogutierre/Tessera/main/projects/brunogutierre/tessera/src/docs/extending.mdx): styling parts by component, tokens for native controls and rules for decoration
+
+## Project
+
+- [README](https://raw.githubusercontent.com/brunogutierre/Tessera/main/README.md): architecture, design decisions and how everything is tested
+- [Versioning](https://raw.githubusercontent.com/brunogutierre/Tessera/main/VERSIONING.md): what counts as a breaking change, including the styling contract
+- [Roadmap](https://raw.githubusercontent.com/brunogutierre/Tessera/main/ROADMAP.md): what is done and what comes next
+
+## Optional
+
+- [Live Storybook](https://brunogutierre.github.io/Tessera/): every component and story in both frameworks, with theme, mode and direction toolbars
+- [Seasonal themes](https://raw.githubusercontent.com/brunogutierre/TesseraThemes/main/README.md): `@brunogutierre/tessera-themes`, holiday themes on top of the same tokens

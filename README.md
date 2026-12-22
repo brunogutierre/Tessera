@@ -17,7 +17,7 @@
 
 **An accessible design system for modern Angular.** 35 components on `@angular/aria` and the Angular CDK, three professional themes (Enterprise, Fintech and Care) with light and dark modes, and an extension API that other packages already use to add their own themes.
 
-**[Live Storybook](https://brunogutierre.github.io/Tessera/)** (Angular and React) · **[npm](https://www.npmjs.com/package/@brunogutierre/tessera)** · **[Roadmap](ROADMAP.md)** · **[Seasonal themes (TesseraThemes)](https://github.com/brunogutierre/TesseraThemes)**
+**[Live Storybook](https://brunogutierre.github.io/Tessera/)** (Angular and React) · **[npm](https://www.npmjs.com/package/@brunogutierre/tessera)** · **[Roadmap](ROADMAP.md)** · **[llms.txt](llms.txt)** · **[Seasonal themes (TesseraThemes)](https://github.com/brunogutierre/TesseraThemes)**
 
 Start with the **Showcase** pages in Storybook: a purchase-order back office (Enterprise), a portfolio dashboard (Fintech) and an appointment booking form (Care), built only from Tessera components.
 
