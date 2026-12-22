@@ -22,6 +22,9 @@ updates:
       # which Dependabot does not update. Bump the packages, the image and the baselines together.
       - dependency-name: playwright
       - dependency-name: '@playwright/test'
+      # Node types follow the Node version the packages support (engines: node >=24), not the newest.
+      - dependency-name: '@types/node'
+        update-types: [version-update:semver-major]
     groups:
       # Angular and Storybook pin exact versions that must move together.
       angular:
