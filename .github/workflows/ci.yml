@@ -118,7 +118,7 @@ jobs:
     runs-on: ubuntu-latest
     # The same image renders the committed baselines locally (npm run test:visual:container).
     container:
-      image: mcr.microsoft.com/playwright:v1.64.1-noble
+      image: mcr.microsoft.com/playwright:v1.66.1-noble
       options: --ipc=host
     env:
       HOME: /root
