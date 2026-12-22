@@ -326,6 +326,17 @@ const CASES: Record<string, ContractCase> = {
       reason: 'the static disabled input stays on the Angular host element; it has no effect',
     },
   },
+  'paginator, middle page with one page size': {
+    imports: [ng.TesPaginator],
+    angular: `<tes-paginator [length]="87" [pageIndex]="1" [pageSize]="10" [pageSizes]="[10]" />`,
+    react: h(react.Paginator, {
+      length: 87,
+      pageIndex: 1,
+      pageSize: 10,
+      pageSizes: [10],
+      onPageIndexChange: () => undefined,
+    }),
+  },
   'menu, closed with an icon': {
     imports: [ng.TesMenu],
     angular: `<tes-menu label="Actions" icon="download" [items]="[]" />`,

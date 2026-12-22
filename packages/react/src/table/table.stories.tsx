@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { expect, waitFor } from 'storybook/test';
 import { Badge } from '../badge/badge.js';
+import { Paginator } from '../paginator/paginator.js';
 import type { Tone } from '../types.js';
 import { sortRows } from './sort.js';
 import type { TableSort } from './sort.js';
@@ -61,19 +62,35 @@ const COLUMNS: TableColumn<Invoice>[] = [
 function InvoiceTable() {
   const [sort, setSort] = useState<TableSort | null>({ active: 'due', direction: 'asc' });
   const [selected, setSelected] = useState<ReadonlySet<string>>(new Set(['INV-2026-0185']));
+  const [pageIndex, setPageIndex] = useState(0);
+  const [pageSize, setPageSize] = useState(5);
+  const start = pageIndex * pageSize;
   return (
-    <Table
-      caption="Invoices"
-      columns={COLUMNS}
-      // The first page, as Angular's story shows with tes-paginator.
-      rows={sortRows(INVOICES, sort).slice(0, 5)}
-      rowKey={(row) => row.id}
-      sort={sort}
-      onSortChange={setSort}
-      selectionMode="multiple"
-      selectedKeys={selected}
-      onSelectionChange={setSelected}
-    />
+    <>
+      <Table
+        caption="Invoices"
+        columns={COLUMNS}
+        rows={sortRows(INVOICES, sort).slice(start, start + pageSize)}
+        rowKey={(row) => row.id}
+        sort={sort}
+        onSortChange={setSort}
+        selectionMode="multiple"
+        selectedKeys={selected}
+        onSelectionChange={setSelected}
+      />
+      <Paginator
+        style={{ marginBlockStart: 'var(--tes-space-3)' }}
+        length={INVOICES.length}
+        pageIndex={pageIndex}
+        onPageIndexChange={setPageIndex}
+        pageSize={pageSize}
+        onPageSizeChange={(size, page) => {
+          setPageSize(size);
+          setPageIndex(page);
+        }}
+        pageSizes={[5, 10, 25]}
+      />
+    </>
   );
 }
 
@@ -89,7 +106,8 @@ const meta = {
           '`<Table caption columns rows rowKey>` is a data table with grid keyboard navigation, ' +
           "over React Aria's table hooks: arrow keys move between cells, Enter on a header sorts " +
           'by it, and `selectionMode` adds checkboxes. `sortRows(rows, sort)` sorts with locale ' +
-          'rules. Columns with `type: "number"` align to the end with tabular figures.',
+          'rules. Columns with `type: "number"` align to the end with tabular figures. `Paginator` ' +
+          'pages the rows.',
       },
     },
   },
@@ -111,5 +129,7 @@ export const Default: Story = {
         canvas.getAllByRole('gridcell').find((c) => c === document.activeElement),
       ).toBeTruthy(),
     );
+    await userEvent.click(canvas.getByRole('button', { name: 'Next page' }));
+    await expect(canvas.getByRole('status')).toHaveTextContent('6–10 of 23');
   },
 };

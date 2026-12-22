@@ -53,3 +53,4 @@ export { Menu, type MenuEntry, type MenuItem, type MenuProps } from './menu/menu
 export { ToastStack, toaster, type ToastOptions, type ToastRef } from './toast/toast.js';
 export { Table, type TableColumn, type TableProps } from './table/table.js';
 export { sortRows, type TableSort, type TableSortDirection } from './table/sort.js';
+export { Paginator, type PaginatorProps } from './paginator/paginator.js';

@@ -65,9 +65,9 @@ Each phase ends with something visible: a release, a demo or a page.
   - a React Storybook whose stories run as browser tests with the axe matrix;
   - a cross-framework contract test: Angular and React server-render the same markup for the same inputs;
   - the framework-agnostic part of `base.css` (theme scope painting, `.tes-visually-hidden`) moved to `tessera-styles`;
-  - 18 components, all pixel-identical to their Angular stories: Badge, Icon, Spinner, Avatar, Skeleton, Button, ButtonLink, Tag, Card, Alert, FormField, Input, Textarea, Checkbox, Radio, Switch, Choice, Fieldset.
+  - 18 components, all pixel-identical to their Angular stories: Badge, Icon, Spinner, Avatar, Skeleton, Button, ButtonLink, Tag, Card, Alert, FormField, Input, Textarea, Checkbox, Radio, Switch, Choice, Fieldset;
+  - interactive widgets on React Aria's hooks (the hooks keep the Angular markup, which React Aria Components would replace): Tabs, Tooltip, Dialog, Select, Menu, Toast, Table (a grid with keyboard navigation) and Paginator.
 - Next:
-  - interactive widgets on React Aria Components: Select, Menu, Tooltip, Tabs, Dialog, Toast, Table;
   - composed Angular and React Storybooks, `llms.txt`, StackBlitz starters (Angular, React, Tailwind with tokens only);
   - release: `tessera-react` 0.1.0 (its own version line) and all other packages 0.5.0.
 
