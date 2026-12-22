@@ -79,12 +79,14 @@ export default [
   angular('Select', '{ TesSelect }', '5.9 kB'),
   angular('Table', '{ TesTable }', '1.7 kB'),
   angular('Date picker', '{ TesDatePicker }', '9.7 kB'),
-  // React Aria is a dependency (not a peer like @angular/aria), so it counts. Most of the Tabs
-  // figure is its shared core (press, focus, selection, i18n), which later widgets reuse.
-  react('whole library', '*', '28 kB'),
+  // React Aria is a dependency (not a peer like @angular/aria), so it counts. Most of each widget's
+  // figure is its shared core (press, focus, hover, i18n, overlays), which the widgets share:
+  // Tooltip alone is 14 kB, but adds about 6 kB next to Tabs.
+  react('whole library', '*', '35 kB'),
   react('Button', '{ Button }', '900 B'),
   react('FormField + Input', '{ FormField, Input }', '2.3 kB'),
   react('Tabs', '{ Tabs, TabPanel }', '23.5 kB'),
+  react('Tooltip', '{ Tooltip }', '15.5 kB'),
   css('every component (components.css)', 'packages/styles/dist/components.css', '9.7 kB'),
   css(
     'tokens, one theme',

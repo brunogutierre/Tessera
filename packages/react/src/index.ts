@@ -40,3 +40,4 @@ export { Switch, type SwitchProps } from './switch/switch.js';
 export { Choice, type ChoiceProps } from './choice/choice.js';
 export { Fieldset, type FieldsetProps } from './fieldset/fieldset.js';
 export { TabPanel, Tabs, type TabPanelProps, type TabsProps } from './tabs/tabs.js';
+export { Tooltip, type TooltipProps } from './tooltip/tooltip.js';
