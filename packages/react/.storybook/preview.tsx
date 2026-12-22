@@ -27,8 +27,9 @@ const withTessera: Decorator = (Story, context) => {
   root.dataset['tesTheme'] = theme ?? 'enterprise';
   root.dataset['tesMode'] = mode ?? 'light';
   root.dir = dir ?? 'ltr';
+  // React Aria reads the direction from the locale, as an Arabic or Hebrew app would set it.
   return (
-    <TesseraProvider>
+    <TesseraProvider locale={dir === 'rtl' ? 'ar-EG' : 'en-US'}>
       <Story />
     </TesseraProvider>
   );
