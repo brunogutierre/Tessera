@@ -67,6 +67,14 @@ jobs:
               pending=true
             fi
           done
+          # tessera-react has a version line of its own (0.x while the others move in lockstep).
+          react=$(node -p "require('./packages/react/package.json').version")
+          if npm view "@brunogutierre/tessera-react@${react}" version >/dev/null 2>&1; then
+            echo "tessera-react ${react} is already on npm; skipping it."
+            echo "tessera-react=published" >> "$GITHUB_OUTPUT"
+          else
+            pending=true
+          fi
           echo "pending=${pending}" >> "$GITHUB_OUTPUT"
 
       - name: Verify
@@ -78,6 +86,9 @@ jobs:
           npm run check:tokens
           npm run test:styles
           npm run check:package
+          npm run typecheck -w @brunogutierre/tessera-react
+          npm run check:package -w @brunogutierre/tessera-react
+          npm run test:contract
 
       - name: Publish with provenance
         if: steps.version.outputs.tessera != 'published'
@@ -93,3 +104,7 @@ jobs:
       - name: Publish the styles with provenance
         if: steps.version.outputs.tessera-styles != 'published'
         run: npm publish --provenance --access public -w @brunogutierre/tessera-styles
+
+      - name: Publish the React components with provenance
+        if: steps.version.outputs.tessera-react != 'published'
+        run: npm publish --provenance --access public -w @brunogutierre/tessera-react

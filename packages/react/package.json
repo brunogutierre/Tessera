@@ -1,7 +1,6 @@
 {
   "name": "@brunogutierre/tessera-react",
-  "version": "0.0.0",
-  "private": true,
+  "version": "0.1.0",
   "description": "React 19 components for the Tessera design system: the same markup, CSS and design tokens as the Angular components.",
   "keywords": [
     "react",
@@ -23,7 +22,9 @@
   },
   "type": "module",
   "files": [
-    "dist"
+    "dist",
+    "CHANGELOG.md",
+    "THIRD-PARTY-NOTICES.md"
   ],
   "exports": {
     ".": {
@@ -43,8 +44,8 @@
     "build-storybook": "npm run build:css && storybook build -o ../../dist/storybook-react"
   },
   "peerDependencies": {
-    "@brunogutierre/tessera-styles": "^0.4.0",
-    "@brunogutierre/tessera-tokens": "^0.4.0",
+    "@brunogutierre/tessera-styles": "^0.5.0",
+    "@brunogutierre/tessera-tokens": "^0.5.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },

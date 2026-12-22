@@ -1,5 +1,17 @@
 # @brunogutierre/tessera-styles
 
+## 0.5.0
+
+### Minor Changes
+
+- 92fd134: Add `.tes-dialog-overlay`, the page-level layer under a dialog for renderers that draw their own: a backdrop that centers the dialog, or holds a drawer (`data-drawer`) against the inline-end edge. The React `Dialog` uses it; Angular keeps the CDK overlay.
+- 156ac05: Table rows, cells and headers that take focus (grid navigation, as in the React Table) show the focus ring inside their box. Angular's native table has no focusable cells, so it is unaffected.
+- 8e1fdd1: Add page placement for the toast stack (`.tes-toast-stack[data-placement="page"]`) for renderers that place it themselves, and a focus ring for focusable toasts. The React `ToastStack` uses both; Angular keeps the CDK pane.
+
+### Patch Changes
+
+- 9635f90: The select trigger also styles a `<button>` (font, alignment and width reset) and shows the invalid border for `data-invalid="true"`, as the React Select renders it.
+
 ## 0.4.0
 
 First release. Framework-agnostic CSS for Tessera components, versioned together with `@brunogutierre/tessera` and `@brunogutierre/tessera-tokens`.

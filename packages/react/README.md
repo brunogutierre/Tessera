@@ -2,7 +2,7 @@
 
 React 19 components for the [Tessera](https://github.com/brunogutierre/Tessera) design system. They render the same classes, parts and state attributes as the Angular components, so both frameworks share one set of design tokens ([`tessera-tokens`](../tokens/README.md)) and one component stylesheet ([`tessera-styles`](../styles/README.md)).
 
-> **Status: in development, not published yet.** The package is private while the first components settle. The first release will be 0.1.0.
+> **Status: 0.x.** Released on its own version line, while the Angular, styles and tokens packages move in lockstep. Before 1.0, a minor version may change the API; see [VERSIONING.md](../../VERSIONING.md).
 
 ## Components
 
@@ -103,4 +103,4 @@ The interactive widgets are built on [React Aria](https://react-spectrum.adobe.c
 
 ## License
 
-MIT
+MIT. Icons adapted from Lucide (ISC), see `THIRD-PARTY-NOTICES.md`.
