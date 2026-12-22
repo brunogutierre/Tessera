@@ -79,9 +79,12 @@ export default [
   angular('Select', '{ TesSelect }', '5.9 kB'),
   angular('Table', '{ TesTable }', '1.7 kB'),
   angular('Date picker', '{ TesDatePicker }', '9.7 kB'),
-  react('whole library', '*', '4.3 kB'),
+  // React Aria is a dependency (not a peer like @angular/aria), so it counts. Most of the Tabs
+  // figure is its shared core (press, focus, selection, i18n), which later widgets reuse.
+  react('whole library', '*', '28 kB'),
   react('Button', '{ Button }', '900 B'),
   react('FormField + Input', '{ FormField, Input }', '2.3 kB'),
+  react('Tabs', '{ Tabs, TabPanel }', '23.5 kB'),
   css('every component (components.css)', 'packages/styles/dist/components.css', '9.7 kB'),
   css(
     'tokens, one theme',

@@ -12,8 +12,9 @@ React 19 components for the [Tessera](https://github.com/brunogutierre/Tessera) 
 | Actions  | Button, ButtonLink, Tag                                               |
 | Surfaces | Card, Alert                                                           |
 | Forms    | FormField, Input, Textarea, Checkbox, Radio, Switch, Choice, Fieldset |
+| Widgets  | Tabs, TabPanel                                                        |
 
-Interactive widgets (Select, Menu, Tabs, Dialog, Toast, Tooltip, Table) come next; see the [roadmap](../../ROADMAP.md).
+More interactive widgets (Select, Menu, Dialog, Toast, Tooltip, Table) come next; see the [roadmap](../../ROADMAP.md).
 
 ## Setup
 
@@ -64,6 +65,12 @@ export function Profile() {
 <TesseraProvider labels={{ loading: 'Chargement', dismiss: 'Fermer' }}>…</TesseraProvider>
 ```
 
+The interactive widgets are built on [React Aria](https://react-spectrum.adobe.com/react-aria/) hooks, which read the text direction from the locale, not from `dir`. In a right-to-left app, pass the locale so arrow keys follow the layout:
+
+```tsx
+<TesseraProvider locale="ar-EG">…</TesseraProvider>
+```
+
 ## API conventions
 
 - **Props mirror the Angular inputs**, without the `tes` prefix: `<Badge tone="success">` is `<tes-badge tone="success">`. Angular outputs become callbacks: `(removed)` is `onRemove`, `(dismissed)` is `onDismiss`.
@@ -77,6 +84,7 @@ export function Profile() {
 - `ButtonLink` is the link version of `Button` (Angular uses `a[tes-button]`); `Card` takes `as="section" | "article"` (Angular uses `section[tes-card]`).
 - `Card` takes `header` and `footer` props instead of `[tesCardHeader]` / `[tesCardFooter]` content.
 - `Tag` shows its remove button when it has `onRemove`. Its accessible name comes from the text of the children, or from `removeLabel` when they hold no text.
+- `Tabs` builds its tabs from `TabPanel` children, like `tes-tabs`, and takes `selected` / `defaultSelected` / `onSelectedChange` instead of `[(selected)]`. Arrow keys skip a disabled tab (React Aria); in Angular it stays focusable.
 - On the server, React renders the required asterisk and the Tag remove label; Angular only adds them after the first render in the browser. The contract test records both as known Angular gaps.
 
 ## How it is tested

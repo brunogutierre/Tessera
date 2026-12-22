@@ -17,5 +17,9 @@ export default defineConfig([
       reactHooks.configs.flat['recommended-latest'],
       jsxA11y.configs.recommended,
     ],
+    rules: {
+      // Destructuring a prop out to leave it off the DOM element is intended.
+      '@typescript-eslint/no-unused-vars': ['error', { ignoreRestSiblings: true }],
+    },
   },
 ]);
