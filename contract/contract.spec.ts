@@ -337,6 +337,58 @@ const CASES: Record<string, ContractCase> = {
       onPageIndexChange: () => undefined,
     }),
   },
+  'stat, rising and good': {
+    imports: [ng.TesStat],
+    angular: `<tes-stat label="Revenue" value="$1.24M" [delta]="0.125" deltaLabel="vs last month" />`,
+    react: h(react.Stat, {
+      label: 'Revenue',
+      value: '$1.24M',
+      delta: 0.125,
+      deltaLabel: 'vs last month',
+    }),
+  },
+  'stat, falling and good': {
+    imports: [ng.TesStat],
+    angular: `<tes-stat label="Churn" value="2.1%" [delta]="-0.004" positive="down" />`,
+    react: h(react.Stat, { label: 'Churn', value: '2.1%', delta: -0.004, positive: 'down' }),
+  },
+  'stat, flat': {
+    imports: [ng.TesStat],
+    angular: `<tes-stat label="Accounts" value="18,204" [delta]="0" />`,
+    react: h(react.Stat, { label: 'Accounts', value: '18,204', delta: 0 }),
+  },
+  'stat, no change': {
+    imports: [ng.TesStat],
+    angular: `<tes-stat label="Accounts" value="18,204" />`,
+    react: h(react.Stat, { label: 'Accounts', value: '18,204' }),
+  },
+  'progress, with value': {
+    imports: [ng.TesProgress],
+    angular: `<tes-progress label="Upload" [value]="30" [max]="40" tone="success" size="sm" showValue />`,
+    react: h(react.Progress, {
+      label: 'Upload',
+      value: 30,
+      max: 40,
+      tone: 'success',
+      size: 'sm',
+      showValue: true,
+    }),
+  },
+  'progress, indeterminate': {
+    imports: [ng.TesProgress],
+    angular: `<tes-progress label="Preparing report" showValue />`,
+    react: h(react.Progress, { label: 'Preparing report', showValue: true }),
+  },
+  'progress, labelled by': {
+    imports: [ng.TesProgress],
+    angular: `<tes-progress aria-labelledby="upload-label" [value]="120" />`,
+    react: h(react.Progress, { 'aria-labelledby': 'upload-label', value: 120 }),
+  },
+  'progress, static aria-label': {
+    imports: [ng.TesProgress],
+    angular: `<tes-progress aria-label="Quota" [value]="5" />`,
+    react: h(react.Progress, { 'aria-label': 'Quota', value: 5 }),
+  },
   'menu, closed with an icon': {
     imports: [ng.TesMenu],
     angular: `<tes-menu label="Actions" icon="download" [items]="[]" />`,

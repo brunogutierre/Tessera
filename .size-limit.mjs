@@ -94,6 +94,8 @@ export default [
   react('Paginator', '{ Paginator }', '42.5 kB'),
   react('Tooltip', '{ Tooltip }', '15.5 kB'),
   react('Dialog', '{ Dialog }', '16.5 kB'),
+  react('Stat', '{ Stat }', '3.2 kB'),
+  react('Progress', '{ Progress }', '1.6 kB'),
   css('every component (components.css)', 'packages/styles/dist/components.css', '9.7 kB'),
   css(
     'tokens, one theme',
