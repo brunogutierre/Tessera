@@ -54,3 +54,10 @@ export { ToastStack, toaster, type ToastOptions, type ToastRef } from './toast/t
 export { Table, type TableColumn, type TableProps } from './table/table.js';
 export { sortRows, type TableSort, type TableSortDirection } from './table/sort.js';
 export { Paginator, type PaginatorProps } from './paginator/paginator.js';
+export { Stat, type StatProps, type StatTrend } from './stat/stat.js';
+export {
+  Progress,
+  type ProgressProps,
+  type ProgressSize,
+  type ProgressTone,
+} from './progress/progress.js';
