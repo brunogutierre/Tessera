@@ -42,3 +42,10 @@ export { Fieldset, type FieldsetProps } from './fieldset/fieldset.js';
 export { TabPanel, Tabs, type TabPanelProps, type TabsProps } from './tabs/tabs.js';
 export { Tooltip, type TooltipProps } from './tooltip/tooltip.js';
 export { Dialog, type DialogProps, type DialogSize } from './dialog/dialog.js';
+export {
+  Select,
+  type MultipleSelectProps,
+  type SelectOption,
+  type SelectProps,
+  type SingleSelectProps,
+} from './select/select.js';
