@@ -1,16 +1,6 @@
 'use client';
-import { useLayoutEffect, useRef, useState } from 'react';
-import type { ReactNode, RefObject } from 'react';
-import {
-  DismissButton,
-  HiddenSelect,
-  Overlay,
-  useButton,
-  useListBox,
-  useOption,
-  usePopover,
-  useSelect,
-} from 'react-aria';
+import { useRef } from 'react';
+import { HiddenSelect, useButton, useListBox, useOption, useSelect } from 'react-aria';
 import { Item, useSelectState } from 'react-stately';
 import type { Key, SelectState } from 'react-stately';
 
@@ -18,6 +8,7 @@ type Mode = 'single' | 'multiple';
 import { cx } from '../cx.js';
 import { useFormField } from '../form-field/form-field.js';
 import { Icon } from '../icon/icon.js';
+import { Popover } from '../popover/popover.js';
 
 /** One choice in a Select. */
 export interface SelectOption {
@@ -63,9 +54,6 @@ export interface MultipleSelectProps extends SelectBaseProps {
 }
 
 export type SelectProps = SingleSelectProps | MultipleSelectProps;
-
-/** Space between the trigger and the list, as in the Angular dropdown positions. */
-const OFFSET = 4;
 
 /**
  * A select: a field-like button that opens a list of options.
@@ -171,7 +159,7 @@ export function Select(props: SelectProps) {
         <Icon name="chevron-down" className="tes-select__chevron" data-tes-part="chevron" />
       </button>
       {state.isOpen && (
-        <Popover state={state} triggerRef={triggerRef}>
+        <Popover state={state} triggerRef={triggerRef} matchWidth>
           <ListBox
             {...menuProps}
             // Named like the trigger: by the field's label, or by `label`.
@@ -182,35 +170,6 @@ export function Select(props: SelectProps) {
         </Popover>
       )}
     </div>
-  );
-}
-
-interface PopoverProps {
-  state: SelectState<SelectOption, Mode>;
-  triggerRef: RefObject<HTMLButtonElement | null>;
-  children: ReactNode;
-}
-
-/** The list's container: placed below the trigger (above when there is no room), as wide as it. */
-function Popover({ state, triggerRef, children }: PopoverProps) {
-  const popoverRef = useRef<HTMLDivElement>(null);
-  const { popoverProps, underlayProps } = usePopover(
-    { triggerRef, popoverRef, placement: 'bottom start', offset: OFFSET },
-    state,
-  );
-  const [width, setWidth] = useState<number>();
-  useLayoutEffect(() => {
-    setWidth(triggerRef.current?.offsetWidth);
-  }, [triggerRef]);
-  return (
-    <Overlay>
-      <div {...underlayProps} style={{ position: 'fixed', inset: 0 }} />
-      <div {...popoverProps} ref={popoverRef} style={{ ...popoverProps.style, width }}>
-        <DismissButton onDismiss={state.close} />
-        {children}
-        <DismissButton onDismiss={state.close} />
-      </div>
-    </Overlay>
   );
 }
 

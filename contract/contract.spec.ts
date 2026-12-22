@@ -326,6 +326,34 @@ const CASES: Record<string, ContractCase> = {
       reason: 'the static disabled input stays on the Angular host element; it has no effect',
     },
   },
+  'menu, closed with an icon': {
+    imports: [ng.TesMenu],
+    angular: `<tes-menu label="Actions" icon="download" [items]="[]" />`,
+    react: h(react.Menu, { label: 'Actions', icon: 'download', items: [] }),
+    angularGap: {
+      replace: 'aria-disabled="false" aria-expanded',
+      with: 'aria-expanded',
+      reason:
+        '@angular/aria writes aria-disabled="false" on an enabled menu trigger; it has no effect',
+    },
+  },
+  'menu, icon only': {
+    imports: [ng.TesMenu],
+    angular: `<tes-menu label="More actions" icon="ellipsis" iconOnly variant="ghost" [items]="[]" />`,
+    react: h(react.Menu, {
+      label: 'More actions',
+      icon: 'ellipsis',
+      iconOnly: true,
+      variant: 'ghost',
+      items: [],
+    }),
+    angularGap: {
+      replace: 'aria-disabled="false" aria-expanded',
+      with: 'aria-expanded',
+      reason:
+        '@angular/aria writes aria-disabled="false" on an enabled menu trigger; it has no effect',
+    },
+  },
 };
 
 async function renderAngular(c: ContractCase): Promise<string> {
