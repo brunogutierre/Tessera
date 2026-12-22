@@ -10,9 +10,12 @@ type ParentNode = DefaultTreeAdapterMap['parentNode'];
  * Angular and a `<span>` in React. Attribute selectors (`button[tes-button]`) need no entry.
  */
 export const HOST_TAGS: Record<string, string> = {
+  'tes-accordion': 'div',
+  'tes-accordion-item': 'div',
   'tes-alert': 'div',
   'tes-avatar': 'span',
   'tes-badge': 'span',
+  'tes-breadcrumbs': 'div',
   'tes-card': 'div',
   'tes-form-field': 'div',
   'tes-icon': 'span',
