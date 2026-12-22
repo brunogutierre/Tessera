@@ -1,0 +1,115 @@
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { useState } from 'react';
+import { expect, waitFor } from 'storybook/test';
+import { Badge } from '../badge/badge.js';
+import type { Tone } from '../types.js';
+import { sortRows } from './sort.js';
+import type { TableSort } from './sort.js';
+import { Table } from './table.js';
+import type { TableColumn } from './table.js';
+
+interface Invoice {
+  id: string;
+  customer: string;
+  due: string;
+  amount: number;
+  status: 'Paid' | 'Pending' | 'Overdue';
+}
+
+const STATUS_TONE: Record<Invoice['status'], Tone> = {
+  Paid: 'success',
+  Pending: 'warning',
+  Overdue: 'danger',
+};
+
+const CUSTOMERS = [
+  'Acme Corp',
+  'Globex',
+  'Initech',
+  'Umbrella',
+  'Stark Industries',
+  'Wayne Enterprises',
+];
+const INVOICES: Invoice[] = Array.from({ length: 23 }, (_, i) => ({
+  id: `INV-2026-${String(184 + i).padStart(4, '0')}`,
+  customer: CUSTOMERS[i % CUSTOMERS.length] ?? 'Acme Corp',
+  due: `2026-${String((i % 12) + 1).padStart(2, '0')}-${String((i % 27) + 1).padStart(2, '0')}`,
+  amount: Math.round(((i * 7919) % 20000) + 250) + 0.5,
+  status: (['Paid', 'Pending', 'Overdue'] as const)[i % 3] ?? 'Paid',
+}));
+
+const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+
+const COLUMNS: TableColumn<Invoice>[] = [
+  { key: 'id', label: 'Invoice', sortable: true, rowHeader: true },
+  { key: 'customer', label: 'Customer', sortable: true },
+  { key: 'due', label: 'Due', sortable: true },
+  {
+    key: 'status',
+    label: 'Status',
+    render: (row) => <Badge tone={STATUS_TONE[row.status]}>{row.status}</Badge>,
+  },
+  {
+    key: 'amount',
+    label: 'Amount',
+    sortable: true,
+    type: 'number',
+    render: (row) => money.format(row.amount),
+  },
+];
+
+function InvoiceTable() {
+  const [sort, setSort] = useState<TableSort | null>({ active: 'due', direction: 'asc' });
+  const [selected, setSelected] = useState<ReadonlySet<string>>(new Set(['INV-2026-0185']));
+  return (
+    <Table
+      caption="Invoices"
+      columns={COLUMNS}
+      // The first page, as Angular's story shows with tes-paginator.
+      rows={sortRows(INVOICES, sort).slice(0, 5)}
+      rowKey={(row) => row.id}
+      sort={sort}
+      onSortChange={setSort}
+      selectionMode="multiple"
+      selectedKeys={selected}
+      onSelectionChange={setSelected}
+    />
+  );
+}
+
+const meta = {
+  title: 'Components/Table',
+  component: Table,
+  render: () => <InvoiceTable />,
+  args: { caption: '', columns: [], rows: [], rowKey: () => '' },
+  parameters: {
+    docs: {
+      description: {
+        component:
+          '`<Table caption columns rows rowKey>` is a data table with grid keyboard navigation, ' +
+          "over React Aria's table hooks: arrow keys move between cells, Enter on a header sorts " +
+          'by it, and `selectionMode` adds checkboxes. `sortRows(rows, sort)` sorts with locale ' +
+          'rules. Columns with `type: "number"` align to the end with tabular figures.',
+      },
+    },
+  },
+} satisfies Meta<typeof Table>;
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Default: Story = {
+  play: async ({ canvas, userEvent }) => {
+    // The selection checkbox is named by the row header.
+    await expect(canvas.getByRole('checkbox', { name: /INV-2026-0185/ })).toBeChecked();
+    const amount = canvas.getByRole('columnheader', { name: /Amount/ });
+    await userEvent.click(amount);
+    await expect(amount).toHaveAttribute('aria-sort', 'ascending');
+    // Grid navigation: the arrow keys move from the header into the rows.
+    await userEvent.keyboard('{ArrowDown}');
+    await waitFor(() =>
+      expect(
+        canvas.getAllByRole('gridcell').find((c) => c === document.activeElement),
+      ).toBeTruthy(),
+    );
+  },
+};
