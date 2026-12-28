@@ -1,5 +1,6 @@
 'use client';
-import type { ComponentProps, Ref } from 'react';
+import type { ComponentProps } from 'react';
+import { assignRef } from '../assign-ref.js';
 import { cx } from '../cx.js';
 
 export interface CheckboxProps extends Omit<ComponentProps<'input'>, 'type'> {
@@ -25,14 +26,4 @@ export function Checkbox({ indeterminate = false, className, ref, ...rest }: Che
     return assignRef(ref, node);
   };
   return <input {...rest} ref={setRef} type="checkbox" className={cx('tes-checkbox', className)} />;
-}
-
-/** Hands the element to the app's ref too, and returns its cleanup when it has one. */
-function assignRef<T>(ref: Ref<T> | undefined, value: T | null): (() => void) | undefined {
-  if (typeof ref === 'function') {
-    const cleanup = ref(value);
-    return typeof cleanup === 'function' ? cleanup : undefined;
-  }
-  if (ref) ref.current = value;
-  return undefined;
 }

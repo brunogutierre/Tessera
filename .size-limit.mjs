@@ -105,6 +105,7 @@ export default [
   react('Stepper', '{ Stepper }', '2.1 kB'),
   react('Number field', '{ NumberField }', '2.1 kB'),
   react('PIN input', '{ PinInput }', '1.2 kB'),
+  react('Slider', '{ Slider }', '0.5 kB'),
   react('Tag group', '{ TagGroup }', '3.5 kB'),
   css('every component (components.css)', 'packages/styles/dist/components.css', '11.2 kB'),
   css(

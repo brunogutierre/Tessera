@@ -351,6 +351,16 @@ const CASES: Record<string, ContractCase> = {
     angular: `<input type="checkbox" tes-checkbox aria-invalid="true" disabled />`,
     react: h(react.Checkbox, { 'aria-invalid': true, disabled: true }),
   },
+  slider: {
+    imports: [ng.TesSlider],
+    angular: `<input type="range" tes-slider aria-label="Risk tolerance" min="0" max="10" value="6" />`,
+    react: h(react.Slider, { 'aria-label': 'Risk tolerance', min: 0, max: 10, defaultValue: 6 }),
+  },
+  'slider, disabled': {
+    imports: [ng.TesSlider],
+    angular: `<input type="range" tes-slider aria-label="Volume" disabled />`,
+    react: h(react.Slider, { 'aria-label': 'Volume', disabled: true }),
+  },
   'switch in a choice': {
     imports: [ng.TesSwitch, ng.TesChoice],
     angular: `<label tes-choice><input type="checkbox" tes-switch /> Price alerts</label>`,
