@@ -107,6 +107,7 @@ export default [
   react('PIN input', '{ PinInput }', '1.2 kB'),
   react('Listbox', '{ Listbox }', '2.8 kB'),
   react('Calendar', '{ Calendar }', '4 kB'),
+  react('Date picker', '{ DatePicker }', '23 kB'),
   react('Slider', '{ Slider }', '0.5 kB'),
   react('Tree', '{ Tree }', '3.5 kB'),
   react('Toolbar', '{ Toolbar, ToolbarItem, ToolbarSeparator }', '2 kB'),

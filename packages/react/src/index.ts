@@ -50,6 +50,7 @@ export {
 } from './stepper/stepper.js';
 export { Calendar, type CalendarProps } from './calendar/calendar.js';
 export type { IsoDate } from './date.js';
+export { DatePicker, type DatePickerProps } from './date-picker/date-picker.js';
 export { Card, type CardProps, type CardVariant } from './card/card.js';
 export { Alert, type AlertLive, type AlertProps } from './alert/alert.js';
 export {

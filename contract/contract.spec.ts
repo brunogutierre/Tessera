@@ -466,6 +466,28 @@ const CASES: Record<string, ContractCase> = {
     angular: `<tes-calendar today="2027-02-16" />`,
     react: h(react.Calendar, { today: '2027-02-16' }),
   },
+  'date picker, standalone with a value': {
+    imports: [ng.TesDatePicker],
+    angular: `<tes-date-picker label="Start" value="2026-11-10" />`,
+    react: h(react.DatePicker, { label: 'Start', defaultValue: '2026-11-10' }),
+  },
+  'date picker, empty and required in a form field with an error': {
+    imports: [ng.TesFormField, ng.TesDatePicker],
+    angular: `<tes-form-field label="Due date" hint="Within 30 days" error="Pick a date">
+        <tes-date-picker required />
+      </tes-form-field>`,
+    react: h(
+      react.FormField,
+      { label: 'Due date', hint: 'Within 30 days', error: 'Pick a date', required: true },
+      h(react.DatePicker),
+    ),
+    angularGap: {
+      replace: '"Due date"\n',
+      with: '"Due date"\n    <span aria-hidden="true" class="tes-form-field__marker" data-tes-part="marker">\n      "*"\n',
+      reason:
+        "The date picker's TesInput reads `required` from the DOM after render, so the server never draws the asterisk.",
+    },
+  },
   slider: {
     imports: [ng.TesSlider],
     angular: `<input type="range" tes-slider aria-label="Risk tolerance" min="0" max="10" value="6" />`,
