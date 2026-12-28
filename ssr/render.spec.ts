@@ -38,6 +38,7 @@ import {
   TesTabPanel,
   TesTable,
   TesTabs,
+  TesStepper,
   TesTag,
   TesThemeScope,
   TesToaster,
@@ -204,6 +205,11 @@ const CASES: Record<string, Case> = {
     host: 'tes-tabs',
     imports: [TesTabs, TesTabPanel],
     template: `<tes-tabs><tes-tab-panel label="Summary">One</tes-tab-panel><tes-tab-panel label="History">Two</tes-tab-panel></tes-tabs>`,
+  },
+  stepper: {
+    host: 'tes-stepper',
+    imports: [TesStepper],
+    template: `<tes-stepper [steps]="[{ label: 'Reason' }, { label: 'Confirm' }]" [current]="1" />`,
   },
   tag: { host: 'tes-tag', imports: [TesTag], template: `<tes-tag>Invoices</tes-tag>` },
   'theme-scope': {
