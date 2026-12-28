@@ -9,13 +9,13 @@ React 19 components for the [Tessera](https://github.com/brunogutierre/Tessera) 
 | Group      | Components                                                                                           |
 | ---------- | ---------------------------------------------------------------------------------------------------- |
 | Display    | Badge, Icon, Spinner, Avatar, Skeleton, Stat, Progress                                               |
-| Actions    | Button, ButtonLink, Tag, TagGroup                                                                    |
+| Actions    | Button, ButtonLink, Tag, TagGroup, Toolbar, ToolbarItem, ToolbarSeparator                            |
 | Surfaces   | Card, Alert, Accordion, AccordionItem                                                                |
 | Navigation | Breadcrumbs, Stepper                                                                                 |
 | Forms      | FormField, Input, Textarea, Checkbox, Radio, Switch, Choice, Fieldset, PinInput, NumberField, Slider |
 | Widgets    | Tabs, TabPanel, Tooltip, Dialog, Select, Menu, ToastStack, toaster, Table, Paginator                 |
 
-The remaining Angular components (Autocomplete, Calendar, Date picker, Listbox, Toolbar, Tree) come in a later phase; see the [roadmap](../../ROADMAP.md).
+The remaining Angular components (Autocomplete, Calendar, Date picker, Listbox, Tree) come in a later phase; see the [roadmap](../../ROADMAP.md).
 
 ## Setup
 
@@ -95,6 +95,7 @@ The interactive widgets are built on [React Aria](https://react-spectrum.adobe.c
 - `AccordionItem` takes `expanded` / `defaultExpanded` / `onExpandedChange` instead of `[(expanded)]`. Arrow keys, Home and End move between the headers, as with `@angular/aria`.
 - `TagGroup` takes `selected` / `defaultSelected` / `onSelectedChange` instead of `[(selected)]`, and shows remove buttons when it has `onRemove` (Angular: `removable` and `(removed)`). It reads the text direction from the `TesseraProvider` locale; Angular reads the CDK `Directionality`. It does not use React Aria's `useTagGroup`: that hook brings its own ids, labelling and focus state, which the Angular markup would then have to copy; the one-row grid's keyboard rules are small, so both packages write them (`tagGroupNext`, `tagGroupAfterRemove`) and the contract test checks they agree.
 - `PinInput` takes `value` / `defaultValue` / `onChange(value)` and `onComplete(code)` instead of `[(value)]` and `(completed)`; `className` goes on the wrapper and every other prop on the input.
+- A toolbar item is a `ToolbarItem` wrapped around one control (`<ToolbarItem disabled><Button>…</Button></ToolbarItem>`) instead of the `tesToolbarItem` attribute; `disabled` goes on `ToolbarItem`, which keeps the control focusable and ignores its clicks.
 - `NumberField` takes `value` / `defaultValue` / `onChange(value)` with a `number | null`, and reads its locale from the `TesseraProvider` (or `locale`) instead of `LOCALE_ID`; `className` goes on the wrapper and every other prop on the input.
 - `Stepper` makes earlier steps buttons when it has `onStepSelect`; Angular uses the `navigable` input and the `(stepSelected)` output.
 - `Stat` and `Progress` format their percentages for the `TesseraProvider` locale (React Aria's number formatter); Angular uses `LOCALE_ID`.
