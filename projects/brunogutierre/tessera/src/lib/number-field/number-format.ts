@@ -78,10 +78,13 @@ export function tesParseNumber(
 
   const percent = format.style === 'percent';
   const { maximumFractionDigits = 0 } = formatter.resolvedOptions();
-  const value = Number(clean) / (percent ? 100 : 1);
-  // What is stored is what is shown: round to the digits the format displays (a percentage
-  // shows its fraction times 100, so it keeps two more).
-  return Number(value.toFixed(Math.min(maximumFractionDigits + (percent ? 2 : 0), 20)));
+  // What is stored is what is shown: round to the digits the format displays, half away from
+  // zero. Shifting the decimal text by exponents keeps 1.005 from rounding down as a float would;
+  // a percentage is then divided by 100.
+  const sign = clean.startsWith('-') ? -1 : 1;
+  const shifted = Math.round(Math.abs(Number(`${clean}e${String(maximumFractionDigits)}`)));
+  const exponent = maximumFractionDigits + (percent ? 2 : 0);
+  return sign * Number(`${String(shifted)}e-${String(exponent)}`) + 0; // + 0 turns -0 into 0
 }
 
 /** Decimal places of `value` as written in JavaScript ("0.25" has 2). */

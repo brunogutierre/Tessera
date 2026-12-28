@@ -26,6 +26,14 @@ export {
   type TagItem,
   type TagSelectionMode,
 } from './tag-group/tag-group.js';
+export { NumberField, type NumberFieldProps } from './number-field/number-field.js';
+export {
+  clampNumber,
+  formatNumber,
+  parseNumber,
+  stepNumber,
+  type NumberFormat,
+} from './number-field/number-format.js';
 export { PinInput, pinClean, type PinInputProps, type PinType } from './pin-input/pin-input.js';
 export {
   Stepper,
