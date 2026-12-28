@@ -79,10 +79,10 @@ Each phase ends with something visible: a release, a demo or a page.
 ### Phase 6: Showcase and the open-source clinic portal
 
 - `TesseraShowcase` grows: prerendering, Lighthouse budgets and a landing page
-- An open-source patient portal (Care theme): sign-in, dashboard, appointment booking, records and messages; English and Canadian French, RTL toggle, Playwright and axe on every route, accessibility statement
+- An open-source patient portal (Angular, Care theme, a demo session with fixture data and no backend): sign-in, dashboard, appointment booking, records and messages; English and Canadian French, RTL toggle, Playwright and axe on every route, accessibility statement
 - New components, in Angular and React, each added with the portal screen that first uses it:
   - **Stepper**: the steps of a multi-step flow, with the current, completed and invalid steps announced (appointment booking)
-  - **PIN input**: a one-time code split into single-character fields, with paste, autofill (`autocomplete="one-time-code"`) and a single accessible name (sign-in verification)
+  - **PIN input**: a one-time code shown as single-character slots over one real input, so paste, autofill (`autocomplete="one-time-code"`) and screen readers work natively (sign-in verification)
   - **Tag group**: a focusable list of tags with keyboard navigation, selection and removal (filters in records and messages)
 
 ### Phase 7: Tessera Pro and the live demos
