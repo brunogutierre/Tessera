@@ -13,9 +13,9 @@ React 19 components for the [Tessera](https://github.com/brunogutierre/Tessera) 
 | Surfaces   | Card, Alert, Accordion, AccordionItem                                                                |
 | Navigation | Breadcrumbs, Stepper                                                                                 |
 | Forms      | FormField, Input, Textarea, Checkbox, Radio, Switch, Choice, Fieldset, PinInput, NumberField, Slider |
-| Widgets    | Tabs, TabPanel, Tooltip, Dialog, Select, Listbox, Menu, ToastStack, toaster, Table, Paginator        |
+| Widgets    | Tabs, TabPanel, Tooltip, Dialog, Select, Listbox, Tree, Menu, ToastStack, toaster, Table, Paginator  |
 
-The remaining Angular components (Autocomplete, Calendar, Date picker, Tree) come in a later phase; see the [roadmap](../../ROADMAP.md).
+The remaining Angular components (Autocomplete, Calendar, Date picker) come in a later phase; see the [roadmap](../../ROADMAP.md).
 
 ## Setup
 
@@ -101,7 +101,7 @@ The interactive widgets are built on [React Aria](https://react-spectrum.adobe.c
 - `Stat` and `Progress` format their percentages for the `TesseraProvider` locale (React Aria's number formatter); Angular uses `LOCALE_ID`.
 - `Paginator` is controlled: `pageIndex` / `onPageIndexChange`, and `onPageSizeChange(size, pageIndex)` gives the page that keeps the first visible item on screen, instead of the two-way `[(pageIndex)]` and `[(pageSize)]`.
 - Tooltip, Dialog, Select's list, Menu's actions and the toast stack render in a portal at the end of `<body>` (React Aria), where Angular places its popovers next to the trigger. A theme or mode set on an inner element (`data-tes-theme`, `data-tes-mode`) does not reach them; set it on `<html>`.
-- On the server, React renders the required asterisk, the Tag remove label and the content of an expanded accordion section; Angular only adds them after the first render in the browser. The contract test records them as known Angular gaps.
+- On the server, React renders the children of an expanded Tree node, the required asterisk, the Tag remove label and the content of an expanded accordion section; Angular only adds them after the first render in the browser. The contract test records them as known Angular gaps.
 
 ## How it is tested
 

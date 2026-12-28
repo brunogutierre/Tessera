@@ -1,8 +1,9 @@
 'use client';
-import { useId, useRef, useState, useSyncExternalStore } from 'react';
+import { useId, useRef, useState } from 'react';
 import type { FocusEvent, KeyboardEvent } from 'react';
 import { cx } from '../cx.js';
 import { useFormField } from '../form-field/form-field.js';
+import { useHydrated } from '../hydrated.js';
 import { Icon } from '../icon/icon.js';
 import type { SelectOption } from '../select/select.js';
 
@@ -39,18 +40,6 @@ export interface MultipleListboxProps extends ListboxBaseProps {
 }
 
 export type ListboxProps = SingleListboxProps | MultipleListboxProps;
-
-/** Nothing changes after hydration, so there is nothing to subscribe to. */
-const noSubscription = () => () => undefined;
-
-/** False while rendering on the server and hydrating, true once running in the browser. */
-function useHydrated(): boolean {
-  return useSyncExternalStore(
-    noSubscription,
-    () => true,
-    () => false,
-  );
-}
 
 /** How long typed letters add up to one search, as in the Angular listbox. */
 const TYPEAHEAD_MS = 500;

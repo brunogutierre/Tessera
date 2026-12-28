@@ -107,6 +107,7 @@ export default [
   react('PIN input', '{ PinInput }', '1.2 kB'),
   react('Listbox', '{ Listbox }', '2.8 kB'),
   react('Slider', '{ Slider }', '0.5 kB'),
+  react('Tree', '{ Tree }', '3.5 kB'),
   react('Toolbar', '{ Toolbar, ToolbarItem, ToolbarSeparator }', '2 kB'),
   react('Tag group', '{ TagGroup }', '3.5 kB'),
   css('every component (components.css)', 'packages/styles/dist/components.css', '11.2 kB'),
