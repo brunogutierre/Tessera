@@ -452,6 +452,20 @@ const CASES: Record<string, ContractCase> = {
       ],
     }),
   },
+  'calendar with a value, today and a minimum': {
+    imports: [ng.TesCalendar],
+    angular: `<tes-calendar value="2026-11-10" today="2026-11-03" min="2026-11-05" />`,
+    react: h(react.Calendar, {
+      defaultValue: '2026-11-10',
+      today: '2026-11-03',
+      min: '2026-11-05',
+    }),
+  },
+  'calendar, empty, in another month': {
+    imports: [ng.TesCalendar],
+    angular: `<tes-calendar today="2027-02-16" />`,
+    react: h(react.Calendar, { today: '2027-02-16' }),
+  },
   slider: {
     imports: [ng.TesSlider],
     angular: `<input type="range" tes-slider aria-label="Risk tolerance" min="0" max="10" value="6" />`,
