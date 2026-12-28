@@ -1,0 +1,138 @@
+/*
+ * Tag group: a focusable list of tags (a one-row grid). The tags look like tes-tag, through the
+ * same tokens, but are styled here: a block styles only its own classes.
+ */
+@layer tessera.components {
+  .tes-tag-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--tes-space-2);
+  }
+
+  .tes-tag-group__label {
+    color: var(--tes-color-text);
+    font-size: var(--tes-text-sm);
+    font-weight: 600;
+  }
+
+  .tes-tag-group__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--tes-space-2);
+  }
+
+  .tes-tag-group__tag {
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-block-size: var(--tes-control-height-sm);
+    max-inline-size: 100%;
+    padding-inline: var(--tes-space-2);
+    border: var(--tes-border-width) solid var(--tes-color-border-strong);
+    border-radius: var(--tes-tag-radius, var(--tes-radius-sm));
+    background-color: var(--tes-color-surface);
+    color: var(--tes-color-text);
+    font-size: var(--tes-text-sm);
+    line-height: var(--tes-leading-tight);
+    cursor: default;
+  }
+
+  .tes-tag-group__tag:focus-visible {
+    outline: var(--tes-focus-ring-width) solid var(--tes-color-focus);
+    outline-offset: var(--tes-focus-ring-offset);
+  }
+
+  .tes-tag-group__cell {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--tes-space-1);
+    min-inline-size: 0;
+  }
+
+  .tes-tag-group__tag-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* 24px target inside a 24px+ tag; the negative margin keeps the visual padding even. */
+  .tes-tag-group__remove {
+    display: inline-grid;
+    place-items: center;
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+    margin-inline-end: calc(-1 * var(--tes-space-1));
+    padding: 0;
+    border: 0;
+    border-radius: var(--tes-radius-sm);
+    background: transparent;
+    color: var(--tes-color-text-muted);
+    cursor: pointer;
+    --tes-icon-size: 1rem;
+  }
+
+  .tes-tag-group__remove:hover:not(:disabled) {
+    background-color: var(--tes-color-hover);
+    color: var(--tes-color-text);
+  }
+
+  .tes-tag-group__remove:disabled {
+    cursor: not-allowed;
+  }
+
+  /* Selectable tags look pressable; selected ones are filled and show a check, not color alone. */
+  .tes-tag-group__tag[aria-selected] {
+    cursor: pointer;
+  }
+
+  .tes-tag-group__tag[aria-selected]:hover:not([data-disabled], [data-selected]) {
+    background-color: var(--tes-color-hover);
+  }
+
+  .tes-tag-group__tag[data-selected] {
+    border-color: var(--tes-color-primary);
+    background-color: var(--tes-color-primary-subtle);
+    color: var(--tes-color-on-primary-subtle);
+  }
+
+  .tes-tag-group__check.tes-icon {
+    margin-inline-start: calc(-1 * var(--tes-space-1));
+    --tes-icon-size: 1rem;
+  }
+
+  /* Muted rather than disabled text: the label stays readable (4.5:1) for low-vision users. */
+  .tes-tag-group__tag[data-disabled] {
+    border-color: var(--tes-color-border);
+    color: var(--tes-color-text-muted);
+    cursor: not-allowed;
+  }
+
+  .tes-tag-group__tag[data-disabled] .tes-tag-group__remove {
+    color: var(--tes-color-text-disabled);
+  }
+
+  .tes-tag-group__empty,
+  .tes-tag-group__description {
+    margin: 0;
+    color: var(--tes-color-text-muted);
+    font-size: var(--tes-text-sm);
+  }
+
+  .tes-tag-group__error {
+    color: var(--tes-color-danger-text);
+    font-size: var(--tes-text-sm);
+  }
+
+  @media (forced-colors: active) {
+    .tes-tag-group__tag[data-selected] {
+      forced-color-adjust: none;
+      border-color: Highlight;
+      background-color: Highlight;
+      color: HighlightText;
+    }
+
+    .tes-tag-group__tag[data-selected] .tes-tag-group__remove {
+      color: HighlightText;
+    }
+  }
+}

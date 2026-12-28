@@ -41,6 +41,8 @@ export interface Labels {
   /** Spoken after a step's label: "Reason, completed". */
   stepComplete: string;
   stepInvalid: string;
+  /** Shown by an empty tag group, where its tags were. */
+  noTags: string;
 }
 
 export const DEFAULT_LABELS: Labels = {
@@ -71,4 +73,5 @@ export const DEFAULT_LABELS: Labels = {
   steps: 'Steps',
   stepComplete: 'completed',
   stepInvalid: 'has errors',
+  noTags: 'No tags',
 };
