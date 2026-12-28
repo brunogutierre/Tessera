@@ -1,0 +1,116 @@
+/*
+ * PIN input: a one-time code shown as single-character slots. One real <input> lies over the
+ * slots, transparent, so typing, paste, SMS autofill, undo and screen readers all work natively;
+ * the slots (aria-hidden) draw its value and the caret position.
+ */
+@layer tessera.components {
+  .tes-pin-input {
+    display: inline-grid;
+    position: relative;
+    max-inline-size: 100%;
+    vertical-align: middle;
+  }
+
+  /* The input and the slots share one grid cell; the input is on top and takes every click. */
+  .tes-pin-input > * {
+    grid-area: 1 / 1;
+  }
+
+  /*
+   * Beats every .tes-input state rule (at most 0,3,0, such as :hover:not(...)) whatever order the
+   * stylesheets load in: Angular adds input.css when the inner input first renders.
+   */
+  .tes-pin-input .tes-input.tes-pin-input__input[data-tes-part] {
+    z-index: 1;
+    inline-size: 100%;
+    block-size: 100%;
+    min-block-size: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: transparent;
+    caret-color: transparent;
+    /* 16px: iOS zooms into inputs with smaller text. The text is transparent anyway. */
+    font-size: 16px;
+    outline: none;
+    box-shadow: none;
+    cursor: text;
+  }
+
+  .tes-pin-input .tes-input.tes-pin-input__input[data-tes-part]::selection {
+    background: transparent;
+  }
+
+  .tes-pin-input__slots {
+    display: flex;
+    gap: var(--tes-space-2);
+  }
+
+  .tes-pin-input__slot {
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    inline-size: calc(var(--tes-control-height-lg) * 0.9);
+    block-size: var(--tes-control-height-lg);
+    border: var(--tes-border-width) solid var(--tes-color-border-strong);
+    border-radius: var(--tes-radius-md);
+    background-color: var(--tes-color-surface);
+    color: var(--tes-color-text);
+    font-size: var(--tes-text-xl);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+
+  /* The slot where the next character goes shows the focus ring and a blinking caret. */
+  .tes-pin-input__slot[data-active] {
+    border-color: var(--tes-color-focus);
+    outline: var(--tes-focus-ring-width) solid var(--tes-color-focus);
+    outline-offset: calc(-1 * var(--tes-border-width));
+  }
+
+  .tes-pin-input__slot[data-active]:not([data-filled])::after {
+    content: '';
+    inline-size: 2px;
+    block-size: 1.1em;
+    background-color: var(--tes-color-text);
+    animation: tes-pin-caret 1s steps(1) infinite;
+  }
+
+  @keyframes tes-pin-caret {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tes-pin-input__slot[data-active]:not([data-filled])::after {
+      animation: none;
+    }
+  }
+
+  .tes-pin-input:has(.tes-pin-input__input[aria-invalid='true']) .tes-pin-input__slot {
+    border-color: var(--tes-color-danger);
+  }
+
+  .tes-pin-input:has(.tes-pin-input__input:disabled) .tes-pin-input__slot {
+    border-color: var(--tes-color-border);
+    background-color: var(--tes-color-surface-sunken);
+    color: var(--tes-color-text-disabled);
+  }
+
+  .tes-pin-input .tes-input.tes-pin-input__input[data-tes-part]:disabled {
+    cursor: not-allowed;
+  }
+
+  @media (forced-colors: active) {
+    .tes-pin-input__slot[data-active] {
+      border-color: Highlight;
+      outline-color: Highlight;
+    }
+
+    .tes-pin-input__slot[data-active]:not([data-filled])::after {
+      background-color: CanvasText;
+    }
+  }
+}
