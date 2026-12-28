@@ -140,6 +140,23 @@ const CASES: Record<string, ContractCase> = {
     angular: `<tes-tag>Invoices</tes-tag>`,
     react: h(react.Tag, null, 'Invoices'),
   },
+  'pin input, standalone with a partial value': {
+    imports: [ng.TesPinInput],
+    angular: `<tes-pin-input label="Verification code" value="12" [length]="4" />`,
+    react: h(react.PinInput, { label: 'Verification code', defaultValue: '12', length: 4 }),
+  },
+  'pin input, masked in a form field with an error': {
+    imports: [ng.TesFormField, ng.TesPinInput],
+    // Bound, not static: Angular would also copy a static `type` onto the <tes-pin-input> host.
+    angular: `<tes-form-field label="Card PIN" error="Wrong PIN">
+        <tes-pin-input [type]="'alphanumeric'" mask value="a1" [length]="4" />
+      </tes-form-field>`,
+    react: h(
+      react.FormField,
+      { label: 'Card PIN', error: 'Wrong PIN' },
+      h(react.PinInput, { type: 'alphanumeric', mask: true, defaultValue: 'a1', length: 4 }),
+    ),
+  },
   'stepper, complete, current and upcoming steps': {
     imports: [ng.TesStepper],
     angular: `<tes-stepper label="Booking" [steps]="[{ label: 'Reason' }, { label: 'Date' }, { label: 'Confirm' }]" [current]="1" />`,
