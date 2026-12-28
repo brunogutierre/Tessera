@@ -38,6 +38,7 @@ import {
   TesTabPanel,
   TesTable,
   TesTabs,
+  TesNumberField,
   TesPinInput,
   TesStepper,
   TesTag,
@@ -207,6 +208,11 @@ const CASES: Record<string, Case> = {
     host: 'tes-tabs',
     imports: [TesTabs, TesTabPanel],
     template: `<tes-tabs><tes-tab-panel label="Summary">One</tes-tab-panel><tes-tab-panel label="History">Two</tes-tab-panel></tes-tabs>`,
+  },
+  'number-field': {
+    host: 'tes-number-field',
+    imports: [TesNumberField],
+    template: `<tes-number-field label="Amount" [value]="1234.5" [format]="{ style: 'currency', currency: 'CAD' }" />`,
   },
   'pin-input': {
     host: 'tes-pin-input',
