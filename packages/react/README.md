@@ -13,9 +13,9 @@ React 19 components for the [Tessera](https://github.com/brunogutierre/Tessera) 
 | Surfaces   | Card, Alert, Accordion, AccordionItem                                                                |
 | Navigation | Breadcrumbs, Stepper                                                                                 |
 | Forms      | FormField, Input, Textarea, Checkbox, Radio, Switch, Choice, Fieldset, PinInput, NumberField, Slider |
-| Widgets    | Tabs, TabPanel, Tooltip, Dialog, Select, Menu, ToastStack, toaster, Table, Paginator                 |
+| Widgets    | Tabs, TabPanel, Tooltip, Dialog, Select, Listbox, Menu, ToastStack, toaster, Table, Paginator        |
 
-The remaining Angular components (Autocomplete, Calendar, Date picker, Listbox, Tree) come in a later phase; see the [roadmap](../../ROADMAP.md).
+The remaining Angular components (Autocomplete, Calendar, Date picker, Tree) come in a later phase; see the [roadmap](../../ROADMAP.md).
 
 ## Setup
 

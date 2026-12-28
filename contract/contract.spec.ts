@@ -384,6 +384,40 @@ const CASES: Record<string, ContractCase> = {
       h(react.ToolbarItem, { children: h(react.Button, null, 'Out') }),
     ),
   },
+  'listbox, single with a disabled option': {
+    imports: [ng.TesListbox],
+    angular: `<tes-listbox label="Sort by" value="c"
+        [options]="[{ value: 'a', label: 'Amount' }, { value: 'b', label: 'Date', disabled: true }, { value: 'c', label: 'Payee' }]" />`,
+    react: h(react.Listbox, {
+      label: 'Sort by',
+      defaultValue: 'c',
+      options: [
+        { value: 'a', label: 'Amount' },
+        { value: 'b', label: 'Date', disabled: true },
+        { value: 'c', label: 'Payee' },
+      ],
+    }),
+  },
+  'listbox, multiple and required in a form field with an error': {
+    imports: [ng.TesFormField, ng.TesListbox],
+    // React reads `required` from the FormField; Angular's control tells its field.
+    angular: `<tes-form-field label="Columns" hint="Pick some" error="Pick one">
+        <tes-listbox multiple required [value]="['a', 'c']"
+          [options]="[{ value: 'a', label: 'Amount' }, { value: 'c', label: 'Payee' }]" />
+      </tes-form-field>`,
+    react: h(
+      react.FormField,
+      { label: 'Columns', hint: 'Pick some', error: 'Pick one', required: true },
+      h(react.Listbox, {
+        multiple: true,
+        defaultValue: ['a', 'c'],
+        options: [
+          { value: 'a', label: 'Amount' },
+          { value: 'c', label: 'Payee' },
+        ],
+      }),
+    ),
+  },
   slider: {
     imports: [ng.TesSlider],
     angular: `<input type="range" tes-slider aria-label="Risk tolerance" min="0" max="10" value="6" />`,
