@@ -68,7 +68,7 @@
     "@fontsource-variable/nunito": "^5.3.1",
     "@playwright/test": "1.66.1",
     "@size-limit/preset-small-lib": "^14.3.0",
-    "@storybook/addon-a11y": "11.0.7",
+    "@storybook/addon-a11y": "11.1.2",
     "@storybook/addon-docs": "11.1.2",
     "@storybook/addon-vitest": "11.1.2",
     "@storybook/angular-vite": "11.1.2",
