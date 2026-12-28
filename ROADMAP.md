@@ -80,11 +80,16 @@ Each phase ends with something visible: a release, a demo or a page.
 
 - `TesseraShowcase` grows: prerendering, Lighthouse budgets and a landing page
 - An open-source patient portal (Care theme): sign-in, dashboard, appointment booking, records and messages; English and Canadian French, RTL toggle, Playwright and axe on every route, accessibility statement
+- New components, in Angular and React, each added with the portal screen that first uses it:
+  - **Stepper**: the steps of a multi-step flow, with the current, completed and invalid steps announced (appointment booking)
+  - **PIN input**: a one-time code split into single-character fields, with paste, autofill (`autocomplete="one-time-code"`) and a single accessible name (sign-in verification)
+  - **Tag group**: a focusable list of tags with keyboard navigation, selection and removal (filters in records and messages)
 
 ### Phase 7: Tessera Pro and the live demos
 
 - Demo products for fictional companies: an admin console (Angular, Enterprise), the full digital bank (React, Fintech, growing from Northvale Bank lite) and a seasonal store (TesseraThemes)
 - All demos live on the showcase site, plus a pricing page
+- New component, in Angular and React: **Number field** with currency, percent and unit formats through `Intl.NumberFormat`, locale-aware parsing (English and Canadian French), and stepping by arrow keys (the bank's transfer and budget screens)
 
 ### Phase 8: Parity and 1.0
 
@@ -92,6 +97,26 @@ Each phase ends with something visible: a release, a demo or a page.
 - `ng add @brunogutierre/tessera`
 - Per-component WCAG 2.2 mapping and keyboard maps
 - 1.0.0 for all packages: API freeze and a deprecation policy
+
+### Version 1.1 (optional)
+
+Candidates, not commitments: each one ships only if a demo needs it or users ask for it, in both frameworks, as a minor release.
+
+- Command palette: a <kbd>Ctrl</kbd>+<kbd>K</kbd> search dialog for pages and actions (admin console)
+- Drop zone and file trigger: file upload by drag and drop or by a button
+- Timeline: events in chronological order (patient history, account activity)
+- Splitter: resizable panels, also by keyboard
+- Sparkline and other small charts drawn with the generated dataviz palettes
+- Ring progress and meter group: several values within one known range, such as a budget by category
+- QR code: generated as SVG with no runtime dependency
+- Signature pad, with a typed signature as the accessible alternative
+- Color area and color picker, also used by the Storybook theme builder
+- Comparison: a before-and-after slider (light and dark modes, seasonal themes)
+- Guided tour for a first visit
+- Carousel on CSS scroll snap, using scroll markers where the browser supports them
+- Organization chart built on the tree
+- Formatters: relative time, file size and number, through `Intl`
+- Rating
 
 ## Later
 
