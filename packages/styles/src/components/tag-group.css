@@ -134,5 +134,10 @@
     .tes-tag-group__tag[data-selected] .tes-tag-group__remove {
       color: HighlightText;
     }
+
+    .tes-tag-group__tag[data-disabled] {
+      border-color: GrayText;
+      color: GrayText;
+    }
   }
 }

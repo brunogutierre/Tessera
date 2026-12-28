@@ -5,7 +5,7 @@ import { provideTessera } from '../core/theme';
 import { TesTagGroup, tesTagGroupAfterRemove, tesTagGroupNext } from './tag-group';
 import type { TesTagItem, TesTagSelectionMode } from './tag-group';
 
-// The same cases run against the React helpers (packages/react/src/tag-group/tag-group.test.ts).
+// contract/contract.spec.ts runs these cases against both the Angular and the React helpers.
 describe('tesTagGroupNext', () => {
   const none = [false, false, false, false];
   it('moves forward and back in reading order, flipped in right-to-left', () => {

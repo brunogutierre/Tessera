@@ -176,6 +176,35 @@ const CASES: Record<string, ContractCase> = {
       current: 2,
     }),
   },
+  'tag group, multiple selection and removable, with a description and an error': {
+    imports: [ng.TesTagGroup],
+    angular: `<tes-tag-group label="Filters" description="Apply to every page" error="Too many"
+        selectionMode="multiple" removable [selected]="['b']"
+        [items]="[{ value: 'a', label: 'Overdue' }, { value: 'b', label: 'EMEA' }, { value: 'c', label: 'Archived', disabled: true }]" />`,
+    react: h(react.TagGroup, {
+      label: 'Filters',
+      description: 'Apply to every page',
+      error: 'Too many',
+      selectionMode: 'multiple',
+      onRemove: () => undefined,
+      selected: ['b'],
+      items: [
+        { value: 'a', label: 'Overdue' },
+        { value: 'b', label: 'EMEA' },
+        { value: 'c', label: 'Archived', disabled: true },
+      ],
+    }),
+  },
+  'tag group, not selectable': {
+    imports: [ng.TesTagGroup],
+    angular: `<tes-tag-group label="Keywords" [items]="[{ value: 'a', label: 'Invoices' }]" />`,
+    react: h(react.TagGroup, { label: 'Keywords', items: [{ value: 'a', label: 'Invoices' }] }),
+  },
+  'tag group, empty': {
+    imports: [ng.TesTagGroup],
+    angular: `<tes-tag-group label="Keywords" [items]="[]" />`,
+    react: h(react.TagGroup, { label: 'Keywords', items: [] }),
+  },
   'tag, removable and disabled': {
     imports: [ng.TesTag],
     // Bound, not static: Angular would also copy a static `disabled` onto the <tes-tag> host.
@@ -558,5 +587,50 @@ describe('Angular and React share their defaults', () => {
 
   it('labels', () => {
     expect(sampled(react.DEFAULT_LABELS)).toEqual(sampled(ng.DEFAULT_LABELS));
+  });
+});
+
+/**
+ * The tag group's keyboard rules are written in each package (no shared runtime code between
+ * them); one table of cases checks that both implementations agree.
+ */
+describe('Angular and React move focus in a tag group the same way', () => {
+  const none = [false, false, false, false];
+  const someDisabled = [true, false, true, false];
+  const next: [
+    key: string,
+    from: number,
+    disabled: boolean[],
+    rtl: boolean,
+    expected: number | null,
+  ][] = [
+    ['ArrowRight', 1, none, false, 2],
+    ['ArrowLeft', 1, none, false, 0],
+    ['ArrowRight', 1, none, true, 0],
+    ['ArrowLeft', 1, none, true, 2],
+    ['ArrowDown', 1, none, true, 2],
+    ['ArrowUp', 1, none, true, 0],
+    ['ArrowRight', 3, none, false, null],
+    ['ArrowLeft', 0, none, false, null],
+    ['a', 1, none, false, null],
+    ['ArrowRight', 1, someDisabled, false, 3],
+    ['ArrowLeft', 1, someDisabled, false, null],
+    ['Home', 3, someDisabled, false, 1],
+    ['End', 1, [false, false, true], false, 1],
+  ];
+  it.each(next)('%s from %i (rtl: %s)', (key, from, disabled, rtl, expected) => {
+    expect(ng.tesTagGroupNext(key, from, disabled, rtl)).toBe(expected);
+    expect(react.tagGroupNext(key, from, disabled, rtl)).toBe(expected);
+  });
+
+  const afterRemove: [removed: number, remaining: boolean[], expected: number][] = [
+    [1, [false, false, false], 1], // a middle tag: the one now in its place
+    [3, [false, false, false], 2], // the last tag: the one before
+    [0, [], -1], // the only tag: the "No tags" text
+    [1, [false, true, true], 0], // only disabled tags after it
+  ];
+  it.each(afterRemove)('after removing %i', (removed, remaining, expected) => {
+    expect(ng.tesTagGroupAfterRemove(removed, remaining)).toBe(expected);
+    expect(react.tagGroupAfterRemove(removed, remaining)).toBe(expected);
   });
 });

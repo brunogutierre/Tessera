@@ -28,6 +28,7 @@ export const HOST_TAGS: Record<string, string> = {
   'tes-stat': 'div',
   'tes-stepper': 'div',
   'tes-tag': 'span',
+  'tes-tag-group': 'div',
   'tes-tab-panel': 'div',
   'tes-tabs': 'div',
 };

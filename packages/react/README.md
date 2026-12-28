@@ -9,7 +9,7 @@ React 19 components for the [Tessera](https://github.com/brunogutierre/Tessera) 
 | Group      | Components                                                                           |
 | ---------- | ------------------------------------------------------------------------------------ |
 | Display    | Badge, Icon, Spinner, Avatar, Skeleton, Stat, Progress                               |
-| Actions    | Button, ButtonLink, Tag                                                              |
+| Actions    | Button, ButtonLink, Tag, TagGroup                                                    |
 | Surfaces   | Card, Alert, Accordion, AccordionItem                                                |
 | Navigation | Breadcrumbs, Stepper                                                                 |
 | Forms      | FormField, Input, Textarea, Checkbox, Radio, Switch, Choice, Fieldset, PinInput      |
@@ -93,6 +93,7 @@ The interactive widgets are built on [React Aria](https://react-spectrum.adobe.c
 - Toasts: `toaster.show({ message, tone, action, duration })` (callable from anywhere) replaces the injected `TesToaster`, and `<ToastStack />` must be rendered once in the app; Angular creates its stack on the first toast. Each toast is a React Aria alert dialog with its message in a `role="alert"`, so every tone is announced assertively and toasts take focus (F6 reaches the region); Angular announces through the CDK `LiveAnnouncer`, politely except for `danger`, and renders a plain list.
 - `Table` is data-driven (`columns`, `rows`, `rowKey`, `caption`) and is a grid: arrow keys move between cells, Enter on a header sorts by it, and `selectionMode` adds checkbox selection with a select-all header (React Aria's table hooks). Angular's `table[tes-table]` styles a native table the app writes, with sort buttons in the headers and no cell navigation. Both use the same classes, `data-type="number"`, `data-sorted` and `data-selected`, and the same `{ active, direction }` sort, sorted by `sortRows` (`tesSortRows` in Angular).
 - `AccordionItem` takes `expanded` / `defaultExpanded` / `onExpandedChange` instead of `[(expanded)]`. Arrow keys, Home and End move between the headers, as with `@angular/aria`.
+- `TagGroup` takes `selected` / `defaultSelected` / `onSelectedChange` instead of `[(selected)]`, and shows remove buttons when it has `onRemove` (Angular: `removable` and `(removed)`). It reads the text direction from the `TesseraProvider` locale; Angular reads the CDK `Directionality`. It does not use React Aria's `useTagGroup`: that hook brings its own ids, labelling and focus state, which the Angular markup would then have to copy; the one-row grid's keyboard rules are small, so both packages write them (`tagGroupNext`, `tagGroupAfterRemove`) and the contract test checks they agree.
 - `PinInput` takes `value` / `defaultValue` / `onChange(value)` and `onComplete(code)` instead of `[(value)]` and `(completed)`; `className` goes on the wrapper and every other prop on the input.
 - `Stepper` makes earlier steps buttons when it has `onStepSelect`; Angular uses the `navigable` input and the `(stepSelected)` output.
 - `Stat` and `Progress` format their percentages for the `TesseraProvider` locale (React Aria's number formatter); Angular uses `LOCALE_ID`.
