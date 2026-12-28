@@ -73,13 +73,14 @@ const react = (name, exports, limit) => ({
 const css = (name, path, limit) => ({ name: `CSS: ${name}`, path, limit, rolldown: false });
 
 export default [
-  angular('whole library', '*', '28.5 kB'),
+  angular('whole library', '*', '29.2 kB'),
   angular('Button', '{ TesButton }', '3.2 kB'),
   angular('FormField + Input', '{ TesFormField, TesInput }', '4.5 kB'),
   angular('Select', '{ TesSelect }', '5.9 kB'),
   angular('Table', '{ TesTable }', '1.7 kB'),
   angular('Date picker', '{ TesDatePicker }', '9.7 kB'),
   angular('Stepper', '{ TesStepper }', '4.2 kB'),
+  angular('Number field', '{ TesNumberField }', '5.5 kB'),
   angular('PIN input', '{ TesPinInput }', '5.5 kB'),
   angular('Tag group', '{ TesTagGroup }', '5 kB'),
   // React Aria is a dependency (not a peer like @angular/aria), so it counts. Most of each widget's
@@ -102,6 +103,7 @@ export default [
   react('Breadcrumbs', '{ Breadcrumbs }', '550 B'),
   react('Accordion', '{ Accordion, AccordionItem }', '2.3 kB'),
   react('Stepper', '{ Stepper }', '2.1 kB'),
+  react('Number field', '{ NumberField }', '2.1 kB'),
   react('PIN input', '{ PinInput }', '1.2 kB'),
   react('Tag group', '{ TagGroup }', '3.5 kB'),
   css('every component (components.css)', 'packages/styles/dist/components.css', '11.2 kB'),
