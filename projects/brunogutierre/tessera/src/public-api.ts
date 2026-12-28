@@ -32,6 +32,7 @@ export type { TesButtonSize, TesButtonVariant } from './lib/button/button';
 export { TesBadge } from './lib/badge/badge';
 export type { TesBadgeVariant, TesTone } from './lib/badge/badge';
 export { TesTag } from './lib/tag/tag';
+export { TesStepper, tesStepState, type TesStep, type TesStepState } from './lib/stepper/stepper';
 export { TesAvatar, initials } from './lib/avatar/avatar';
 export type { TesAvatarSize } from './lib/avatar/avatar';
 export { TesCard } from './lib/card/card';
