@@ -269,6 +269,10 @@ npm test
 
 To accept an intended visual change: `npm run build-storybook && npm run test:visual:container -- --update-snapshots`.
 
+## Tessera Pro
+
+Tessera Pro is a set of commercial demo products built only from the published Tessera packages. The first is **[Kestrel Admin](https://brunogutierre.github.io/TesseraShowcase/admin/)**, an admin console for a fictional company (Angular, Enterprise theme, English and Canadian French): users, roles and permissions, workspace settings, API keys, billing and an audit log. The demo runs on fixture data with no backend. Its source is private; the open-source demos live in [TesseraShowcase](https://github.com/brunogutierre/TesseraShowcase).
+
 ## Releases
 
 Versions follow SemVer and are listed in [CHANGELOG.md](projects/brunogutierre/tessera/CHANGELOG.md). [VERSIONING.md](VERSIONING.md) defines the public API, the deprecation policy and the support window; [SECURITY.md](SECURITY.md) explains how to report a vulnerability. Publishing a GitHub Release `vX.Y.Z` runs `.github/workflows/publish.yml`: it checks that the tag matches the package version, runs lint, tests and package checks, and publishes to npm with provenance through npm Trusted Publishing (OIDC, no token).
