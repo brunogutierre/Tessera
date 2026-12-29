@@ -90,6 +90,9 @@ Each phase ends with something visible: a release, a demo or a page.
 - Demo products for fictional companies: an admin console (Angular, Enterprise), the full digital bank (React, Fintech, growing from Northvale Bank lite) and a seasonal store (TesseraThemes)
 - All demos live on the showcase site, plus a pricing page
 - New component, in Angular and React: **Number field** with currency, percent and unit formats through `Intl.NumberFormat`, locale-aware parsing (English and Canadian French), and stepping by arrow keys (the bank's transfer and budget screens)
+- Progress:
+  - Done: **Kestrel Admin**, the admin console (Angular, Enterprise), built in a private `tessera-pro` repository and deployed as a static demo under the showcase site's `/admin/` path, with a card on the landing page. Screens: dashboard, users (list, bulk actions, detail and profile form), roles and permissions, workspace settings, API keys, billing and audit log; English and Canadian French; Playwright and axe on every route
+  - Next: a waitlist on GitHub Discussions and the pricing page link to it, then the full bank and the seasonal store
 
 ### Phase 8: Parity and 1.0
 
