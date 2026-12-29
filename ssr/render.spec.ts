@@ -38,6 +38,7 @@ import {
   TesTabPanel,
   TesTable,
   TesTabs,
+  TesPinInput,
   TesStepper,
   TesTag,
   TesThemeScope,
@@ -205,6 +206,11 @@ const CASES: Record<string, Case> = {
     host: 'tes-tabs',
     imports: [TesTabs, TesTabPanel],
     template: `<tes-tabs><tes-tab-panel label="Summary">One</tes-tab-panel><tes-tab-panel label="History">Two</tes-tab-panel></tes-tabs>`,
+  },
+  'pin-input': {
+    host: 'tes-pin-input',
+    imports: [TesPinInput],
+    template: `<tes-pin-input label="Verification code" value="12" />`,
   },
   stepper: {
     host: 'tes-stepper',

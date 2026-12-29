@@ -12,7 +12,7 @@ React 19 components for the [Tessera](https://github.com/brunogutierre/Tessera) 
 | Actions    | Button, ButtonLink, Tag                                                              |
 | Surfaces   | Card, Alert, Accordion, AccordionItem                                                |
 | Navigation | Breadcrumbs, Stepper                                                                 |
-| Forms      | FormField, Input, Textarea, Checkbox, Radio, Switch, Choice, Fieldset                |
+| Forms      | FormField, Input, Textarea, Checkbox, Radio, Switch, Choice, Fieldset, PinInput      |
 | Widgets    | Tabs, TabPanel, Tooltip, Dialog, Select, Menu, ToastStack, toaster, Table, Paginator |
 
 The remaining Angular components (Autocomplete, Calendar, Date picker, Listbox, Slider, Toolbar, Tree) come in a later phase; see the [roadmap](../../ROADMAP.md).
@@ -93,6 +93,7 @@ The interactive widgets are built on [React Aria](https://react-spectrum.adobe.c
 - Toasts: `toaster.show({ message, tone, action, duration })` (callable from anywhere) replaces the injected `TesToaster`, and `<ToastStack />` must be rendered once in the app; Angular creates its stack on the first toast. Each toast is a React Aria alert dialog with its message in a `role="alert"`, so every tone is announced assertively and toasts take focus (F6 reaches the region); Angular announces through the CDK `LiveAnnouncer`, politely except for `danger`, and renders a plain list.
 - `Table` is data-driven (`columns`, `rows`, `rowKey`, `caption`) and is a grid: arrow keys move between cells, Enter on a header sorts by it, and `selectionMode` adds checkbox selection with a select-all header (React Aria's table hooks). Angular's `table[tes-table]` styles a native table the app writes, with sort buttons in the headers and no cell navigation. Both use the same classes, `data-type="number"`, `data-sorted` and `data-selected`, and the same `{ active, direction }` sort, sorted by `sortRows` (`tesSortRows` in Angular).
 - `AccordionItem` takes `expanded` / `defaultExpanded` / `onExpandedChange` instead of `[(expanded)]`. Arrow keys, Home and End move between the headers, as with `@angular/aria`.
+- `PinInput` takes `value` / `defaultValue` / `onChange(value)` and `onComplete(code)` instead of `[(value)]` and `(completed)`; `className` goes on the wrapper and every other prop on the input.
 - `Stepper` makes earlier steps buttons when it has `onStepSelect`; Angular uses the `navigable` input and the `(stepSelected)` output.
 - `Stat` and `Progress` format their percentages for the `TesseraProvider` locale (React Aria's number formatter); Angular uses `LOCALE_ID`.
 - `Paginator` is controlled: `pageIndex` / `onPageIndexChange`, and `onPageSizeChange(size, pageIndex)` gives the page that keeps the first visible item on screen, instead of the two-way `[(pageIndex)]` and `[(pageSize)]`.
