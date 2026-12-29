@@ -4,6 +4,12 @@ All notable changes to `@brunogutierre/tessera` are documented here. The format 
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [0.6.1]
+
+### Fixed
+
+- PIN input: a code pasted with spaces or dashes, such as `987 654` or `123-456`, is kept whole. The input no longer sets a native `maxlength`, which made the browser cut the pasted text before the separators were dropped. A character typed into a full code is dropped without firing `completed` / `onComplete` again.
+
 ## [0.6.0]
 
 New components for the showcase demos and the last steps before 1.0: Stepper, PIN input, Tag group and Number field, an `ng add` schematic, and a WCAG 2.2 and keyboard map for every component in the documentation. `@brunogutierre/tessera-react` 0.3.0 ships the same components and reaches parity with Angular.
