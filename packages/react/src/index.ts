@@ -18,6 +18,14 @@ export {
 } from './button/button.js';
 export { ButtonLink, type ButtonLinkProps } from './button/button-link.js';
 export { Tag, type TagProps } from './tag/tag.js';
+export {
+  TagGroup,
+  tagGroupAfterRemove,
+  tagGroupNext,
+  type TagGroupProps,
+  type TagItem,
+  type TagSelectionMode,
+} from './tag-group/tag-group.js';
 export { PinInput, pinClean, type PinInputProps, type PinType } from './pin-input/pin-input.js';
 export {
   Stepper,

@@ -41,6 +41,7 @@ import {
   TesPinInput,
   TesStepper,
   TesTag,
+  TesTagGroup,
   TesThemeScope,
   TesToaster,
   TesToolbar,
@@ -216,6 +217,11 @@ const CASES: Record<string, Case> = {
     host: 'tes-stepper',
     imports: [TesStepper],
     template: `<tes-stepper [steps]="[{ label: 'Reason' }, { label: 'Confirm' }]" [current]="1" />`,
+  },
+  'tag-group': {
+    host: 'tes-tag-group',
+    imports: [TesTagGroup],
+    template: `<tes-tag-group label="Filters" selectionMode="multiple" removable [items]="[{ value: 'a', label: 'Overdue' }]" [selected]="['a']" />`,
   },
   tag: { host: 'tes-tag', imports: [TesTag], template: `<tes-tag>Invoices</tes-tag>` },
   'theme-scope': {

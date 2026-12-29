@@ -73,7 +73,7 @@ const react = (name, exports, limit) => ({
 const css = (name, path, limit) => ({ name: `CSS: ${name}`, path, limit, rolldown: false });
 
 export default [
-  angular('whole library', '*', '27 kB'),
+  angular('whole library', '*', '28.5 kB'),
   angular('Button', '{ TesButton }', '3.2 kB'),
   angular('FormField + Input', '{ TesFormField, TesInput }', '4.5 kB'),
   angular('Select', '{ TesSelect }', '5.9 kB'),
@@ -81,6 +81,7 @@ export default [
   angular('Date picker', '{ TesDatePicker }', '9.7 kB'),
   angular('Stepper', '{ TesStepper }', '4.2 kB'),
   angular('PIN input', '{ TesPinInput }', '5.5 kB'),
+  angular('Tag group', '{ TesTagGroup }', '5 kB'),
   // React Aria is a dependency (not a peer like @angular/aria), so it counts. Most of each widget's
   // figure is its shared core (press, focus, hover, i18n, overlays), which the widgets share:
   // Tooltip and Dialog are about 14 kB alone, but add 6 and 3 kB next to the others. Select, Menu and
@@ -102,7 +103,8 @@ export default [
   react('Accordion', '{ Accordion, AccordionItem }', '2.3 kB'),
   react('Stepper', '{ Stepper }', '2.1 kB'),
   react('PIN input', '{ PinInput }', '1.2 kB'),
-  css('every component (components.css)', 'packages/styles/dist/components.css', '10.7 kB'),
+  react('Tag group', '{ TagGroup }', '3.5 kB'),
+  css('every component (components.css)', 'packages/styles/dist/components.css', '11.2 kB'),
   css(
     'tokens, one theme',
     [

@@ -40,6 +40,8 @@ export interface TesLabels {
   /** Spoken after a step's label: "Reason, completed". */
   stepComplete: string;
   stepInvalid: string;
+  /** Shown by an empty tag group, where its tags were. */
+  noTags: string;
 }
 
 export const DEFAULT_LABELS: TesLabels = {
@@ -70,6 +72,7 @@ export const DEFAULT_LABELS: TesLabels = {
   steps: 'Steps',
   stepComplete: 'completed',
   stepInvalid: 'has errors',
+  noTags: 'No tags',
 };
 
 /** The labels in use. Components inject this token; apps set it through `provideTessera()`. */

@@ -64,6 +64,7 @@ Show how a production-grade design system is built with modern Angular: design t
 | Spinner      | `tes-spinner`                             | native     | Indeterminate progressbar; pulses with reduced motion                       |
 | Badge        | `tes-badge`                               | native     | 6 tones, subtle or solid; text always states the status                     |
 | Tag          | `tes-tag`                                 | native     | Optional remove button named "Remove {text}"                                |
+| Tag group    | `tes-tag-group`                           | CDK bidi   | One-row grid: arrows, select one or many, Delete removes; focus moves on    |
 | Avatar       | `tes-avatar`                              | native     | Picture or initials; falls back when the picture fails                      |
 | Card         | `tes-card`, `article[tes-card]`           | native     | Outlined, elevated or filled; optional header and footer                    |
 | Skeleton     | `tes-skeleton`                            | native     | Text lines, rectangle or circle; always `aria-hidden`                       |
