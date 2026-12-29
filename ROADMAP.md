@@ -96,6 +96,7 @@ Each phase ends with something visible: a release, a demo or a page.
 - The remaining React components: Autocomplete, Calendar, Date picker, Listbox, Slider, Toolbar and Tree
 - `ng add @brunogutierre/tessera`
 - Per-component WCAG 2.2 mapping and keyboard maps
+- Released in Tessera 0.6.0 and `tessera-react` 0.3.0: the Phase 6 and 7 components (Stepper, PIN input, Tag group, Number field), React parity, `ng add` and the accessibility map
 - 1.0.0 for all packages: API freeze and a deprecation policy
 
 ### Version 1.1 (optional)
