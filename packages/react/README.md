@@ -6,16 +6,16 @@ React 19 components for the [Tessera](https://github.com/brunogutierre/Tessera) 
 
 ## Components
 
-| Group      | Components                                                                                   |
-| ---------- | -------------------------------------------------------------------------------------------- |
-| Display    | Badge, Icon, Spinner, Avatar, Skeleton, Stat, Progress                                       |
-| Actions    | Button, ButtonLink, Tag, TagGroup                                                            |
-| Surfaces   | Card, Alert, Accordion, AccordionItem                                                        |
-| Navigation | Breadcrumbs, Stepper                                                                         |
-| Forms      | FormField, Input, Textarea, Checkbox, Radio, Switch, Choice, Fieldset, PinInput, NumberField |
-| Widgets    | Tabs, TabPanel, Tooltip, Dialog, Select, Menu, ToastStack, toaster, Table, Paginator         |
+| Group      | Components                                                                                           |
+| ---------- | ---------------------------------------------------------------------------------------------------- |
+| Display    | Badge, Icon, Spinner, Avatar, Skeleton, Stat, Progress                                               |
+| Actions    | Button, ButtonLink, Tag, TagGroup                                                                    |
+| Surfaces   | Card, Alert, Accordion, AccordionItem                                                                |
+| Navigation | Breadcrumbs, Stepper                                                                                 |
+| Forms      | FormField, Input, Textarea, Checkbox, Radio, Switch, Choice, Fieldset, PinInput, NumberField, Slider |
+| Widgets    | Tabs, TabPanel, Tooltip, Dialog, Select, Menu, ToastStack, toaster, Table, Paginator                 |
 
-The remaining Angular components (Autocomplete, Calendar, Date picker, Listbox, Slider, Toolbar, Tree) come in a later phase; see the [roadmap](../../ROADMAP.md).
+The remaining Angular components (Autocomplete, Calendar, Date picker, Listbox, Toolbar, Tree) come in a later phase; see the [roadmap](../../ROADMAP.md).
 
 ## Setup
 
