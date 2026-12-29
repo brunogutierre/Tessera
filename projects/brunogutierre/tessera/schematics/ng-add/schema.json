@@ -1,0 +1,34 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema",
+  "$id": "TesseraNgAdd",
+  "title": "Tessera ng-add",
+  "type": "object",
+  "properties": {
+    "project": {
+      "type": "string",
+      "description": "The application to add Tessera to. The workspace's only or default application when omitted.",
+      "$default": { "$source": "projectName" }
+    },
+    "theme": {
+      "type": "string",
+      "description": "The first theme, set on <html> so the first paint is already themed.",
+      "enum": ["enterprise", "fintech", "care"],
+      "default": "enterprise",
+      "x-prompt": {
+        "message": "Which theme should the app start with?",
+        "type": "list",
+        "items": [
+          { "value": "enterprise", "label": "Enterprise: dense and sober, for back offices" },
+          { "value": "fintech", "label": "Fintech: high contrast, for trading and banking" },
+          { "value": "care", "label": "Care: soft and calm, for health and services" }
+        ]
+      }
+    },
+    "mode": {
+      "type": "string",
+      "description": "Light, dark, or the system's setting.",
+      "enum": ["system", "light", "dark"],
+      "default": "system"
+    }
+  }
+}
