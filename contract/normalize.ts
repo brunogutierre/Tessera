@@ -16,6 +16,7 @@ export const HOST_TAGS: Record<string, string> = {
   'tes-avatar': 'span',
   'tes-badge': 'span',
   'tes-breadcrumbs': 'div',
+  'tes-calendar': 'div',
   'tes-card': 'div',
   'tes-form-field': 'div',
   'tes-icon': 'span',

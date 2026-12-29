@@ -87,7 +87,7 @@ export default [
   // figure is its shared core (press, focus, hover, i18n, overlays), which the widgets share:
   // Tooltip and Dialog are about 14 kB alone, but add 6 and 3 kB next to the others. Select, Menu and
   // Table are the largest (collections, selection, positioning and labels in every language).
-  react('whole library', '*', '72 kB'),
+  react('whole library', '*', '74 kB'),
   react('Button', '{ Button }', '900 B'),
   react('FormField + Input', '{ FormField, Input }', '2.3 kB'),
   react('Tabs', '{ Tabs, TabPanel }', '23.5 kB'),
@@ -106,6 +106,7 @@ export default [
   react('Number field', '{ NumberField }', '2.1 kB'),
   react('PIN input', '{ PinInput }', '1.2 kB'),
   react('Listbox', '{ Listbox }', '2.8 kB'),
+  react('Calendar', '{ Calendar }', '4 kB'),
   react('Slider', '{ Slider }', '0.5 kB'),
   react('Tree', '{ Tree }', '3.5 kB'),
   react('Toolbar', '{ Toolbar, ToolbarItem, ToolbarSeparator }', '2 kB'),
