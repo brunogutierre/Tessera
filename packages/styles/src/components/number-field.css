@@ -1,0 +1,14 @@
+/*
+ * Number field: a text input that reads and writes numbers in the page's locale (currency, percent,
+ * units). The input itself is a regular .tes-input; this block only lines the digits up.
+ */
+@layer tessera.components {
+  .tes-number-field {
+    display: block;
+  }
+
+  /* Digits of equal width, so a value does not jitter while it is typed or stepped. */
+  .tes-number-field__input.tes-input {
+    font-variant-numeric: tabular-nums;
+  }
+}

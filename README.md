@@ -81,6 +81,7 @@ Show how a production-grade design system is built with modern Angular: design t
 | Slider       | `input[type=range][tes-slider]`           | native     | Filled track follows the value, even when set by a form                     |
 | Choice       | `label[tes-choice]`                       | native     | Clickable label for a checkbox, radio or switch                             |
 | Fieldset     | `fieldset[tes-fieldset]`                  | native     | Legend, hint and error for a group of choices                               |
+| Number field | `tes-number-field`                        | native     | Locale-aware money, percent and units; arrow keys step                      |
 | PIN input    | `tes-pin-input`                           | native     | One-time code in boxes over one real input: paste and SMS autofill work     |
 | Tooltip      | `[tesTooltip]`                            | CDK        | WCAG 1.4.13: dismissible, hoverable; always the description                 |
 | Menu         | `tes-menu`                                | Aria + CDK | Menu button with data-driven items, separators, danger                      |

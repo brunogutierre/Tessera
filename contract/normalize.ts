@@ -20,6 +20,7 @@ export const HOST_TAGS: Record<string, string> = {
   'tes-form-field': 'div',
   'tes-icon': 'span',
   'tes-menu': 'div',
+  'tes-number-field': 'div',
   'tes-paginator': 'div',
   'tes-pin-input': 'div',
   'tes-progress': 'div',
@@ -38,7 +39,7 @@ export const HOST_TAGS: Record<string, string> = {
  * including React Aria's bookkeeping (`data-key`, `data-collection`, `data-react-aria-*`).
  */
 const KEEP =
-  /^(class|id|role|type|disabled|for|href|alt|tabindex|hidden|data-(?!ng|key$|collection$|react-aria).+|aria-.+|style)$/;
+  /^(class|id|role|type|disabled|readonly|inputmode|for|href|alt|tabindex|hidden|data-(?!ng|key$|collection$|react-aria).+|aria-.+|style)$/;
 /** Attributes whose value names other elements by id. */
 const ID_REFS = new Set([
   'for',

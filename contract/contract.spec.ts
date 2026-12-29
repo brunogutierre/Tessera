@@ -157,6 +157,34 @@ const CASES: Record<string, ContractCase> = {
       h(react.PinInput, { type: 'alphanumeric', mask: true, defaultValue: 'a1', length: 4 }),
     ),
   },
+  'number field, standalone currency in Canadian French': {
+    imports: [ng.TesNumberField],
+    angular: `<tes-number-field label="Montant" locale="fr-CA" [value]="1234.5"
+        [format]="{ style: 'currency', currency: 'CAD' }" />`,
+    react: h(react.NumberField, {
+      label: 'Montant',
+      locale: 'fr-CA',
+      defaultValue: 1234.5,
+      format: { style: 'currency', currency: 'CAD' },
+    }),
+  },
+  'number field, read-only whole number in a form field with an error': {
+    imports: [ng.TesFormField, ng.TesNumberField],
+    // Bound, not static: Angular would also copy a static `readonly` onto the host.
+    angular: `<tes-form-field label="Quantity" error="Too many">
+        <tes-number-field locale="en-CA" [value]="12" [format]="{ maximumFractionDigits: 0 }" [readonly]="true" />
+      </tes-form-field>`,
+    react: h(
+      react.FormField,
+      { label: 'Quantity', error: 'Too many' },
+      h(react.NumberField, {
+        locale: 'en-CA',
+        defaultValue: 12,
+        format: { maximumFractionDigits: 0 },
+        readOnly: true,
+      }),
+    ),
+  },
   'stepper, complete, current and upcoming steps': {
     imports: [ng.TesStepper],
     angular: `<tes-stepper label="Booking" [steps]="[{ label: 'Reason' }, { label: 'Date' }, { label: 'Confirm' }]" [current]="1" />`,
@@ -632,5 +660,74 @@ describe('Angular and React move focus in a tag group the same way', () => {
   it.each(afterRemove)('after removing %i', (removed, remaining, expected) => {
     expect(ng.tesTagGroupAfterRemove(removed, remaining)).toBe(expected);
     expect(react.tagGroupAfterRemove(removed, remaining)).toBe(expected);
+  });
+});
+
+/**
+ * Each package has its own copy of the number parser (they share no runtime code); one table of
+ * cases checks that both copies read and step numbers the same way.
+ */
+describe('Angular and React read numbers the same way', () => {
+  const cad = { style: 'currency', currency: 'CAD' } as const;
+  const percent = { style: 'percent', maximumFractionDigits: 2 } as const;
+  const kg = { style: 'unit', unit: 'kilogram' } as const;
+  const parse: [
+    text: string,
+    locale: string,
+    format: ng.TesNumberFormat,
+    expected: number | null,
+  ][] = [
+    ['1,234.5', 'en-CA', {}, 1234.5],
+    ['$1,234.50', 'en-CA', cad, 1234.5],
+    ['CAD 1234.5', 'en-CA', cad, 1234.5],
+    ['-12', 'en-CA', {}, -12],
+    ['1\u00a0234,50\u00a0$', 'fr-CA', cad, 1234.5],
+    ['1 234,5', 'fr-CA', {}, 1234.5],
+    ['1\u202f234.5', 'fr-CA', {}, 1234.5],
+    ['1.234,5', 'de-DE', {}, 1234.5],
+    ['4.25%', 'en-CA', percent, 0.0425],
+    ['4,25 %', 'fr-CA', percent, 0.0425],
+    ['72.5 kg', 'en-CA', kg, 72.5],
+    ['1.005', 'en-CA', cad, 1.01],
+    ['', 'en-CA', {}, null],
+    ['12abc', 'en-CA', {}, NaN],
+    ['-', 'en-CA', {}, NaN],
+  ];
+  it.each(parse)('reads %j in %s', (text, locale, format, expected) => {
+    expect(ng.tesParseNumber(text, locale, format)).toBe(expected);
+    expect(react.parseNumber(text, locale, format)).toBe(expected);
+  });
+
+  const format: [value: number | null, locale: string, format: ng.TesNumberFormat][] = [
+    [1234.5, 'en-CA', cad],
+    [1234.5, 'fr-CA', cad],
+    [0.0425, 'fr-CA', percent],
+    [72.5, 'en-CA', kg],
+    [null, 'en-CA', {}],
+  ];
+  it.each(format)('writes %s in %s', (value, locale, options) => {
+    const written = ng.tesFormatNumber(value, locale, options);
+    expect(react.formatNumber(value, locale, options)).toBe(written);
+    expect(ng.tesParseNumber(written, locale, options)).toBe(value);
+  });
+
+  const step: [
+    value: number | null,
+    count: number,
+    step: number,
+    min: number | undefined,
+    max: number | undefined,
+    expected: number,
+  ][] = [
+    [1, 1, 1, undefined, undefined, 2],
+    [null, 1, 1, undefined, undefined, 1],
+    [null, -1, 1, 5, undefined, 5],
+    [0.1, 2, 0.1, undefined, undefined, 0.3],
+    [0.25, 1, 0.01, 0, 1, 0.26],
+    [99, 10, 1, 0, 100, 100],
+  ];
+  it.each(step)('steps %s by %i×%s', (value, count, size, min, max, expected) => {
+    expect(ng.tesStepNumber(value, count, size, min, max)).toBe(expected);
+    expect(react.stepNumber(value, count, size, min, max)).toBe(expected);
   });
 });

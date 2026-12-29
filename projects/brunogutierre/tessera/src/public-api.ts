@@ -39,6 +39,14 @@ export {
   type TesTagItem,
   type TesTagSelectionMode,
 } from './lib/tag-group/tag-group';
+export { TesNumberField } from './lib/number-field/number-field';
+export {
+  tesClampNumber,
+  tesFormatNumber,
+  tesParseNumber,
+  tesStepNumber,
+  type TesNumberFormat,
+} from './lib/number-field/number-format';
 export { TesPinInput, tesPinClean, type TesPinType } from './lib/pin-input/pin-input';
 export { TesStepper, tesStepState, type TesStep, type TesStepState } from './lib/stepper/stepper';
 export { TesAvatar, initials } from './lib/avatar/avatar';
