@@ -34,8 +34,17 @@ updates:
         patterns: ['@angular/*', '@angular-devkit/*', 'angular-eslint', 'ng-packagr']
       storybook:
         patterns: ['storybook', '@storybook/*']
+      # Never takes a package the groups above own: #113 once bumped the @storybook/* addons here
+      # while #112 bumped storybook alone, and neither pull request could install on its own.
       minor-and-patch:
         update-types: [minor, patch]
+        exclude-patterns:
+          - '@angular/*'
+          - '@angular-devkit/*'
+          - 'angular-eslint'
+          - 'ng-packagr'
+          - 'storybook'
+          - '@storybook/*'
     commit-message:
       prefix: chore
       prefix-development: chore
