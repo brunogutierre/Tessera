@@ -13,6 +13,7 @@ export const HOST_TAGS: Record<string, string> = {
   'tes-accordion': 'div',
   'tes-accordion-item': 'div',
   'tes-alert': 'div',
+  'tes-autocomplete': 'div',
   'tes-avatar': 'span',
   'tes-badge': 'span',
   'tes-breadcrumbs': 'div',

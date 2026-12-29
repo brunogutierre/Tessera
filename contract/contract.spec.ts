@@ -488,6 +488,31 @@ const CASES: Record<string, ContractCase> = {
         "The date picker's TesInput reads `required` from the DOM after render, so the server never draws the asterisk.",
     },
   },
+  'autocomplete, standalone with a value': {
+    imports: [ng.TesAutocomplete],
+    angular: `<tes-autocomplete label="City" placeholder="Start typing" value="mtl"
+        [options]="[{ value: 'mtl', label: 'Montréal' }, { value: 'qc', label: 'Québec' }]" />`,
+    react: h(react.Autocomplete, {
+      label: 'City',
+      placeholder: 'Start typing',
+      defaultValue: 'mtl',
+      options: [
+        { value: 'mtl', label: 'Montréal' },
+        { value: 'qc', label: 'Québec' },
+      ],
+    }),
+  },
+  'autocomplete in a form field with an error': {
+    imports: [ng.TesFormField, ng.TesAutocomplete],
+    angular: `<tes-form-field label="Destination" hint="A Canadian city" error="Pick a city">
+        <tes-autocomplete [options]="[{ value: 'mtl', label: 'Montréal' }]" />
+      </tes-form-field>`,
+    react: h(
+      react.FormField,
+      { label: 'Destination', hint: 'A Canadian city', error: 'Pick a city' },
+      h(react.Autocomplete, { options: [{ value: 'mtl', label: 'Montréal' }] }),
+    ),
+  },
   slider: {
     imports: [ng.TesSlider],
     angular: `<input type="range" tes-slider aria-label="Risk tolerance" min="0" max="10" value="6" />`,
