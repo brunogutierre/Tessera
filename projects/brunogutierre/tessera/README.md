@@ -8,12 +8,14 @@ An Angular design system: 35 accessible components, three professional themes (E
 ## Install
 
 ```bash
-npm install @brunogutierre/tessera @angular/cdk @angular/aria
+ng add @brunogutierre/tessera
 ```
 
-Requires Angular 22.2 or later.
+It installs the package with `@angular/cdk` and `@angular/aria`, asks for the first theme and does the three set-up steps below for your app (`--project`, `--theme` and `--mode` skip the questions). Running it again changes nothing. Requires Angular 22.2 or later.
 
-## Set up
+## Set up by hand
+
+With `npm install @brunogutierre/tessera @angular/cdk @angular/aria` instead:
 
 1. Add the styles once, in `angular.json`:
 

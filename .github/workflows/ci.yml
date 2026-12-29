@@ -44,6 +44,9 @@ jobs:
       - name: Server rendering smoke test
         run: npm run test:ssr
 
+      - name: ng add schematic
+        run: npm run test:schematics
+
       - name: Component stylesheet contract
         run: npm run test:styles
 

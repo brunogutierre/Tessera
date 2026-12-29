@@ -12,7 +12,7 @@
   },
   "scripts": {
     "ng": "ng",
-    "build": "ng build @brunogutierre/tessera",
+    "build": "ng build @brunogutierre/tessera && node scripts/build-schematics.mjs",
     "watch": "ng build @brunogutierre/tessera --watch --configuration development",
     "test": "ng test @brunogutierre/tessera --watch=false",
     "test:watch": "ng test @brunogutierre/tessera",
@@ -38,6 +38,7 @@
     "version-packages": "changeset version && prettier --write \"**/CHANGELOG.md\"",
     "test:tokens": "npm test -w @brunogutierre/tessera-tokens",
     "test:styles": "npm test -w @brunogutierre/tessera-styles",
+    "test:schematics": "node scripts/build-schematics.mjs tmp/schematics && vitest run --config vitest.schematics.config.mts",
     "tokens:sync": "npm run build -w @brunogutierre/tessera-tokens && node scripts/sync-tokens.mjs",
     "check:tokens": "npm run build -w @brunogutierre/tessera-tokens && node scripts/sync-tokens.mjs --check",
     "lint:react": "npm run lint -w @brunogutierre/tessera-react"
@@ -55,6 +56,7 @@
   },
   "devDependencies": {
     "@analogjs/vite-plugin-angular": "3.2.1",
+    "@angular-devkit/schematics": "^22.3.2",
     "@angular/build": "^22.3.2",
     "@angular/cli": "^22.3.2",
     "@angular/compiler-cli": "^22.3.4",
@@ -67,6 +69,7 @@
     "@fontsource-variable/jetbrains-mono": "^5.3.1",
     "@fontsource-variable/nunito": "^5.3.1",
     "@playwright/test": "1.66.1",
+    "@schematics/angular": "^22.3.2",
     "@size-limit/preset-small-lib": "^14.3.0",
     "@storybook/addon-a11y": "11.1.2",
     "@storybook/addon-docs": "11.1.2",

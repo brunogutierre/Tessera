@@ -118,8 +118,10 @@ All of them come from one [W3C DTCG 2025.10](https://www.designtokens.org/tr/202
 ## Usage
 
 ```bash
-npm install @brunogutierre/tessera @angular/cdk @angular/aria
+ng add @brunogutierre/tessera
 ```
+
+`ng add` installs the package with its peers and does the three steps below: the stylesheet in `angular.json`, the first theme on `<html>` and `provideTessera()` in the app's providers. By hand, after `npm install @brunogutierre/tessera @angular/cdk @angular/aria`:
 
 1. Add `node_modules/@brunogutierre/tessera/styles/tessera.css` to the `styles` of your `angular.json`.
 2. Set the first theme in `index.html`, so the first paint is already themed: `<html data-tes-theme="enterprise" data-tes-mode="system">`.
@@ -190,6 +192,7 @@ Every built-in string (button names, screen-reader text, the paginator summary) 
 ### Repository and releases
 
 - **npm workspaces, not Nx or Turborepo.** The repository is growing into a tokens package, a shared styles package and a React package next to the Angular library. They change together, so one pull request can update all of them and be gated on the same visual baselines. Workspaces link them with no extra tool; a build orchestrator only pays off with many more packages.
+- **`ng add` with no runtime dependency.** The schematic is compiled to CommonJS into the package's `schematics/` folder (a nested `package.json` marks it, since the package itself is ESM) and imports `@angular-devkit/schematics` and `@schematics/angular` from the Angular CLI that runs it, as Angular Material's do. The library's only dependency stays `tslib`. Every step checks first, so `ng add` can run twice; tests run the built schematic on a fresh `ng new` workspace in memory.
 - **Changesets for versions and changelogs.** Each user-facing change carries a small changeset file written in its pull request; a release turns them into version bumps and `CHANGELOG.md` entries. The changelog lives next to the package and ships inside it.
 
 ### React
@@ -250,6 +253,7 @@ npm test
 | `npm run test:coverage`         | Unit tests with coverage thresholds (80%)                               |
 | `npm run test:stories`          | Every story as a browser test with axe: 6 theme/mode runs, RTL, forced  |
 | `npm run test:ssr`              | Server-render smoke test for every component, in Node                   |
+| `npm run test:schematics`       | Builds `ng add` and runs it on a fresh workspace in memory              |
 | `npm run build-storybook`       | Static Storybook in `storybook-static/`                                 |
 | `npm run test:visual:container` | Visual regression in the Playwright container (after `build-storybook`) |
 | `npm run storybook`             | Storybook at http://localhost:6006                                      |

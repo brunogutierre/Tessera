@@ -108,6 +108,7 @@ jobs:
           npm run test:tokens
           npm run check:tokens
           npm run test:styles
+          npm run test:schematics
           npm run check:package
           npm run typecheck -w @brunogutierre/tessera-react
           npm run check:package -w @brunogutierre/tessera-react

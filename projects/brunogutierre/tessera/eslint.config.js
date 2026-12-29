@@ -19,6 +19,7 @@ module.exports = defineConfig([
           './tsconfig.lib.json',
           './tsconfig.spec.json',
           '../../../.storybook/tsconfig.json',
+          './schematics/tsconfig.spec.json',
         ],
         tsconfigRootDir: __dirname,
       },
