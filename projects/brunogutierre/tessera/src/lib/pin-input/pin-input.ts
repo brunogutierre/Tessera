@@ -62,7 +62,6 @@ interface Slot {
       spellcheck="false"
       dir="ltr"
       [attr.inputmode]="type() === 'numeric' ? 'numeric' : 'text'"
-      [attr.maxlength]="length()"
       [attr.pattern]="nativePattern()"
       [attr.aria-label]="field ? null : (label() ?? null)"
       [value]="value()"
@@ -136,10 +135,12 @@ export class TesPinInput implements FormValueControl<string> {
   protected onInput(event: Event): void {
     const input = event.target as HTMLInputElement;
     const clean = tesPinClean(input.value, this.type(), this.length());
+    // A character typed into a full code is dropped: nothing changed, nothing to report.
+    const changed = clean !== this.value();
     if (clean !== input.value) input.value = clean;
     this.value.set(clean);
     this.#caret.set(input.selectionStart ?? clean.length);
-    if (clean.length === this.length()) this.completed.emit(clean);
+    if (changed && clean.length === this.length()) this.completed.emit(clean);
   }
 
   protected onCaret(event: Event): void {

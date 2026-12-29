@@ -57,7 +57,8 @@ describe('TesPinInput', () => {
     expect(el.querySelectorAll('input')).toHaveLength(1);
     expect(input.getAttribute('autocomplete')).toBe('one-time-code');
     expect(input.getAttribute('inputmode')).toBe('numeric');
-    expect(input.getAttribute('maxlength')).toBe('6');
+    // No native maxlength: it would cut a pasted "987 654" before the space is dropped.
+    expect(input.hasAttribute('maxlength')).toBe(false);
     expect(input.getAttribute('pattern')).toBe('[0-9]{6}');
     expect(input.getAttribute('dir')).toBe('ltr');
     expect(input.required).toBe(true);

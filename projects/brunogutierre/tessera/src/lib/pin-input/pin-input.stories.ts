@@ -54,6 +54,15 @@ export const Verification: Story = {
     await userEvent.keyboard('12x3456');
     await expect(code).toHaveValue('123456');
     await expect(canvas.getByRole('status')).toHaveTextContent('Checking 123456…');
+    // A digit typed into a full code is dropped.
+    await userEvent.keyboard('7');
+    await expect(code).toHaveValue('123456');
+
+    // A code pasted with a separator, longer than the PIN until the space is dropped.
+    await userEvent.clear(code);
+    await userEvent.paste('987 654');
+    await expect(code).toHaveValue('987654');
+    await expect(canvas.getByRole('status')).toHaveTextContent('Checking 987654…');
   },
 };
 

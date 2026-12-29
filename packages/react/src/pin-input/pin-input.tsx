@@ -77,6 +77,8 @@ export function PinInput({
     const clean = pinClean(event.target.value, type, length);
     setOwn(clean);
     setCaret(event.target.selectionStart ?? clean.length);
+    // A character typed into a full code is dropped: nothing changed, nothing to report.
+    if (clean === current) return;
     onChange?.(clean);
     if (clean.length === length) onComplete?.(clean);
   }
@@ -96,7 +98,6 @@ export function PinInput({
         spellCheck={false}
         dir="ltr"
         inputMode={type === 'numeric' ? 'numeric' : 'text'}
-        maxLength={length}
         pattern={`${type === 'numeric' ? '[0-9]' : '[0-9A-Za-z]'}{${String(length)}}`}
         aria-label={label ?? rest['aria-label']}
         value={current}
