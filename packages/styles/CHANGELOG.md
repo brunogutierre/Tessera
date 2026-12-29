@@ -1,5 +1,14 @@
 # @brunogutierre/tessera-styles
 
+## 0.6.0
+
+### Minor Changes
+
+- d98172e: New Number field (`tes-number-field` in Angular, `NumberField` in React) for amounts of money, percentages and measures typed in the page's locale. It reads what people type and what it writes ("$1,234.50", "1 234,50 $", "4,25 %", "72.5 kg"), clamps to `min` and `max`, rounds to the digits it shows and writes the value back formatted on blur or Enter; text that is not a number returns to the last value. Arrow keys step by `step`, Page Up and Page Down by ten steps, Home and End go to `min` and `max`. A plain text box for assistive technology. The value is a `number | null`; in Angular it is a Signal Forms `FormValueControl`. The parser and formatter are exported too (`tesParseNumber`, `tesFormatNumber` / `parseNumber`, `formatNumber`).
+- 1a3a653: New PIN input (`tes-pin-input` in Angular, `PinInput` in React) for one-time codes and PINs, shown as one box per character. One real `<input autocomplete="one-time-code">` lies over the boxes, so paste, SMS autofill, undo and screen readers work as with any text field, with one tab stop and one accessible name from its form field. Numeric (the numeric keyboard on phones) or alphanumeric, optionally masked; `completed` / `onComplete` fires when the last box is filled. In Angular it is a Signal Forms `FormValueControl` of a string.
+- ce0ebaa: New Stepper (`tes-stepper` in Angular, `Stepper` in React) for multi-step flows such as a booking or a checkout. It renders `nav > ol` with `aria-current="step"` on the current step and says "completed" or "has errors" in visually hidden text, so the state never rests on color or icon alone. Earlier steps become buttons when `navigable` (Angular) or with `onStepSelect` (React); later steps stay plain text. Horizontal steps stack vertically in containers narrower than 32rem, or always with `orientation="vertical"`. New labels: `steps`, `stepComplete`, `stepInvalid`.
+- 6397c81: New Tag group (`tes-tag-group` in Angular, `TagGroup` in React): a group of tags reached as one tab stop, for filters, keywords or recipients. It is a one-row ARIA grid: arrow keys move between tags (flipped in right-to-left), Home and End jump, Space or Enter selects one or many (shown with a check, not color alone), Delete or Backspace removes. The app removes the tag from its items and focus moves to the next one, or to the "No tags" text. Optional description and error. New label: `noTags`.
+
 ## 0.5.0
 
 ### Minor Changes
