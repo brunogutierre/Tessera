@@ -26,6 +26,12 @@ export {
   type TagItem,
   type TagSelectionMode,
 } from './tag-group/tag-group.js';
+export {
+  Listbox,
+  type ListboxProps,
+  type MultipleListboxProps,
+  type SingleListboxProps,
+} from './listbox/listbox.js';
 export { NumberField, type NumberFieldProps } from './number-field/number-field.js';
 export {
   clampNumber,
