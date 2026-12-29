@@ -106,6 +106,7 @@ export default [
   react('Number field', '{ NumberField }', '2.1 kB'),
   react('PIN input', '{ PinInput }', '1.2 kB'),
   react('Slider', '{ Slider }', '0.5 kB'),
+  react('Toolbar', '{ Toolbar, ToolbarItem, ToolbarSeparator }', '2 kB'),
   react('Tag group', '{ TagGroup }', '3.5 kB'),
   css('every component (components.css)', 'packages/styles/dist/components.css', '11.2 kB'),
   css(

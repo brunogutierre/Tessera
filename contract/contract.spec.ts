@@ -351,6 +351,39 @@ const CASES: Record<string, ContractCase> = {
     angular: `<input type="checkbox" tes-checkbox aria-invalid="true" disabled />`,
     react: h(react.Checkbox, { 'aria-invalid': true, disabled: true }),
   },
+  'toolbar with a disabled item and a separator': {
+    imports: [ng.TesToolbar, ng.TesToolbarItem, ng.TesToolbarSeparator, ng.TesButton],
+    angular: `<tes-toolbar aria-label="Invoice actions">
+        <button tes-button tesToolbarItem>Approve</button>
+        <button tes-button tesToolbarItem [disabled]="true">Reject</button>
+        <tes-toolbar-separator />
+        <button tes-button tesToolbarItem>Print</button>
+      </tes-toolbar>`,
+    react: h(
+      react.Toolbar,
+      { 'aria-label': 'Invoice actions' },
+      h(react.ToolbarItem, { children: h(react.Button, null, 'Approve') }),
+      h(react.ToolbarItem, { disabled: true, children: h(react.Button, null, 'Reject') }),
+      h(react.ToolbarSeparator),
+      h(react.ToolbarItem, { children: h(react.Button, null, 'Print') }),
+    ),
+  },
+  'toolbar, vertical': {
+    imports: [ng.TesToolbar, ng.TesToolbarItem, ng.TesToolbarSeparator, ng.TesButton],
+    // Bound, not static: Angular would also copy a static `orientation` onto the host.
+    angular: `<tes-toolbar aria-label="Zoom" [orientation]="'vertical'">
+        <button tes-button tesToolbarItem>In</button>
+        <tes-toolbar-separator />
+        <button tes-button tesToolbarItem>Out</button>
+      </tes-toolbar>`,
+    react: h(
+      react.Toolbar,
+      { 'aria-label': 'Zoom', orientation: 'vertical' },
+      h(react.ToolbarItem, { children: h(react.Button, null, 'In') }),
+      h(react.ToolbarSeparator),
+      h(react.ToolbarItem, { children: h(react.Button, null, 'Out') }),
+    ),
+  },
   slider: {
     imports: [ng.TesSlider],
     angular: `<input type="range" tes-slider aria-label="Risk tolerance" min="0" max="10" value="6" />`,
