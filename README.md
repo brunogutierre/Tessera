@@ -71,6 +71,7 @@ Show how a production-grade design system is built with modern Angular: design t
 | Progress     | `tes-progress`                            | native     | Determinate or indeterminate progressbar, localized value                   |
 | Stat         | `tes-stat`                                | native     | KPI with localized change; `positive` picks the color                       |
 | Breadcrumbs  | `tes-breadcrumbs`                         | native     | `nav > ol` over your own `<li>` links (any router)                          |
+| Stepper      | `tes-stepper`                             | native     | Steps of a flow; `aria-current="step"`, states spoken, optional back links  |
 | Form field   | `tes-form-field`                          | native     | Label, hint and error wired to the control by itself                        |
 | Input        | `input[tes-input]`, `textarea[tes-input]` | native     | Native value and validation; textareas grow with content                    |
 | Checkbox     | `input[type=checkbox][tes-checkbox]`      | native     | Checked, indeterminate; mark cut out with a CSS mask                        |

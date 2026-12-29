@@ -36,6 +36,11 @@ export interface Labels {
   /** Spoken after a stat's change, e.g. "+12.5% increase". */
   increase: string;
   decrease: string;
+  /** Accessible name of a stepper's navigation, when the app gives none. */
+  steps: string;
+  /** Spoken after a step's label: "Reason, completed". */
+  stepComplete: string;
+  stepInvalid: string;
 }
 
 export const DEFAULT_LABELS: Labels = {
@@ -63,4 +68,7 @@ export const DEFAULT_LABELS: Labels = {
   tones: { info: 'Information', success: 'Success', warning: 'Warning', danger: 'Error' },
   increase: 'increase',
   decrease: 'decrease',
+  steps: 'Steps',
+  stepComplete: 'completed',
+  stepInvalid: 'has errors',
 };

@@ -140,6 +140,25 @@ const CASES: Record<string, ContractCase> = {
     angular: `<tes-tag>Invoices</tes-tag>`,
     react: h(react.Tag, null, 'Invoices'),
   },
+  'stepper, complete, current and upcoming steps': {
+    imports: [ng.TesStepper],
+    angular: `<tes-stepper label="Booking" [steps]="[{ label: 'Reason' }, { label: 'Date' }, { label: 'Confirm' }]" [current]="1" />`,
+    react: h(react.Stepper, {
+      label: 'Booking',
+      steps: [{ label: 'Reason' }, { label: 'Date' }, { label: 'Confirm' }],
+      current: 1,
+    }),
+  },
+  'stepper, navigable and vertical, with an invalid step': {
+    imports: [ng.TesStepper],
+    angular: `<tes-stepper orientation="vertical" navigable [steps]="[{ label: 'Reason' }, { label: 'Clinician', invalid: true }, { label: 'Confirm' }]" [current]="2" />`,
+    react: h(react.Stepper, {
+      orientation: 'vertical',
+      onStepSelect: () => undefined,
+      steps: [{ label: 'Reason' }, { label: 'Clinician', invalid: true }, { label: 'Confirm' }],
+      current: 2,
+    }),
+  },
   'tag, removable and disabled': {
     imports: [ng.TesTag],
     // Bound, not static: Angular would also copy a static `disabled` onto the <tes-tag> host.

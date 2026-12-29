@@ -1,0 +1,188 @@
+/*
+ * Stepper: where the user is in a multi-step flow. A list of steps, each with an indicator (a
+ * number, a check when complete, a warning when invalid), a label and a visually hidden status.
+ * Horizontal by default; it stacks vertically when `data-orientation="vertical"` or when its
+ * container is too narrow for the steps side by side.
+ */
+@layer tessera.components {
+  .tes-stepper {
+    display: block;
+    container: tes-stepper / inline-size;
+  }
+
+  .tes-stepper__list {
+    display: flex;
+    gap: var(--tes-space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .tes-stepper__item {
+    display: flex;
+    flex: 1 1 0;
+    align-items: center;
+    gap: var(--tes-space-2);
+    min-inline-size: 0;
+  }
+
+  /* The last step takes only its own width, so the connectors share the rest of the row. */
+  .tes-stepper__item:last-child {
+    flex: none;
+  }
+
+  /*
+   * The connector after every step but the last: decorative, drawn with a pseudo-element. A border
+   * rather than a background, so it stays visible in forced colors.
+   */
+  .tes-stepper__item:not(:last-child)::after {
+    content: '';
+    flex: 1 1 var(--tes-space-4);
+    min-inline-size: var(--tes-space-4);
+    border: 0 solid var(--tes-color-border-strong);
+    border-block-start-width: var(--tes-border-width);
+  }
+
+  .tes-stepper__item[data-state='complete']:not(:last-child)::after {
+    border-color: var(--tes-color-primary);
+  }
+
+  .tes-stepper__step {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--tes-space-2);
+    min-inline-size: 0;
+    min-block-size: 1.5rem;
+    padding: 0;
+    border: 0;
+    border-radius: var(--tes-radius-sm);
+    background: none;
+    color: var(--tes-color-text-muted);
+    font: inherit;
+    font-size: var(--tes-text-sm);
+    text-align: start;
+  }
+
+  button.tes-stepper__step {
+    cursor: pointer;
+  }
+
+  button.tes-stepper__step:hover .tes-stepper__label {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  button.tes-stepper__step:focus-visible {
+    outline: var(--tes-focus-ring-width) solid var(--tes-color-focus);
+    outline-offset: var(--tes-focus-ring-offset);
+  }
+
+  .tes-stepper__indicator {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    inline-size: 1.75rem;
+    block-size: 1.75rem;
+    box-sizing: border-box;
+    border: var(--tes-border-width) solid var(--tes-color-border-strong);
+    border-radius: var(--tes-radius-full);
+    background-color: var(--tes-color-surface);
+    color: var(--tes-color-text-muted);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    --tes-icon-size: 1rem;
+  }
+
+  .tes-stepper__label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Current: filled indicator and full-strength text. */
+  .tes-stepper__item[data-state='current'] .tes-stepper__step {
+    color: var(--tes-color-text);
+    font-weight: 600;
+  }
+
+  .tes-stepper__item[data-state='current'] .tes-stepper__indicator {
+    border-color: var(--tes-color-primary);
+    background-color: var(--tes-color-primary);
+    color: var(--tes-color-on-primary);
+  }
+
+  /* Complete: a check in the primary color; the label stays readable. */
+  .tes-stepper__item[data-state='complete'] .tes-stepper__step {
+    color: var(--tes-color-text);
+  }
+
+  .tes-stepper__item[data-state='complete'] .tes-stepper__indicator {
+    border-color: var(--tes-color-primary);
+    color: var(--tes-color-primary);
+  }
+
+  /* Invalid: a warning icon, not only the danger color. */
+  .tes-stepper__item[data-state='invalid'] .tes-stepper__step {
+    color: var(--tes-color-danger-text);
+  }
+
+  .tes-stepper__item[data-state='invalid'] .tes-stepper__indicator {
+    border-color: var(--tes-color-danger);
+    background-color: var(--tes-color-danger-subtle);
+    color: var(--tes-color-danger-text);
+  }
+
+  /* Vertical: one step per row, the connector runs down from the indicator. */
+  .tes-stepper[data-orientation='vertical'] .tes-stepper__list {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .tes-stepper[data-orientation='vertical'] .tes-stepper__item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+
+  .tes-stepper[data-orientation='vertical'] .tes-stepper__item:not(:last-child)::after {
+    flex: none;
+    min-inline-size: 0;
+    block-size: var(--tes-space-4);
+    margin-inline-start: calc(0.875rem - var(--tes-border-width) / 2);
+    margin-block: var(--tes-space-1);
+    border-block-start-width: 0;
+    border-inline-start-width: var(--tes-border-width);
+  }
+
+  @container tes-stepper (inline-size < 32rem) {
+    .tes-stepper__list {
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .tes-stepper__item {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0;
+    }
+
+    .tes-stepper__item:not(:last-child)::after {
+      flex: none;
+      min-inline-size: 0;
+      block-size: var(--tes-space-4);
+      margin-inline-start: calc(0.875rem - var(--tes-border-width) / 2);
+      margin-block: var(--tes-space-1);
+      border-block-start-width: 0;
+      border-inline-start-width: var(--tes-border-width);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .tes-stepper__item[data-state='current'] .tes-stepper__indicator {
+      forced-color-adjust: none;
+      border-color: Highlight;
+      background-color: Highlight;
+      color: HighlightText;
+    }
+  }
+}

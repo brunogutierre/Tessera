@@ -79,6 +79,7 @@ export default [
   angular('Select', '{ TesSelect }', '5.9 kB'),
   angular('Table', '{ TesTable }', '1.7 kB'),
   angular('Date picker', '{ TesDatePicker }', '9.7 kB'),
+  angular('Stepper', '{ TesStepper }', '4.2 kB'),
   // React Aria is a dependency (not a peer like @angular/aria), so it counts. Most of each widget's
   // figure is its shared core (press, focus, hover, i18n, overlays), which the widgets share:
   // Tooltip and Dialog are about 14 kB alone, but add 6 and 3 kB next to the others. Select, Menu and
@@ -98,7 +99,8 @@ export default [
   react('Progress', '{ Progress }', '1.6 kB'),
   react('Breadcrumbs', '{ Breadcrumbs }', '550 B'),
   react('Accordion', '{ Accordion, AccordionItem }', '2.3 kB'),
-  css('every component (components.css)', 'packages/styles/dist/components.css', '9.7 kB'),
+  react('Stepper', '{ Stepper }', '2.1 kB'),
+  css('every component (components.css)', 'packages/styles/dist/components.css', '10.2 kB'),
   css(
     'tokens, one theme',
     [
