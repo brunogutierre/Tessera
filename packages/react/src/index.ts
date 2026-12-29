@@ -48,6 +48,12 @@ export {
   type StepState,
   type StepperProps,
 } from './stepper/stepper.js';
+export {
+  Autocomplete,
+  containsFilter,
+  type AutocompleteProps,
+  type OptionFilter,
+} from './autocomplete/autocomplete.js';
 export { Calendar, type CalendarProps } from './calendar/calendar.js';
 export type { IsoDate } from './date.js';
 export { DatePicker, type DatePickerProps } from './date-picker/date-picker.js';

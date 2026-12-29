@@ -6,16 +6,16 @@ React 19 components for the [Tessera](https://github.com/brunogutierre/Tessera) 
 
 ## Components
 
-| Group      | Components                                                                                                    |
-| ---------- | ------------------------------------------------------------------------------------------------------------- |
-| Display    | Badge, Icon, Spinner, Avatar, Skeleton, Stat, Progress                                                        |
-| Actions    | Button, ButtonLink, Tag, TagGroup, Toolbar, ToolbarItem, ToolbarSeparator                                     |
-| Surfaces   | Card, Alert, Accordion, AccordionItem                                                                         |
-| Navigation | Breadcrumbs, Stepper                                                                                          |
-| Forms      | FormField, Input, Textarea, Checkbox, Radio, Switch, Choice, Fieldset, PinInput, NumberField, Slider          |
-| Widgets    | Tabs, TabPanel, Tooltip, Dialog, Select, Listbox, Tree, Calendar, Menu, ToastStack, toaster, Table, Paginator |
+| Group      | Components                                                                                                                  |
+| ---------- | --------------------------------------------------------------------------------------------------------------------------- |
+| Display    | Badge, Icon, Spinner, Avatar, Skeleton, Stat, Progress                                                                      |
+| Actions    | Button, ButtonLink, Tag, TagGroup, Toolbar, ToolbarItem, ToolbarSeparator                                                   |
+| Surfaces   | Card, Alert, Accordion, AccordionItem                                                                                       |
+| Navigation | Breadcrumbs, Stepper                                                                                                        |
+| Forms      | FormField, Input, Textarea, Checkbox, Radio, Switch, Choice, Fieldset, PinInput, NumberField, Slider                        |
+| Widgets    | Tabs, TabPanel, Tooltip, Dialog, Select, Autocomplete, Listbox, Tree, Calendar, Menu, ToastStack, toaster, Table, Paginator |
 
-The remaining Angular components (Autocomplete) come in a later phase; see the [roadmap](../../ROADMAP.md).
+Every Angular component has its React counterpart, with the same markup (checked by the contract test in `contract/`).
 
 ## Setup
 
