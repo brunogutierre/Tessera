@@ -50,7 +50,7 @@
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
-    "@storybook/react-vite": "^11.1.0",
+    "@storybook/react-vite": "^11.1.2",
     "@types/node": "^24.19.5",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
