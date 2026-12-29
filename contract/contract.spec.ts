@@ -418,6 +418,40 @@ const CASES: Record<string, ContractCase> = {
       }),
     ),
   },
+  'tree, collapsed, with icons and a disabled node': {
+    imports: [ng.TesTree],
+    angular: `<tes-tree label="Documents" [value]="['notes']" [nodes]="[
+        { value: 'contracts', label: 'Contracts', icon: 'folder', children: [{ value: 'nda', label: 'NDA.pdf' }] },
+        { value: 'old', label: 'Archive', disabled: true },
+        { value: 'notes', label: 'Notes.txt', icon: 'file' },
+      ]" />`,
+    react: h(react.Tree, {
+      label: 'Documents',
+      defaultValue: ['notes'],
+      nodes: [
+        {
+          value: 'contracts',
+          label: 'Contracts',
+          icon: 'folder',
+          children: [{ value: 'nda', label: 'NDA.pdf' }],
+        },
+        { value: 'old', label: 'Archive', disabled: true },
+        { value: 'notes', label: 'Notes.txt', icon: 'file' },
+      ],
+    }),
+  },
+  'tree, multiple': {
+    imports: [ng.TesTree],
+    angular: `<tes-tree label="Tags" multiple [nodes]="[{ value: 'a', label: 'Urgent' }, { value: 'b', label: 'Later' }]" />`,
+    react: h(react.Tree, {
+      label: 'Tags',
+      multiple: true,
+      nodes: [
+        { value: 'a', label: 'Urgent' },
+        { value: 'b', label: 'Later' },
+      ],
+    }),
+  },
   slider: {
     imports: [ng.TesSlider],
     angular: `<input type="range" tes-slider aria-label="Risk tolerance" min="0" max="10" value="6" />`,

@@ -67,6 +67,7 @@ export {
 export { Checkbox, type CheckboxProps } from './checkbox/checkbox.js';
 export { Radio, type RadioProps } from './radio/radio.js';
 export { Switch, type SwitchProps } from './switch/switch.js';
+export { Tree, type TreeNode, type TreeProps } from './tree/tree.js';
 export {
   Toolbar,
   ToolbarItem,
